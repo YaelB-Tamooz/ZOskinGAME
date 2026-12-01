@@ -4,22 +4,20 @@
    Update VERSION on each publish of the preview, and GAPS when a gap is closed. */
 (function () {
   "use strict";
-  var VERSION = "WIP \u00b7 Preview v0.86 \u00b7 29 Nov 2026";
+  var VERSION = "WIP \u00b7 Preview v0.99 \u00b7 1 Dec 2026";
   var A = window.ZO_APP;
   if (!A) return;
 
   // key: screen name, or "name:step". Short labels so the marks stay on one line at the bottom edge.
   // Full detail for each gap is in the status page and the Specs.
   var LOWRES = "HD packshots";
-  var OPT = "Optimize products and packshots";
   var GAPS = {
-    attract: ["Fonts (ZOSkinSans, Schengen A)", "prize"],
+    attract: ["Fonts (ZOSkinSans)", "prize copy"],
     register: ["Consent wording, countries, disclaimers"],
     "instruction:1": [LOWRES], "game:1": [LOWRES], "reveal:1": [LOWRES],
     "game:3": [LOWRES], "reveal:3": [LOWRES],
     "game:4": [LOWRES], "reveal:4": [LOWRES],
-    "instruction:5": [OPT], "game:5": [OPT], "reveal:5": [OPT],
-    results: ["Prize, leaderboard reset"]
+    results: ["Prize copy"]
   };
 
   var css = document.createElement("style");
