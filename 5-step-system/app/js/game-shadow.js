@@ -1,0 +1,151 @@
+/* Game 5 · Optimize · Shadow match (Specs section 5, game 5; built 2026-11-29).
+   A light poster at the top shows 4 Optimize products as black shadows. A tray below shows the same products as
+   cards (packshot + name), shuffled. The player drags a card onto its shadow.
+   Correct drop: the shadow turns into the real product with a soft glow, +10. Wrong drop: the card flies back to the
+   tray with a small shake, no points lost. Poster completed: it shines, +20, and the next poster (another layout)
+   slides in. The game ends when time runs out.
+   2026-11-30: real products and Yael's photo. With step.photo, the poster is that photo in its shadow version and each
+   matched product turns into its real cut-out; completed, the full photo shows, then the poster starts again.
+   Without step.photo, the older drawn posters (step.posters) are used. */
+(function () {
+  "use strict";
+  window.ZO_GAMES = window.ZO_GAMES || {};
+  window.ZO_HINTS = window.ZO_HINTS || {};
+
+  var POINTS = { hit: 10, poster: 20 };
+
+  // Placeholder packshots, 4 clearly different shapes so every shadow is unique (Specs: key design rule).
+  var SHAPES = {
+    mist: '<svg viewBox="0 0 120 340"><rect x="50" y="4" width="20" height="26" rx="4" fill="#9DA1A8"/><rect x="34" y="28" width="52" height="40" rx="8" fill="#C9CCD1"/><rect x="18" y="66" width="84" height="270" rx="16" fill="#E6E8EC"/><rect x="18" y="150" width="84" height="90" fill="#DCDCF0"/></svg>',
+    jar: '<svg viewBox="0 0 260 180"><rect x="16" y="4" width="228" height="56" rx="10" fill="#C9CCD1"/><rect x="6" y="58" width="248" height="118" rx="18" fill="#E6E8EC"/><rect x="6" y="96" width="248" height="40" fill="#DCDCF0"/></svg>',
+    pot: '<svg viewBox="0 0 170 230"><rect x="20" y="4" width="130" height="70" rx="12" fill="#C9CCD1"/><path d="M10 72 H160 L150 222 a8 8 0 0 1 -8 6 H28 a8 8 0 0 1 -8 -6 Z" fill="#E6E8EC"/><rect x="14" y="120" width="142" height="44" fill="#DCDCF0"/></svg>',
+    tube: '<svg viewBox="0 0 120 330"><path d="M8 8 H112 L100 250 H20 Z" fill="#E6E8EC"/><rect x="6" y="2" width="108" height="14" rx="4" fill="#C9CCD1"/><rect x="26" y="248" width="68" height="78" rx="10" fill="#9DA1A8"/><rect x="20" y="110" width="80" height="60" fill="#DCDCF0"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function mk(cls, html) { var d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; return d; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pack(p) { return p.img ? '<img src="' + esc(p.img) + '" alt="">' : (SHAPES[p.shape] || SHAPES.tube); }
+
+  // Instruction screen: a finger drags a product card from the tray onto its shadow, which turns into the product.
+  window.ZO_HINTS.optimize = function (st) {
+    var pr = st.products || [], a = pr[0], b = pr[1];
+    if (!a || !b) return "";
+    if (st.photo) [st.photo.shadow, st.photo.real].concat(st.photo.slots.map(function (s) { return s.cut; }), pr.map(function (p) { return p.img; })).forEach(function (u) { if (u) new Image().src = u; }); // preload
+    return '<div class="sh-hint"><div class="sh-demo">' +
+      '<div class="sh-dposter"><div class="sh-dslot s1">' + pack(a) + '</div><div class="sh-dslot s2"><div class="sh-real">' + pack(b) + '</div><div class="sh-sil">' + pack(b) + "</div></div></div>" +
+      '<div class="sh-dcard">' + pack(b) + "</div><div class=\"sh-dfinger\"></div></div>" +
+      '<p class="sh-cap">' + esc(st.hint) + "</p></div>";
+  };
+
+  window.ZO_GAMES.optimize = function (ctx) {
+    var area = ctx.area, st = ctx.step, products = st.products || [], posters = st.posters || [];
+    var W = area.clientWidth, H = area.clientHeight;
+    var PAD = 105, TOP = 340, TRAY_H = 560, GAP = 40;
+    var PH = H - TOP - TRAY_H - 140, PW = W - 2 * PAD; // poster box
+    var score = 0, alive = true, pi = -1, left = 0, slots = [], cards = [], drag = null;
+
+    var poster = mk("sh-poster"); poster.style.cssText = "left:" + PAD + "px;top:" + TOP + "px;width:" + PW + "px;height:" + PH + "px";
+    area.appendChild(poster);
+
+    var ph = st.photo;
+    if (ph) { TRAY_H = 440; PH = H - TOP - TRAY_H - 100; }
+    if (ph) { // fit the photo inside the poster box, centred
+      var bw = PW, bh = PW / ph.ratio; if (bh > PH) { bh = PH; bw = PH * ph.ratio; }
+      poster.style.cssText = "left:" + (PAD + (PW - bw) / 2) + "px;top:" + (TOP + (PH - bh) / 2) + "px;width:" + bw + "px;height:" + bh + "px";
+      poster.classList.add("photo");
+    }
+    var tray = mk(ph ? "sh-tray ph" : "sh-tray"); tray.style.cssText = "left:" + PAD + "px;top:" + (H - TRAY_H - 60) + "px;width:" + PW + "px;height:" + TRAY_H + "px";
+    area.appendChild(tray);
+    function nextPhoto() {
+      poster.innerHTML = '<img class="sh-bg" src="' + esc(ph.shadow) + '" alt=""><img class="sh-full" src="' + esc(ph.real) + '" alt="">';
+      tray.innerHTML = ""; slots = []; cards = [];
+      poster.classList.remove("done"); void poster.offsetWidth; poster.classList.add("enter");
+      ph.slots.forEach(function (s) {
+        var el = mk("sh-slot cut", '<img src="' + esc(s.cut) + '" alt="">');
+        el.style.cssText = "left:" + (s.x * 100) + "%;top:" + (s.y * 100) + "%;width:" + (s.w * 100) + "%;height:" + (s.h * 100) + "%";
+        poster.appendChild(el); slots.push({ el: el, p: s.p, done: false });
+      });
+      left = ph.slots.length;
+      var CW = Math.floor((PW - (left - 1) * GAP) / left);
+      shuffle(ph.slots.map(function (s) { return s.p; })).forEach(function (k, i) {
+        var c = mk("sh-card", '<div class="sh-pk">' + pack(products[k]) + '</div><span>' + esc(products[k].name) + "</span>");
+        c.style.cssText = "left:" + (i * (CW + GAP)) + "px;width:" + CW + "px";
+        c.addEventListener("pointerdown", function (e) { start(e, c, k); });
+        tray.appendChild(c); cards.push(c);
+      });
+    }
+    function next() {
+      if (ph) return nextPhoto();
+      pi = (pi + 1) % posters.length;
+      var layout = posters[pi];
+      poster.innerHTML = ""; tray.innerHTML = ""; slots = []; cards = [];
+      poster.classList.remove("done"); void poster.offsetWidth; poster.classList.add("enter");
+      layout.forEach(function (s) {
+        var p = products[s.p], el = mk("sh-slot", '<div class="sh-real">' + pack(p) + '</div><div class="sh-sil">' + pack(p) + "</div>");
+        el.style.cssText = "left:" + (s.x * PW) + "px;top:" + (s.y * PH) + "px;height:" + (s.h * PH) + "px;transform:translate(-50%,-50%)";
+        // give the slot a real width from the packshot's proportions, so its shadow shows at the right size
+        var hh = s.h * PH, svg = el.querySelector("svg"), im = el.querySelector("img");
+        if (svg) { var vb = svg.viewBox.baseVal; el.style.width = (hh * vb.width / vb.height) + "px"; }
+        else if (im) { var fit = function () { el.style.width = (hh * im.naturalWidth / im.naturalHeight) + "px"; }; if (im.complete && im.naturalWidth) fit(); else im.addEventListener("load", fit); }
+        poster.appendChild(el); slots.push({ el: el, p: s.p, done: false });
+      });
+      left = layout.length;
+      var CW = Math.floor((PW - (layout.length - 1) * GAP) / layout.length);
+      shuffle(layout.map(function (s) { return s.p; })).forEach(function (k, i) {
+        var c = mk("sh-card", '<div class="sh-pk">' + pack(products[k]) + '</div><span>' + esc(products[k].name) + "</span>");
+        c.style.cssText = "left:" + (i * (CW + GAP)) + "px;width:" + CW + "px";
+        c.addEventListener("pointerdown", function (e) { start(e, c, k); });
+        tray.appendChild(c); cards.push(c);
+      });
+    }
+
+    function start(e, card, k) {
+      if (!alive || ctx.isPaused() || drag || card.classList.contains("used")) return;
+      e.preventDefault();
+      var ghost = mk("sh-ghost", '<div class="sh-pk">' + pack(products[k]) + "</div>");
+      area.appendChild(ghost);
+      drag = { card: card, k: k, ghost: ghost };
+      card.classList.add("lift");
+      move(e);
+    }
+    function move(e) {
+      if (!drag) return;
+      var p = ctx.toLocal(e); drag.x = p.x; drag.y = p.y;
+      drag.ghost.style.transform = "translate(" + (p.x - 170) + "px," + (p.y - 230) + "px)";
+      slots.forEach(function (s) { s.el.classList.toggle("over", !s.done && hit(s, p)); });
+    }
+    function hit(s, p) {
+      var r = s.el.getBoundingClientRect(), a = area.getBoundingClientRect(), k = a.width / W;
+      var x0 = (r.left - a.left) / k - 60, y0 = (r.top - a.top) / k - 60, x1 = x0 + r.width / k + 120, y1 = y0 + r.height / k + 120;
+      return p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1;
+    }
+    function drop() {
+      if (!drag) return;
+      var d = drag; drag = null;
+      var target = null;
+      slots.forEach(function (s) { s.el.classList.remove("over"); if (!s.done && d.x != null && hit(s, { x: d.x, y: d.y }) && (!target || s.p === d.k)) target = s; }); // boxes can overlap: the right one wins
+      d.ghost.remove(); d.card.classList.remove("lift");
+      if (target && target.p === d.k) {
+        target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
+        score += POINTS.hit; ctx.float(d.x, d.y - 120, "+" + POINTS.hit);
+        if (--left === 0) {
+          score += POINTS.poster; poster.classList.add("done");
+          ctx.float(PAD + PW / 2, TOP + PH / 2, "Range complete +" + POINTS.poster);
+          ctx.later(function () { if (alive) next(); }, ph ? 1800 : 1100);
+        }
+      } else if (target) {
+        d.card.classList.remove("shake"); void d.card.offsetWidth; d.card.classList.add("shake"); // no points lost
+      }
+    }
+    area.addEventListener("pointermove", move);
+    area.addEventListener("pointerup", drop); area.addEventListener("pointercancel", drop); area.addEventListener("pointerleave", drop);
+
+    next();
+    return {
+      tick: function () {},
+      end: function () { alive = false; if (drag) { drag.ghost.remove(); drag = null; } },
+      score: function () { return score; }
+    };
+  };
+})();

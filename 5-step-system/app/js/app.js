@@ -1,0 +1,818 @@
+/* 5 STEP SYSTEM · app skeleton.
+   Flow: screensaver → registration → 5 × (instruction → countdown → game → time's up → reveal → next step)
+         → results and leaderboard → thank you → screensaver.
+   The 5 games are placeholders (tap targets) so the whole flow, timers, scoring and leaderboard can be tested.
+   Plain JavaScript, no build step, no network: open index.html in Chrome (kiosk mode at the booth). */
+(function () {
+  "use strict";
+  var C = window.ZO_CONFIG, T = window.ZO_CONTENT;
+  var stage = document.getElementById("stage");
+  var LOGO = "assets/logos/ZO_Wordmark_Black.svg";
+
+  /* ---------- helpers ---------- */
+  function $(sel, root) { return (root || stage).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || stage).querySelectorAll(sel)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+  function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function gameSeconds() { return fast() ? 6 : C.gameSeconds; }
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 2160, window.innerHeight / 3840);
+    stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit); fit();
+
+  // Kiosk hygiene: no context menu, no pinch zoom, no text selection.
+  ["contextmenu", "gesturestart", "dragstart", "selectstart"].forEach(function (e) { document.addEventListener(e, function (ev) { ev.preventDefault(); }); });
+  document.addEventListener("touchmove", function (ev) { if (!ev.target.closest(".opts")) ev.preventDefault(); }, { passive: false });
+
+  /* ---------- timers (all cleared on every screen change) ---------- */
+  var timers = [], rafs = [];
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function every(fn, ms) { var id = setInterval(fn, ms); timers.push(id); return id; }
+  function frame(fn) { var id = requestAnimationFrame(fn); rafs.push(id); return id; }
+  function clearTimers() { timers.forEach(function (id) { clearTimeout(id); clearInterval(id); }); rafs.forEach(cancelAnimationFrame); timers = []; rafs = []; }
+
+  /* ---------- storage (local only, survives restarts) ---------- */
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("zo5." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("zo5." + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
+  };
+  function fast() { return store.get("fast", false); }
+
+  function saveLead(p) {
+    var leads = store.get("leads", {}), key = p.email.toLowerCase(), now = Date.now();
+    var l = leads[key] || { email: p.email, firstSeen: now, plays: 0 };
+    l.username = p.username; l.country = p.country; l.consent = p.consent; l.lastSeen = now; l.plays += 1;
+    leads[key] = l; store.set("leads", leads);
+  }
+  function logSession(s) { var all = store.get("sessions", []); all.push(s); store.set("sessions", all); }
+
+  // Leaderboard: completed sessions in the current period, one entry per email (best score),
+  // ties go to whoever reached the score first.
+  function board() {
+    var resetAt = store.get("resetAt", 0), day = today(), best = {};
+    store.get("sessions", []).forEach(function (s) {
+      if (s.status !== "completed" || s.finishedAt < resetAt) return;
+      if (C.leaderboardReset === "daily" && s.day !== day) return;
+      var k = s.email.toLowerCase(), b = best[k];
+      if (!b || s.score > b.score || (s.score === b.score && s.finishedAt < b.finishedAt)) best[k] = s;
+    });
+    return Object.keys(best).map(function (k) { return best[k]; })
+      .sort(function (a, b) { return b.score - a.score || a.finishedAt - b.finishedAt; });
+  }
+
+  // Full name (copy review 2026-11-29): stored and exported in full; on screen only first name + last initial ("Sarah M.").
+  function pubName(n) {
+    var w = String(n || "").trim().split(/\s+/);
+    return w.length > 1 ? w[0] + " " + w[w.length - 1].charAt(0).toUpperCase() + "." : w[0] || "";
+  }
+
+  /* ---------- session state ---------- */
+  var S = null; // { player, step, total, scores[], times[], startedAt, stepStart }
+  var current = "";
+
+  function go(name, arg) {
+    clearTimers(); closeOverlays();
+    current = name;
+    stage.innerHTML = "";
+    screens[name](arg);
+    stage.appendChild(cornerEl());
+    poke();
+  }
+
+  /* ---------- shared bits ---------- */
+  function topbar(withExit) {
+    // Same header as the game screens (Yael, 2026-11-24): light band with the logo.
+    return '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"><div class="bandr">' +
+      (withExit ? '<button class="exit" data-exit>Exit</button>' : "") + "</div></div>";
+  }
+  function progress(activeIdx, total, allDone) {
+    var d = "";
+    for (var i = 0; i < 5; i++) d += '<span class="dot ' + (allDone || i < activeIdx ? "done" : i === activeIdx ? "active" : "") + '"></span>';
+    return '<div class="progress"><div class="dots">' + d + '</div><div class="total"><span class="meta">Total</span><b class="num" data-total>' + total + "</b></div></div>";
+  }
+  function bindExit() {
+    var b = $("[data-exit]"); if (!b) return;
+    b.addEventListener("click", function (e) { e.stopPropagation(); exitConfirm(); });
+  }
+
+  /* ---------- idle watch ---------- */
+  var lastTouch = Date.now(), idleOpen = false, paused = false;
+  // Idle reset only where a player can really walk away (Yael, 2026-11-26: finishing step 1 sometimes went back to the
+  // screensaver). Never during a game: it ends by itself in 20 s and the flow moves on to the next step.
+  var IDLE_SCREENS = { register: 1, instruction: 1 };
+  function poke() { lastTouch = Date.now(); }
+  document.addEventListener("pointerdown", poke, true);
+  document.addEventListener("pointermove", poke, true); // dragging in a game counts as activity
+  setInterval(function () {
+    if (!IDLE_SCREENS[current] || idleOpen || paused) return;
+    if (Date.now() - lastTouch > C.idleSeconds * 1000) idleWarning();
+  }, 250);
+
+  function idleWarning() {
+    idleOpen = true; paused = true;
+    var n = C.idleCountdownSeconds;
+    // Copy review (2026-11-29): no button, the whole screen is the target; a line counts down to the restart.
+    function rl(k) { return esc(T.idle.restarting.replace("{n}", k)); }
+    var o = el('<div class="overlay veil" data-ov><h2 class="h2">' + esc(T.idle.title) + '</h2><p class="body">' + esc(T.idle.line) + '</p><p class="meta idle-n" data-n>' + rl(n) + "</p></div>");
+    stage.appendChild(o);
+    var iv = setInterval(function () {
+      n -= 1;
+      if (n <= 0) { clearInterval(iv); idleOpen = false; paused = false; abandon("idle"); return; }
+      $("[data-n]", o).innerHTML = rl(n);
+    }, 1000);
+    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); clearInterval(iv); o.remove(); idleOpen = false; paused = false; poke(); });
+  }
+
+  function exitConfirm() {
+    paused = true;
+    var o = el('<div class="overlay veil" data-ov><h2 class="h2">' + esc(T.exit.title) + '</h2><p class="body">' + esc(T.exit.line) + '</p><div style="display:flex;gap:60px"><button class="btn" data-q>' + esc(T.exit.quit) + '</button><button class="btn primary" data-s>' + esc(T.exit.stay) + "</button></div></div>");
+    stage.appendChild(o);
+    $("[data-s]", o).addEventListener("click", function () { o.remove(); paused = false; poke(); });
+    $("[data-q]", o).addEventListener("click", function () { paused = false; abandon("quit"); });
+  }
+  function closeOverlays() { $$("[data-ov]").forEach(function (o) { o.remove(); }); idleOpen = false; paused = false; }
+
+  function abandon(reason) {
+    if (S) {
+      logSession({ status: "abandoned", reason: reason, email: S.player.email, username: S.player.username, country: S.player.country,
+        score: C.keepPartialScore ? S.total : 0, stepScores: S.scores, stepTimes: S.times, stepsDone: S.scores.length,
+        startedAt: S.startedAt, finishedAt: Date.now(), day: today(), market: C.market });
+    }
+    S = null; go("attract");
+  }
+
+  /* ---------- hidden admin: 5 taps in the top-left corner within 3 s ---------- */
+  var cornerTaps = [];
+  function cornerEl() {
+    var c = el('<div class="hidden-corner"></div>');
+    c.addEventListener("pointerdown", function (e) {
+      e.stopPropagation(); var now = Date.now();
+      cornerTaps = cornerTaps.filter(function (t) { return now - t < 3000; }); cornerTaps.push(now);
+      if (cornerTaps.length >= 5) { cornerTaps = []; adminPin(); }
+    });
+    return c;
+  }
+
+  /* ================= SCREENS ================= */
+  var screens = {};
+
+  /* 1 · Screensaver (attract loop): 5 frames × 4 s, live top 3 */
+  screens.attract = function () {
+    S = null;
+    // 4 frames built 1:1 from Yael's Figma (2026-11-26). Positions are Figma px on the 2160x3840 stage.
+    function txt(lines) {
+      return lines.map(function (p) { return '<span class="' + p[1] + '">' + esc(p[0]).split("|").join("<br>") + "</span>"; }).join("");
+    }
+    var F = {
+      a: '<p class="ss-t ss-a-title">{title}</p><img class="ss-img" src="assets/attract/a-cream.png" alt="" style="left:0;top:1802px;width:2160px;height:1439px"><p class="ss-t ss-a-sub">{sub}</p>',
+      b: '<p class="ss-t ss-big" style="left:245px;top:1016px;width:1035px">{lines}</p>' +
+         '<img class="ss-img" src="assets/attract/b-jar.png" alt="" style="left:0;top:1885px;width:608px;height:1334px">' +
+         '<img class="ss-img" src="assets/attract/b-eye.png" alt="" style="left:1104px;top:931px;width:1056px;height:2288px">',
+      c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
+         '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
+         '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
+      d: '<img class="ss-img" src="assets/attract/d-gel.png" alt="" style="left:0;top:1920px;width:2160px;height:1633px">' +
+         '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
+      // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
+      t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-timer"><div class="ss-tfill"></div><span class="ss-tnum">20 s</span></div>',
+      // "Rank among today's top 3": today's real top 3 rising on a podium
+      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div>'
+    };
+    var top3 = board().slice(0, 3), podHtml = [1, 0, 2].map(function (k) {
+      var s = top3[k];
+      return '<div class="ssp ssp' + (k + 1) + '"><span class="ssp-n">' + (s ? esc(pubName(s.username)) : "") + '</span><span class="ssp-s">' + (s ? s.score + " pts" : "") + '</span><div class="ssp-b"><b>' + (k + 1) + "</b></div></div>";
+    }).join("");
+    var framesHtml = (T.attract || []).map(function (f) {
+      return '<div class="frame ssf-' + f.id + '">' + F[f.id].replace("{title}", esc(f.title || "").split("|").join("<br>")).replace("{sub}", esc(f.sub || "")).replace("{kicker}", esc(f.kicker || "")).replace("{lines}", f.lines ? txt(f.lines) : "").replace("{pod}", podHtml) + "</div>";
+    }).join("");
+    var scr = el('<div class="screen attract ss">' +
+      topbar(false) + '<div class="frames">' + framesHtml + "</div>" +
+      '<div class="regdots attdots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>' +
+      '<div class="foot attract-foot"><button class="cta">' + esc(T.tapToPlay) + "</button></div></div>");
+    // Testing shortcut (Yael, 2026-11-29): jump straight to any mini-game, skipping registration. Off with testMenu: false.
+    if (C.testMenu) {
+      var tm = el('<div class="testnav"><span>Test a game</span>' + T.steps.map(function (s, k) { return '<button data-tg="' + k + '">' + (k + 1) + "</button>"; }).join("") + "</div>");
+      tm.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      tm.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-tg]"); if (!b) return; e.stopPropagation();
+        testGame(+b.getAttribute("data-tg"));
+      });
+      scr.appendChild(tm);
+    }
+    // Word-by-word text was tried and removed (Yael, 2026-11-29: not fluid, pixel squares). Text appears with its frame again.
+    // Images still enter with their own motion (data-fx) and then float.
+    if (false) $$(".frame", scr).forEach(function (f) {
+      var n = 0;
+      $$(".ss-t", f).forEach(function (t) {
+        (function wrap(node) {
+          [].slice.call(node.childNodes).forEach(function (c) {
+            if (c.nodeType === 1) { if (c.tagName !== "BR") wrap(c); return; }
+            if (c.nodeType !== 3 || !c.nodeValue.trim()) return;
+            var frag = document.createDocumentFragment();
+            c.nodeValue.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+              var o = document.createElement("span"); o.className = "w";
+              var inner = document.createElement("span"); inner.className = "wi"; inner.style.setProperty("--d", n++); inner.textContent = w;
+              o.appendChild(inner); frag.appendChild(o);
+            });
+            node.replaceChild(frag, c);
+          });
+        })(t);
+      });
+    });
+    stage.appendChild(scr);
+    var frames = $$(".frame", scr), i = 0;
+    function show() {
+      frames.forEach(function (f, k) {
+        var was = f.classList.contains("on");
+        f.classList.toggle("on", k === i);
+        if (was && k !== i) { f.classList.add("out"); later(function () { f.classList.remove("out"); }, 800); } // words leave upwards
+      });
+      // the 1 to 5 circles fill one by one on every frame (Yael, 2026-11-26): the current step is solid blue,
+      // the steps already passed turn light lilac, the next ones stay white with a blue outline
+      var dots = $$(".attdots span", scr);
+      dots.forEach(function (d) { d.className = ""; });
+      dots.forEach(function (d, k) {
+        later(function () { if (k) dots[k - 1].className = "done"; d.className = "on"; }, 200 + k * 700);
+      });
+    }
+    show();
+    every(function () { i = (i + 1) % frames.length; show(); }, C.attractFrameSeconds * 1000);
+    scr.addEventListener("pointerdown", function (e) {
+      var r = stage.getBoundingClientRect(), k = 2160 / r.width;
+      var rp = el('<div class="ripple"></div>'); rp.style.left = (e.clientX - r.left) * k + "px"; rp.style.top = (e.clientY - r.top) * k + "px";
+      stage.appendChild(rp);
+      later(function () { go("register"); }, 350);
+    }, { once: true });
+  };
+
+  /* 2 · Registration: username, email, country, consent, custom keyboard */
+  var ICONS = {
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>'
+  };
+  var BAD = ["fuck", "shit", "bitch", "cunt", "dick", "pussy", "nazi", "merde", "putain", "puta", "cazzo", "scheisse"];
+  screens.register = function () {
+    var f = { username: "", email: "", country: "", consent: false }, active = "username", shift = false, tried = false;
+    var R = T.register;
+    var scr = el('<div class="screen">' + topbar(true) +
+      // Layout from Yael's design (2026-11-25): 5 step circles, prize line, big title, grey fields with icons, round consent tick.
+      '<div class="reg2">' +
+        '<div class="regdots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>' +
+        (R.prize ? '<p class="regprize">' + esc(R.prize) + "</p>" : '<div class="regprize-gap"></div>') +
+        '<h1 class="regtitle">' + esc(R.title) + "</h1>" +
+        '<div class="rfields">' +
+          rfield("username", ICONS.user) + rfield("email", ICONS.mail) + rfield("country", ICONS.globe) +
+          '<div class="consent rc" data-consent><div class="box round"></div><div><p class="ctext">' + esc(R.consent) + '</p><p class="disc" data-disc></p></div></div><div class="errmsg" data-e="consent"></div>' +
+          (R.required ? '<p class="reqline">' + esc(R.required) + "</p>" : "") +
+        "</div>" +
+      "</div>" +
+      // main button: same full-width ZO Blue button as the rest of the app, right above the keyboard
+      '<div class="regfoot"><button class="cta" data-start>' + esc(R.start) + "</button></div>" +
+      '<div class="kb" data-kb></div></div>');
+    stage.appendChild(scr); bindExit();
+
+    function rfield(k, icon) {
+      // Country shows a dropdown arrow (copy review 2026-11-29)
+      var chev = k === "country" ? '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' : "";
+      return '<div class="field rf" data-f="' + k + '"><span class="ic">' + icon + '</span><div class="val"></div>' + chev + '</div><div class="errmsg" data-e="' + k + '"></div>';
+    }
+    function disclaimer() { return T.disclaimers.byCountry[f.country] || T.disclaimers.default || ""; }
+    function errors() {
+      var e = {};
+      var u = f.username.trim();
+      if (u.length < C.usernameMin || u.length > C.usernameMax) e.username = R.errors.username;
+      else if (BAD.some(function (w) { return u.toLowerCase().indexOf(w) >= 0; })) e.username = R.errors.usernameBad;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) e.email = R.errors.email;
+      if (!f.country) e.country = R.errors.country;
+      if (!f.consent) e.consent = R.errors.consent;
+      return e;
+    }
+    function render() {
+      var e = errors();
+      $$(".field", scr).forEach(function (fd) {
+        var k = fd.getAttribute("data-f"), v = f[k];
+        fd.classList.toggle("active", k === active);
+        fd.classList.toggle("err", tried && !!e[k]);
+        var ph = k === "username" ? R.usernameHint : k === "email" ? R.emailHint : R.countryHint;
+        if (k === "country" && listO) { v = q; if (!q && f.country) ph = f.country; } // while typing, the box shows the search text
+        $(".val", fd).innerHTML = v ? esc(v) : '<span class="ph">' + esc(ph) + "</span>";
+      });
+      ["username", "email", "country", "consent"].forEach(function (k) { $('[data-e="' + k + '"]', scr).textContent = tried && e[k] ? e[k] : ""; });
+      $(".box", scr).classList.toggle("on", f.consent);
+      $("[data-disc]", scr).textContent = disclaimer();
+      $("[data-start]", scr).classList.toggle("dim", Object.keys(e).length > 0);
+      keyboard();
+    }
+    function keyboard() {
+      var kb = $("[data-kb]", scr);
+      if (!active || (active === "country" && !listO)) { kb.style.visibility = "hidden"; return; }
+      kb.style.visibility = "visible";
+      var h = "";
+      if (active === "country") { // typing filters the country list (copy review 2026-11-29)
+        ["qwertyuiop", "asdfghjkl", "zxcvbnm"].forEach(function (r, ri) {
+          h += '<div class="r">' + r.split("").map(function (c) { return '<button class="key" data-k="' + c + '">' + c + "</button>"; }).join("") +
+            (ri === 2 ? '<button class="key w" data-k="back">\u232b</button>' : "") + "</div>";
+        });
+        h += '<div class="r"><button class="key w sp" data-k="space">space</button><button class="key w blue" data-k="done">Done</button></div>';
+        kb.innerHTML = h; return;
+      }
+      var rows = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
+      rows.forEach(function (r, ri) {
+        h += '<div class="r">';
+        if (ri === 3 && active === "username") h += '<button class="key w" data-k="shift">' + (shift ? "ABC" : "abc") + "</button>";
+        r.split("").forEach(function (c) { var ch = shift && active === "username" ? c.toUpperCase() : c; h += '<button class="key" data-k="' + ch + '">' + ch + "</button>"; });
+        if (ri === 3) h += '<button class="key w" data-k="back">⌫</button>';
+        h += "</div>";
+      });
+      h += '<div class="r">' + (active === "email" ? '<button class="key w" data-k="@">@</button><button class="key" data-k=".">.</button><button class="key w" data-k=".com">.com</button><button class="key w xw" data-k="@gmail.com">@gmail.com</button>' +
+          '<button class="key" data-k="_">_</button><button class="key" data-k="-">-</button>'
+        : '<button class="key" data-k="-">-</button><button class="key w sp" data-k="space">space</button>') + // space bar for the full name (copy review 2026-11-29)
+        '<button class="key w blue" data-k="next">Next</button></div>';
+      kb.innerHTML = h;
+    }
+    scr.addEventListener("pointerdown", function (e) {
+      var key = e.target.closest("[data-k]");
+      if (key) {
+        e.preventDefault();
+        var k = key.getAttribute("data-k");
+        if (active === "country" && listO) { // typing in the country box filters the dropdown under it
+          if (k === "done") return closeCountries();
+          if (k === "back") q = q.slice(0, -1);
+          else if (k === "space") { if (q && q.slice(-1) !== " ") q += " "; }
+          else if (q.length < 30) q += (!q || q.slice(-1) === " ") ? k.toUpperCase() : k;
+          // a full country name typed out counts as picked
+          var exact = T.countries.filter(function (c) { return c.toLowerCase() === q.trim().toLowerCase(); })[0];
+          if (exact) f.country = exact;
+          render(); return listFilter();
+        }
+        if (k === "shift") shift = !shift;
+        else if (k === "space") { if (active === "username" && f.username && f.username.slice(-1) !== " " && f.username.length < C.usernameMax) f.username += " "; }
+        else if (k === "back") f[active] = f[active].slice(0, -1);
+        else if (k === "next") active = active === "username" ? "email" : "country";
+        else {
+          var max = active === "username" ? C.usernameMax : 80;
+          if (k.charAt(0) === "@" && f[active].indexOf("@") >= 0) f[active] = f[active].slice(0, f[active].indexOf("@")); // one @ only
+          // the name starts each word with a capital letter (copy review 2026-11-29)
+          if (active === "username" && /^[a-z]$/.test(k) && (!f.username || f.username.slice(-1) === " ")) k = k.toUpperCase();
+          if (f[active].length + k.length <= max) f[active] += active === "email" ? k.toLowerCase() : k;
+        }
+        if (active === "country") return openCountries();
+        return render();
+      }
+      if (listO) return; // while the list is open, only the keyboard and the list react
+      var fd = e.target.closest("[data-f]");
+      if (fd) { active = fd.getAttribute("data-f"); if (active === "country") return openCountries(); return render(); }
+      if (e.target.closest("[data-consent]")) { f.consent = !f.consent; return render(); }
+      if (e.target.closest("[data-start]")) {
+        tried = true;
+        if (Object.keys(errors()).length) return render();
+        var p = { username: f.username.trim(), email: f.email.trim(), country: f.country, consent: true };
+        saveLead(p);
+        S = { player: p, step: 0, total: 0, scores: [], times: [], startedAt: Date.now() };
+        return go("instruction");
+      }
+    });
+    // Country (Yael, 2026-11-29): the field is a typing box. Tapping it opens the keyboard and a dropdown right under
+    // the box; each letter typed narrows the dropdown, and a tap on a country picks it and closes the dropdown.
+    // Only a tap that starts AND ends inside the dropdown picks a country (2026-11-26), so a scroll never picks one.
+    // A tap anywhere else, or Done on the keyboard, closes the dropdown and keeps the country picked before.
+    var listO = null, listBg = null, q = "";
+    function listFilter() {
+      if (!listO) return;
+      var n = 0, s = q.trim().toLowerCase();
+      $$(".opt", listO).forEach(function (x) {
+        var c = x.getAttribute("data-c"), lc = c.toLowerCase(), ok = !s || lc.indexOf(s) === 0 || lc.indexOf(" " + s) >= 0;
+        x.style.display = ok ? "" : "none"; if (ok) n++;
+        x.classList.toggle("on", c === f.country);
+        // the letters typed so far are shown in bold
+        var at = s ? (lc.indexOf(s) === 0 ? 0 : lc.indexOf(" " + s) + 1) : -1;
+        x.innerHTML = ok && at >= 0 ? esc(c.slice(0, at)) + "<b>" + esc(c.slice(at, at + s.length)) + "</b>" + esc(c.slice(at + s.length)) : esc(c);
+      });
+      $("[data-none]", listO).style.display = n ? "none" : "";
+      listO.scrollTop = 0;
+    }
+    function closeCountries() {
+      if (!listO) return;
+      listO.parentNode.removeChild(listO); listBg.parentNode.removeChild(listBg);
+      listO = listBg = null; q = ""; active = ""; render();
+    }
+    function openCountries() {
+      if (listO) return;
+      q = "";
+      var o = el('<div class="dd" data-ov>' +
+        T.countries.map(function (c) { return '<div class="opt" data-c="' + esc(c) + '">' + esc(c) + "</div>"; }).join("") +
+        '<div class="lnone" data-none style="display:none">' + esc(R.countryNone || "No country found") + "</div></div>");
+      listO = o; active = "country"; render();
+      // place it right under the country box, down to the top of the keyboard
+      var sr = stage.getBoundingClientRect(), sc = sr.height / 3840 || 1;
+      var fr = $('[data-f="country"]', scr).getBoundingClientRect(), kbH = $("[data-kb]", scr).offsetHeight;
+      o.style.left = Math.round((fr.left - sr.left) / sc) + "px";
+      o.style.width = Math.round(fr.width / sc) + "px";
+      o.style.top = Math.round((fr.bottom - sr.top) / sc + 16) + "px";
+      o.style.maxHeight = Math.max(300, 3840 - kbH - 40 - parseInt(o.style.top, 10)) + "px"; // shrinks to the matches, never under the keyboard
+      var bg = el('<div class="listbg"></div>'), bgDown = false;
+      bg.addEventListener("pointerdown", function (e) { e.stopPropagation(); bgDown = true; });
+      bg.addEventListener("pointerup", function (e) { e.stopPropagation(); if (bgDown) closeCountries(); });
+      bg.style.bottom = kbH + "px";
+      listBg = bg;
+      stage.appendChild(bg); stage.appendChild(o); listFilter();
+      var startY = 0, moved = false, down = false;
+      o.addEventListener("pointerdown", function (e) { e.stopPropagation(); startY = e.clientY; moved = false; down = true; });
+      o.addEventListener("pointermove", function (e) { if (Math.abs(e.clientY - startY) > 12) moved = true; });
+      o.addEventListener("pointerup", function (e) {
+        if (!down || moved) return; down = false; // only a full tap that started inside the dropdown counts
+        var c = e.target.closest("[data-c]"); if (!c) return;
+        f.country = c.getAttribute("data-c");
+        $$(".opt", o).forEach(function (x) { x.classList.toggle("on", x === c); });
+        later(closeCountries, 220);
+      });
+    }
+    render();
+  };
+
+  /* Step layout (Yael's design, 2026-11-24): light band with logo, blue step card with the
+     step name and 5 numbered circles, a bordered content box with the ZO watermark,
+     and one bottom element (START button or timer bar). Used by every screen of a step. */
+  function shell(o) {
+    var st = T.steps[S.step], c = "";
+    for (var i = 0; i < 5; i++) c += '<span class="c' + (i < S.step ? " done" : i === S.step ? " on" : "") + '">' + (i + 1) + "</span>";
+    // Header (Yael, 2026-11-26): big short name, a small thin ®, the long name small next to it, tagline below.
+    var sub = st.tagline;
+    var sn = esc(st.short).replace("®", '<sup class="rmark">®</sup>') +
+      (st.short !== st.name ? '<span class="snx">' + esc(st.headName || st.name) + "</span>" : "");
+    return '<div class="screen shell">' +
+      '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"><div class="bandr">' +
+        '<span class="meta">Total <b class="num" data-total>' + (o.total != null ? o.total : S.total) + "</b></span>" +
+        (o.exit ? '<button class="exit" data-exit>Exit</button>' : "") + "</div></div>" +
+      '<div class="stepcard"><div class="' + (o.sweep ? "sweep" : "") + '"><div class="sn">' + sn + '</div><div class="sub">' + esc(sub) + "</div></div>" +
+        '<div class="circles">' + c + "</div></div>" +
+      '<div class="gbox" data-box>' + (o.box || "") + "</div>" +
+      '<div class="foot">' + (o.foot || "") + "</div></div>";
+  }
+  // Goal copy: **word** = bold, a line break = new line on the big instruction. The small header shows it plain.
+  function goalRich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
+  // Optional per-step size for the big instruction (step.goalSize, px); the docked header line ignores it.
+  function bigSize(st) { return st.goalSize ? ' style="--gs:' + st.goalSize + 'px"' : ""; }
+  function goalPlain(s) { return esc(String(s).replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ")); }
+  // The header instruction keeps the same size in every game (50 px) and wraps to 2 lines when it is long
+  // (Yael, 2026-11-26; replaces the 2026-11-25 shrink-to-one-line rule).
+  function fitHead(scr) {}
+  function boxhead(left, right) {
+    return '<div class="boxhead"><span>' + left + "</span>" + (right != null ? "<span>" + right + "</span>" : "") + "</div>";
+  }
+  function timerBar(secs, frac) {
+    var n = String(secs).padStart(2, "0");
+    return '<div class="timer" data-timer><span class="tnum" data-tn>' + n + '</span><div class="fill" data-fill style="width:' + (frac * 100) + '%"><span class="tnum" data-tn>' + n + "</span></div></div>";
+  }
+  function setTimer(scr, secs, frac, warn) {
+    var n = String(secs).padStart(2, "0");
+    $$("[data-tn]", scr).forEach(function (e) { e.textContent = n; });
+    $("[data-fill]", scr).style.width = Math.max(0, frac * 100) + "%";
+    $("[data-timer]", scr).classList.toggle("warn", warn);
+  }
+
+  /* 3 · Step instruction (player-paced) */
+  screens.instruction = function () {
+    var st = T.steps[S.step];
+    var hello = ""; // no "Hi {username}" greeting (removed by Yael, 2026-11-25)
+    var scr = el(shell({ exit: true, sweep: S.step > 0,
+      // Instruction text large, black and centred (Yael, 2026-11-24); it shrinks into the box header when the game starts.
+      box: '<div class="bigins"' + bigSize(st) + '>' + hello + goalRich(st.goal) + "</div>" + ((window.ZO_HINTS || {})[st.id] ? window.ZO_HINTS[st.id](st) :
+        '<div class="hand"></div><p class="hintcap">' + esc(st.hint) + '</p><span class="badge boxbadge">Gesture hint placeholder · ' + esc(st.game) + "</span>"),
+      foot: '<button class="cta" data-go>Start</button>' }));
+    stage.appendChild(scr); bindExit();
+    $("[data-go]", scr).addEventListener("click", function () { go("countdown"); });
+  };
+
+  /* 4 · Countdown 3, 2, 1, GO! (inside the game box) */
+  screens.countdown = function () {
+    var st = T.steps[S.step];
+    var scr = el(shell({ box: boxhead(goalPlain(st.line || st.goal), "0 pts").replace('class="boxhead"', 'class="boxhead hide"') +
+      '<div class="bigins" data-big' + bigSize(st) + '>' + goalRich(st.goal) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
+    scr.classList.add("still"); // same layout as the instruction screen: no slide-in, so the text does not jump
+    stage.appendChild(scr); fitHead(scr);
+    var o = $("[data-cd]", scr), seq = [];
+    for (var n = C.countdownSeconds; n >= 1; n--) seq.push(String(n));
+    seq.push("GO!");
+    // the big instruction shrinks and moves up into the box header, then the countdown runs
+    var big = $("[data-big]", scr), head = $(".boxhead", scr), DOCK = 900;
+    // Smooth hand-over (Yael, 2026-11-29): the big text never re-wraps or changes font. It glides up and scales down
+    // as one block (transform only) towards the header line, fading out, while the header line fades in under it.
+    later(function () {
+      var hs = head.firstChild, b = big.getBoundingClientRect(), h = hs.getBoundingClientRect();
+      var k = Math.max(0.2, Math.min(1, h.height / b.height)), dx = (h.left + h.width / 2) - (b.left + b.width / 2), dy = h.top - b.top;
+      var ez = "cubic-bezier(.45,0,.2,1)", f = stage.getBoundingClientRect().width / stage.offsetWidth || 1;
+      big.style.transformOrigin = "50% 0";
+      big.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx / f + "px," + dy / f + "px) scale(" + k + ")", opacity: 0 }],
+        { duration: DOCK - 40, easing: ez, fill: "forwards" });
+      head.classList.remove("hide"); head.animate([{ borderBottomColor: "transparent" }, { borderBottomColor: "transparent", offset: 0.4 }, { borderBottomColor: getComputedStyle(head).borderBottomColor }], { duration: DOCK - 40 });
+      hs.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 0, offset: 0.55 }, { opacity: 1, transform: "none" }], { duration: DOCK - 40, easing: ez });
+      if (hs.nextSibling) hs.nextSibling.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: DOCK - 40 });
+    }, 40);
+    seq.forEach(function (txt, k) { later(function () { o.innerHTML = '<div class="count">' + txt + "</div>"; }, DOCK + k * 800); });
+    later(function () { S.stepStart = Date.now(); go("game"); }, DOCK + seq.length * 800);
+  };
+
+  /* 5 · Mini-game (placeholder): tap targets for N seconds */
+  screens.game = function () {
+    var st = T.steps[S.step], dur = gameSeconds() * 1000, left = dur, score = 0, last = performance.now(), spawnAcc = 0;
+    var G = (window.ZO_GAMES || {})[st.id], mod = null;
+    S.got = null; // names the player caught or matched, for the summary highlight (Yael 2026-12-01)
+    var scr = el(shell({ exit: true,
+      box: boxhead(goalPlain(st.line || st.goal), '<b data-ss>0</b> pts') + (G ? "" : '<span class="badge boxbadge">Game ' + (S.step + 1) + " · " + esc(st.game) + " · placeholder: tap blue +10, grey −5</span>"),
+      foot: timerBar(gameSeconds(), 1) }));
+    scr.classList.add("still");
+    stage.appendChild(scr); bindExit(); fitHead(scr);
+    var area = $("[data-box]", scr);
+
+    function floatText(x, y, txt, neg) {
+      var f = el('<div class="float' + (neg ? " neg" : "") + '">' + txt + "</div>");
+      f.style.left = x + "px"; f.style.top = y + "px"; area.appendChild(f); later(function () { f.remove(); }, 800);
+    }
+    function spawn() {
+      var bad = Math.random() < 0.3, w = area.clientWidth, h = area.clientHeight;
+      var t = el('<div class="target' + (bad ? " bad" : "") + '">' + (bad ? "−5" : "+10") + "</div>");
+      var x = 220 + Math.random() * (w - 440), y = 520 + Math.random() * (h - 900);
+      t.style.left = x + "px"; t.style.top = y + "px"; area.appendChild(t);
+      var life = later(function () { t.classList.add("gone"); later(function () { t.remove(); }, 260); }, 1500);
+      t.addEventListener("pointerdown", function (e) {
+        e.stopPropagation(); if (paused || t.classList.contains("hit")) return;
+        clearTimeout(life); t.classList.add("hit"); later(function () { t.remove(); }, 360);
+        var pts = bad ? C.scoring.placeholderMiss : C.scoring.placeholderHit;
+        score = Math.max(0, score + pts); $("[data-ss]", scr).textContent = score;
+        floatText(x, y - 200, (pts > 0 ? "+" : "−") + Math.abs(pts), pts < 0);
+      });
+    }
+    if (G) mod = G({ area: area, step: st, duration: dur, later: later, float: floatText,
+      isPaused: function () { return paused; },
+      toLocal: function (e) { var r = area.getBoundingClientRect(), k = area.offsetWidth / r.width; return { x: (e.clientX - r.left) * k - 4, y: (e.clientY - r.top) * k - 4 }; } });
+    function tick(now) {
+      var dt = Math.min(50, now - last); last = now;
+      if (!paused) {
+        left -= dt;
+        if (mod) {
+          mod.tick(dt, dur - left);
+          if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; $("[data-ss]", scr).textContent = score; return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }
+          if (mod.score() !== score) { score = mod.score(); $("[data-ss]", scr).textContent = score; }
+        }
+        else { spawnAcc += dt; if (spawnAcc > 650) { spawnAcc = 0; spawn(); } }
+        setTimer(scr, Math.max(0, Math.ceil(left / 1000)), left / dur, left <= 5000);
+        if (left <= 0) { if (mod) { mod.end(); score = mod.score(); S.got = mod.got ? mod.got() : null; $("[data-ss]", scr).textContent = score; } return timesUp(score); }
+      }
+      frame(tick);
+    }
+    frame(tick);
+  };
+
+  function timesUp(score, msg) {
+    current = "timesup"; clearTimers();
+    $$(".target").forEach(function (t) { t.style.pointerEvents = "none"; });
+    var o = el('<div class="overlay"><div class="stamp">' + esc(msg || T.game.timesUp) + "</div></div>");
+    $("[data-box]").appendChild(o);
+    S.scores.push(score); S.times.push(Date.now() - S.stepStart);
+    later(function () { go("reveal", score); }, C.timesUpMs);
+  }
+
+  /* 6 · Step reveal: points fly into the total, then the step's products */
+  screens.reveal = function (score) {
+    var st = T.steps[S.step], before = S.total; S.total += score;
+    var last = S.step === 4, label = last ? T.game.seeResults : T.game.nextStep;
+    // packshot for each product name, when the step has one (Yael, 2026-11-29: show the real products in the summary)
+    var shots = {};
+    [].concat.apply([], (st.products || []).map(function (p) { return Array.isArray(p) ? p : [p]; }))
+      .concat((st.pairs || []).map(function (p) { return { name: p.product, img: p.img }; }))
+      .forEach(function (p) { if (p && p.name && p.img) shots[p.name] = p.img; });
+    // Steps 1, 3 and 4 (Yael 2026-12-01): every product is listed, the ones caught or matched are highlighted, the rest dimmed.
+    var got = Array.isArray(S.got) ? S.got : null;
+    function hl(name) { return got ? (got.indexOf(name) >= 0 ? " got" : " miss") : ""; }
+    var cats = st.reveal.map(function (c, ci) {
+      if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + (st.pairs || []).map(function (p, k) {
+        return '<div class="prow' + hl(p.product) + '" style="animation-delay:' + (0.6 + k * 0.08) + 's"><span class="pc">' + esc(p.concern.toUpperCase()) + '</span><span class="pa">\u2192</span>' +
+          (p.img ? '<img class="chipimg" src="' + esc(p.img) + '" alt="">' : "") + '<span class="pp">' + esc(p.product) + "</span></div>";
+      }).join("") + "</div></div>";
+      return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="chips">' +
+        c.items.map(function (it, k) {
+          var pic = shots[it] ? '<img class="chipimg" src="' + esc(shots[it]) + '" alt="">' : (Object.keys(shots).length ? "" : "<i></i>"); // no grey box next to the solar threats
+          return '<div class="chip' + (shots[it] ? " withimg" : "") + hl(it) + '" style="animation-delay:' + (0.6 + ci * 0.3 + k * 0.08) + 's">' + pic + esc(it) + "</div>";
+        }).join("") + "</div></div>";
+    }).join("");
+    var scr = el(shell({ total: before,
+      box: boxhead("Step " + (S.step + 1) + " completed", "+" + score + " pts") + '<div class="reveal"><div class="earned num">+' + score + ' points</div><div class="cats">' + cats + "</div></div>",
+      foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
+    stage.appendChild(scr);
+    var tEl = $("[data-total]", scr), t0 = performance.now();
+    function count(now) { var k = Math.min(1, (now - t0 - 500) / 700); if (k > 0) tEl.textContent = Math.round(before + score * k); if (k < 1) frame(count); }
+    frame(count);
+    function next() { if (last) { finish(); } else { go("nextstep"); } }
+    $("[data-next]", scr).addEventListener("click", next);
+    later(next, C.stepRevealSeconds * 1000);
+  };
+
+  /* 7 · Next step transition: the next circle fills, the next step name sweeps in */
+  screens.nextstep = function () {
+    S.step += 1;
+    var scr = el(shell({ sweep: true, foot: '<button class="cta" style="opacity:.25">Start</button>' }));
+    stage.appendChild(scr);
+    later(function () { go("instruction"); }, C.nextStepMs);
+  };
+
+  function finish() {
+    var s = { status: "completed", email: S.player.email, username: S.player.username, country: S.player.country, score: S.total,
+      stepScores: S.scores, stepTimes: S.times, stepsDone: 5, startedAt: S.startedAt, finishedAt: Date.now(), day: today(), market: C.market };
+    logSession(s);
+    go("results", s);
+  }
+
+  /* 8 · Results and leaderboard (one screen) */
+  screens.results = function (me) {
+    var b = board(), key = me.email.toLowerCase();
+    var idx = b.findIndex(function (s) { return s.email.toLowerCase() === key; });
+    var rank = idx + 1, bestScore = idx >= 0 ? b[idx].score : me.score;
+    function pod(i, cls) {
+      var s = b[i];
+      if (!s) return '<div class="pod ' + cls + ' empty"><div class="who">·</div><div class="pts">–</div><div class="blk">' + (i + 1) + "</div></div>";
+      return '<div class="pod ' + cls + (i === idx ? " me" : "") + '"><div class="who">' + esc(pubName(s.username)) + '</div><div class="pts num">' + s.score + ' pts</div><div class="blk">' + (i + 1) + "</div></div>";
+    }
+    var from = rank <= 3 ? 3 : Math.max(3, rank - 3), rows = "";
+    for (var i = from; i < Math.min(b.length, from + 5); i++) {
+      rows += '<div class="lrow' + (i === idx ? " me" : "") + '" style="animation-delay:' + (0.8 + (i - from) * 0.1) + 's"><span class="rk">' + String(i + 1).padStart(2, "0") +
+        '</span><span class="av"></span><span class="nm">' + esc(pubName(b[i].username)) + '</span><span class="pt num">' + b[i].score + "</span></div>";
+    }
+    var R = T.results, circles = "";
+    for (var ci = 0; ci < 5; ci++) circles += '<span class="c done">' + (ci + 1) + "</span>";
+    // Same design language as the step screens (copy review 2026-11-29): band, blue card, bordered box, main button.
+    var scr = el('<div class="screen shell results2">' +
+      '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"><div class="bandr"><span class="meta">Total <b class="num">' + me.score + "</b></span></div></div>" +
+      '<div class="stepcard"><div><div class="sn">' + esc(R.title) + '</div><div class="sub">' + esc(R.done) + "</div></div>" +
+        '<div class="circles">' + circles + "</div></div>" +
+      '<div class="gbox" data-box>' + boxhead(esc(R.board), esc(R.ranked) + " <b>" + ordinal(rank) + "</b>") +
+        '<div class="results">' +
+          '<div class="earned num"><span data-count>0</span> points</div>' +
+          (bestScore > me.score ? '<span class="small">' + esc(R.best) + ": " + bestScore + "</span>" : "") +
+          '<div class="podium">' + pod(1, "p2") + pod(0, "p1") + pod(2, "p3") + "</div>" +
+          '<div class="rows">' + rows + "</div>" +
+          '<p class="body prize">' + esc(T.prizeReminder) + "</p>" +
+        "</div></div>" +
+      '<div class="foot"><button class="cta autobar" style="--d:' + C.resultsSeconds + 's">' + esc(R.again) + "</button></div></div>");
+    stage.appendChild(scr);
+    var c = $("[data-count]", scr), t0 = performance.now();
+    function count(now) { var k = Math.min(1, (now - t0) / 1200); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
+    frame(count);
+    // The Thank you screen was removed (copy review 2026-11-29): results go straight back to the screensaver.
+    scr.addEventListener("click", function () { go("attract"); });
+    later(function () { go("attract"); }, C.resultsSeconds * 1000);
+  };
+
+  /* 9 · Thank you, then back to the screensaver */
+  screens.thanks = function (me) {
+    var n = C.thankYouSeconds;
+    var scr = el('<div class="screen">' + topbar(false) +
+      '<div class="intro" style="justify-content:center;text-align:center;align-items:center">' +
+      '<h1 class="h1">' + esc(T.thanks.title) + ", " + esc(pubName(me.username)) + '</h1><p class="h3">' + esc(T.thanks.line) + "</p>" +
+      (T.thanks.gift ? '<p class="body">' + esc(T.thanks.gift) + "</p>" : "") +
+      '<p class="meta" data-n>Back to start in ' + n + " s</p></div></div>");
+    stage.appendChild(scr);
+    every(function () { n -= 1; $("[data-n]", scr).textContent = "Back to start in " + Math.max(0, n) + " s"; if (n <= 0) go("attract"); }, 1000);
+    S = null;
+  };
+
+  /* ================= ADMIN ================= */
+  function adminPin() {
+    paused = true;
+    var code = "";
+    var keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "⌫"].map(function (k) { return '<button class="key" data-p="' + k + '">' + k + "</button>"; }).join("");
+    var o = el('<div class="overlay veil" data-ov><div class="panel" style="align-items:center"><p class="meta">Admin · enter PIN</p><div class="pin">' +
+      "<span></span><span></span><span></span><span></span></div><div class=\"pad\">" + keys + "</div></div></div>");
+    stage.appendChild(o);
+    o.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
+      var b = e.target.closest("[data-p]"); if (!b) return;
+      var k = b.getAttribute("data-p");
+      if (k === "×") { o.remove(); paused = false; poke(); return; }
+      if (k === "⌫") code = code.slice(0, -1); else code += k;
+      $$(".pin span", o).forEach(function (s, i) { s.classList.toggle("on", i < code.length); });
+      if (code.length === 4) {
+        if (code === String(C.adminPin)) { o.remove(); adminPanel(); }
+        else { code = ""; later(function () { $$(".pin span", o).forEach(function (s) { s.classList.remove("on"); }); }, 250); }
+      }
+    });
+  }
+
+  function csv(rows) {
+    return rows.map(function (r) { return r.map(function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+  }
+  function download(name, text) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // Jump straight to a mini-game with a "tester" player (screensaver pill when testMenu is on, or the admin panel).
+  function testGame(k) {
+    S = { player: { username: "tester", email: "tester@test", country: "Other", test: true }, step: k, total: 0, scores: [], times: [], startedAt: Date.now() };
+    go("instruction");
+  }
+  function adminPanel() {
+    paused = true;
+    var sessions = store.get("sessions", []), leads = store.get("leads", {}), d = today();
+    var todayS = sessions.filter(function (s) { return s.day === d; });
+    var done = todayS.filter(function (s) { return s.status === "completed"; }).length;
+    var o = el('<div class="overlay veil" data-ov><div class="panel">' +
+      '<h2 class="h3">Admin</h2>' +
+      '<div class="stats">Players (all time): ' + Object.keys(leads).length + "<br>Sessions today: " + todayS.length + " · completed " + done + " · abandoned " + (todayS.length - done) +
+      "<br>Leaderboard: " + (C.leaderboardReset === "daily" ? "resets daily" : "whole congress") + " · market " + esc(C.market) + "</div>" +
+      // Client, 2026-12-01: right after 16:30 the team needs today's top 3 (name, email, score) to invite them at 17:00.
+      '<button class="btn" data-a="top3">Today\u2019s top 3 (show + CSV)</button>' +
+      '<button class="btn" data-a="leads">Export players (CSV)</button>' +
+      '<button class="btn" data-a="sessions">Export sessions (CSV)</button>' +
+      '<button class="btn" data-a="demo">Add 8 test players</button>' +
+      // Test a game (Yael, 2026-11-30): moved here from the screensaver so the client never sees it.
+      '<div class="admtest">Test a game ' + T.steps.map(function (s, k) { return '<button class="btn" data-tg="' + k + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
+      '<div class="toggle" data-a="fast"><div class="box' + (fast() ? " on" : "") + '"></div>Fast test mode (6 s games)</div>' +
+      '<button class="btn" data-a="reset">Reset leaderboard</button>' +
+      '<button class="btn" data-a="wipe">Delete all data</button>' +
+      '<p class="small" data-msg></p>' +
+      '<button class="btn primary" data-a="close">Close</button></div></div>');
+    stage.appendChild(o);
+    var armed = "";
+    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    o.addEventListener("click", function (e) {
+      var tg = e.target.closest("[data-tg]");
+      if (tg) { o.remove(); paused = false; testGame(+tg.getAttribute("data-tg")); return; }
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var a = b.getAttribute("data-a"), msg = $("[data-msg]", o);
+      if (a === "close") { o.remove(); paused = false; poke(); if (current === "attract") go("attract"); return; }
+      if (a === "top3") {
+        var t3 = board().filter(function (s) { return s.day === d; }).slice(0, 3), r3 = [["rank", "full_name", "email", "country", "score", "finished"]];
+        t3.forEach(function (s, i) { r3.push([i + 1, s.username, s.email, s.country, s.score, new Date(s.finishedAt).toISOString()]); });
+        msg.innerHTML = t3.length ? t3.map(function (s, i) { return (i + 1) + ". " + esc(s.username) + " \u00b7 " + esc(s.email) + " \u00b7 " + s.score + " pts"; }).join("<br>") : "No completed games today yet.";
+        if (t3.length) download("zo5-top3-" + d + ".csv", csv(r3));
+        return;
+      }
+      if (a === "leads") {
+        var rows = [["email", "username", "country", "consent", "plays", "first_seen", "last_seen"]];
+        Object.keys(leads).forEach(function (k) { var l = leads[k]; rows.push([l.email, l.username, l.country, l.consent, l.plays, new Date(l.firstSeen).toISOString(), new Date(l.lastSeen).toISOString()]); });
+        download("zo5-players-" + d + ".csv", csv(rows)); msg.textContent = "Players exported to the Downloads folder.";
+      }
+      if (a === "sessions") {
+        var r2 = [["status", "reason", "email", "username", "country", "market", "score", "step_scores", "step_times_ms", "steps_done", "started", "finished"]];
+        sessions.forEach(function (s) { r2.push([s.status, s.reason || "", s.email, s.username, s.country, s.market, s.score, s.stepScores.join("|"), s.stepTimes.join("|"), s.stepsDone, new Date(s.startedAt).toISOString(), new Date(s.finishedAt).toISOString()]); });
+        download("zo5-sessions-" + d + ".csv", csv(r2)); msg.textContent = "Sessions exported to the Downloads folder.";
+      }
+      if (a === "demo") {
+        var names = ["DrMartin", "SkinPro", "Derm_Lea", "Aesthetica", "DrRossi", "ClinicaSol", "Dr_Weber", "GlowMD"], all = store.get("sessions", []), now = Date.now();
+        names.forEach(function (n, i) { all.push({ status: "completed", email: "test" + i + "@example.com", username: n, country: "France", score: 120 + Math.round(Math.random() * 400), stepScores: [], stepTimes: [], stepsDone: 5, startedAt: now - 300000, finishedAt: now - 1000 * (i + 1), day: d, market: C.market, test: true }); });
+        store.set("sessions", all); sessions = all; msg.textContent = "8 test players added to today's leaderboard.";
+      }
+      if (a === "fast") { store.set("fast", !fast()); $(".box", b).classList.toggle("on", fast()); }
+      if (a === "reset" || a === "wipe") {
+        if (armed !== a) { armed = a; msg.textContent = "Tap the same button again to confirm."; return; }
+        if (a === "reset") { store.set("resetAt", Date.now()); msg.textContent = "Leaderboard reset. Player data is kept."; }
+        else { ["sessions", "leads", "resetAt"].forEach(function (k) { try { localStorage.removeItem("zo5." + k); } catch (x) { /* ignore */ } }); sessions = []; leads = {}; msg.textContent = "All data deleted."; }
+      }
+      armed = "";
+    });
+  }
+
+  // Hooks for the review layer of the online prototype (js/review.js, loaded only by the preview, never on the kiosk):
+  // which screen is showing, freeze the game and idle timers while someone comments, and open any screen directly.
+  var STEP_SCREENS = { instruction: 1, countdown: 1, game: 1, reveal: 1, nextstep: 1, timesup: 1 };
+  window.ZO_APP = {
+    stage: stage,
+    key: function () { return current + (S && STEP_SCREENS[current] ? ":" + (S.step + 1) : ""); },
+    // While a reviewer comments: games and idle stop (paused); screens that move on by themselves stop their timers,
+    // and start again from the beginning when comment mode ends.
+    setPaused: function (v) {
+      paused = !!v;
+      if (v && current !== "game") { clearTimers(); return "stopped"; }
+      if (!v) poke();
+    },
+    open: function (key) {
+      var m = /^([a-z]+)(?::(\d))?$/.exec(key || ""); if (!m) return false;
+      var name = m[1] === "countdown" || m[1] === "timesup" || m[1] === "nextstep" ? "instruction" : m[1];
+      if (!screens[name]) return false;
+      closeOverlays();
+      var tester = { username: "reviewer", email: "reviewer@test", country: "Other", test: true };
+      if (m[2]) S = { player: tester, step: Math.max(0, Math.min(4, +m[2] - 1)), total: 0, scores: [], times: [], startedAt: Date.now() };
+      if (name === "reveal") { go("reveal", 60); return true; }
+      if (name === "results" || name === "thanks") {
+        S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
+        var me = { username: "reviewer", score: 290, email: "reviewer@test" };
+        go(name, me); return true;
+      }
+      if (name === "attract" || name === "register") S = name === "attract" ? null : S;
+      go(name); return true;
+    }
+  };
+
+  var devStep = /dev-step=(\d)/.exec(location.hash);
+  if (devStep) { S = { player: { username: "test", email: "test@test", country: "Other", test: true }, step: Math.max(0, Math.min(4, +devStep[1] - 1)), total: 0, scores: [], times: [], startedAt: Date.now() }; go("instruction"); }
+  else go("attract");
+})();

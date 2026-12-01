@@ -1,0 +1,279 @@
+/* Game 2 · Strength · Apply the cream (Specs section 5, game 2; UI from Yael's reference, 2026-11-25).
+   A close-up of textured "before" skin fills the box. Two product cards sit at the bottom. The player taps a
+   product, then paints the skin with a finger: a glossy cream layer spreads and melts away in about 0.5 s,
+   revealing the smooth "after" skin underneath.
+   Score: 1 point per 1% of skin covered (max 100). Milestones at 50, 75 and 90%. At 95% or more the game ends
+   early with the full "after" skin, plus 3 points per second left.
+   Skin images: assets/game2/skin-before.jpg and skin-after.jpg (an aligned pair, to come from Tamooz). Until they
+   exist, a generated placeholder skin is drawn so the game is playable. */
+(function () {
+  "use strict";
+  window.ZO_GAMES = window.ZO_GAMES || {};
+  window.ZO_HINTS = window.ZO_HINTS || {};
+
+  var GRID = 40, FULL = 95, BONUS_PER_SEC = 3, RES = 1; // canvas pixels per stage pixel (full resolution for the real photos)
+  var IMG = { before: "assets/game2/skin-before.jpg", after: "assets/game2/skin-after.jpg" };
+  // preload the photos when the app starts, so they are decoded long before the player reaches step 2
+  var PRE = {};
+  Object.keys(IMG).forEach(function (k) { var im = new Image(); im.src = IMG[k]; PRE[k] = im; });
+  function ready(im) { return im.complete && im.naturalWidth > 0; }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function mk(cls, html) { var d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; return d; }
+
+  /* Product silhouettes (PLACEHOLDER until the real packshots arrive): a tube and a pump bottle, silver. */
+  var SILVER = '<defs><linearGradient id="sv{id}" x1="0" x2="1"><stop offset="0" stop-color="#b9bcc2"/><stop offset=".35" stop-color="#fbfbfc"/><stop offset=".6" stop-color="#e2e4e8"/><stop offset="1" stop-color="#a7abb2"/></linearGradient></defs>';
+  var PACKS = [
+    // tube, cap down
+    function (id) { return '<svg viewBox="0 0 120 330">' + SILVER.replace("{id}", id) +
+      '<path d="M8 8 H112 L104 250 H16 Z" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
+      '<rect x="6" y="2" width="108" height="12" rx="3" fill="#c9ccd1"/>' +
+      '<rect x="22" y="250" width="76" height="76" rx="8" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
+      '<rect x="22" y="262" width="76" height="4" fill="#9da1a8"/><rect x="22" y="304" width="76" height="4" fill="#9da1a8"/>' +
+      '<text x="60" y="40" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="Inter">ZO SKIN HEALTH</text></svg>'; },
+    // pump bottle
+    function (id) { return '<svg viewBox="0 0 120 330">' + SILVER.replace("{id}", id) +
+      '<rect x="44" y="4" width="32" height="40" rx="4" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
+      '<rect x="36" y="42" width="48" height="26" rx="4" fill="#c9ccd1" stroke="#9da1a8" stroke-width="2"/>' +
+      '<rect x="14" y="66" width="92" height="260" rx="12" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
+      '<rect x="14" y="250" width="92" height="4" fill="#9da1a8"/><rect x="14" y="290" width="92" height="4" fill="#9da1a8"/>' +
+      '<text x="60" y="100" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="Inter">ZO SKIN HEALTH</text></svg>'; }
+  ];
+
+  // the real packshot when the step has one, else the silver silhouette
+  function pack(p, i, id) {
+    return p && p.img ? '<img class="sk-img" src="' + esc(p.img) + '" alt="">' : PACKS[i % 2](id);
+  }
+  function pname(p) { return p && p.name ? p.name : String(p); }
+
+  /* Generated placeholder skin: a seeded random so every session looks the same. */
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function noise(g, n, amt, r) {
+    var d = g.getImageData(0, 0, n, n), a = d.data;
+    for (var i = 0; i < a.length; i += 4) { var v = (r() - 0.5) * amt; a[i] += v; a[i + 1] += v * 0.9; a[i + 2] += v * 0.8; }
+    g.putImageData(d, 0, 0);
+  }
+  function blob(g, x, y, rad, color, alpha) {
+    var gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, color.replace("A", alpha)); gr.addColorStop(1, color.replace("A", 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  function makeSkin(n, rough) {
+    var c = document.createElement("canvas"); c.width = c.height = n;
+    var g = c.getContext("2d"), r = rng(7), i;
+    var base = g.createLinearGradient(0, 0, n, n);
+    base.addColorStop(0, "#efc3a9"); base.addColorStop(0.55, "#e3a98c"); base.addColorStop(1, "#cf8f74");
+    g.fillStyle = base; g.fillRect(0, 0, n, n);
+    for (i = 0; i < 6; i++) blob(g, r() * n, r() * n, n * (0.25 + r() * 0.3), "rgba(255,236,222,A)", 0.18);
+    blob(g, n * 0.95, n * 0.35, n * 0.35, "rgba(150,80,60,A)", 0.25); // soft shadow, like the side of the nose
+    if (rough) {
+      for (i = 0; i < 18; i++) blob(g, r() * n, r() * n, n * (0.04 + r() * 0.1), "rgba(196,84,72,A)", 0.22 + r() * 0.15); // redness
+      for (i = 0; i < 10; i++) blob(g, r() * n, r() * n, n * (0.05 + r() * 0.12), "rgba(150,90,60,A)", 0.12);           // uneven tone
+      g.globalAlpha = 1;
+      for (i = 0; i < n * 3.2; i++) { // pores
+        var x = r() * n, y = r() * n, pr = 0.6 + r() * 1.6 * (n / 850);
+        g.fillStyle = "rgba(120,62,46," + (0.18 + r() * 0.25) + ")"; g.beginPath(); g.arc(x, y, pr, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(255,226,210,.25)"; g.beginPath(); g.arc(x - pr * 0.6, y - pr * 0.6, pr * 0.6, 0, Math.PI * 2); g.fill();
+      }
+      g.lineCap = "round";
+      for (i = 0; i < 140; i++) { // fine lines
+        var lx = r() * n, ly = r() * n, ang = -0.6 + r() * 0.5, len = 10 + r() * 40;
+        g.strokeStyle = "rgba(130,70,55," + (0.1 + r() * 0.15) + ")"; g.lineWidth = 0.6 + r();
+        g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + Math.cos(ang) * len, ly + Math.sin(ang) * len); g.stroke();
+      }
+      for (i = 0; i < n * 0.8; i++) { // dry flakes
+        g.fillStyle = "rgba(250,225,212," + (0.25 + r() * 0.3) + ")"; g.fillRect(r() * n, r() * n, 1 + r() * 2.5, 1 + r() * 1.5);
+      }
+      noise(g, n, 26, r);
+    } else noise(g, n, 6, r);
+    return c;
+  }
+  var cache = {};
+  function placeholder(n, rough) { var k = n + (rough ? "r" : "s"); return cache[k] || (cache[k] = makeSkin(n, rough)); }
+
+  /* Instruction screen: a mini skin wiped from before to after, with the % rising, and the two product cards. */
+  /* Instruction screen (Yael, 2026-11-26): no product cards. A finger paints the skin exactly like in the game:
+     zigzag strokes with a hard edge reveal the smooth skin, the % rises, then the demo loops. */
+  var DEMO = { w: 1300, h: 980, r: 150 };
+  window.ZO_HINTS.strength = function (st) {
+    setTimeout(startDemo, 0); // the hint HTML is in the page on the next tick
+    return '<div class="sk-hint"><div class="sk-mini" data-skdemo>' +
+      '<canvas class="sk-c0"></canvas><canvas class="sk-c1"></canvas>' +
+      '<div class="sk-demo">' + pack((st.products || [])[0], 0, "h0") + '</div><div class="sk-finger"></div><span class="sk-pct">Coverage: 0%</span></div>' +
+      '<p class="sk-cap">' + esc(st.hint) + "</p></div>";
+  };
+  function startDemo() {
+    var box = document.querySelector("[data-skdemo]"); if (!box) return;
+    var cs = box.querySelectorAll("canvas"), W = DEMO.w, H = DEMO.h, R = DEMO.r;
+    cs[0].width = cs[1].width = W; cs[0].height = cs[1].height = H;
+    var ga = cs[0].getContext("2d"), gb = cs[1].getContext("2d");
+    var finger = box.querySelector(".sk-finger"), prod = box.querySelector(".sk-demo"), pill = box.querySelector(".sk-pct");
+    function img(k, rough) { return ready(PRE[k]) ? PRE[k] : placeholder(600, rough); }
+    function cover(g, im) { // draw like background-size: cover
+      var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.max(W / iw, H / ih);
+      g.drawImage(im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    }
+    // path: 5 zigzag strokes from top to bottom, like a player painting
+    var pts = [], rows = 5;
+    for (var r = 0; r < rows; r++) {
+      var y = H * (0.12 + 0.76 * r / (rows - 1));
+      for (var k = 0; k <= 24; k++) {
+        var t = k / 24, x = r % 2 ? W * (0.9 - 0.8 * t) : W * (0.1 + 0.8 * t);
+        pts.push([x, y + Math.sin(t * Math.PI * 2 + r) * 26]);
+      }
+    }
+    var G = 20, grid, covered, i, t0, PAUSE = 2200, SPEED = 0.33; // path points per 16 ms: about 7 s to paint, then a pause (slowed down, Yael 2026-11-26)
+    function reset() {
+      ga.globalCompositeOperation = gb.globalCompositeOperation = "source-over";
+      ga.clearRect(0, 0, W, H); gb.clearRect(0, 0, W, H);
+      cover(ga, img("after", false)); cover(gb, img("before", true));
+      grid = new Uint8Array(G * G); covered = 0; i = 0; t0 = 0; pill.textContent = "Coverage: 0%";
+      finger.classList.remove("on"); prod.classList.remove("on");
+    }
+    function stamp(x, y) {
+      gb.globalCompositeOperation = "destination-out"; gb.fillStyle = "#000";
+      gb.beginPath(); gb.arc(x, y, R, 0, Math.PI * 2); gb.fill();
+      var cw = W / G, ch = H / G;
+      for (var row = 0; row < G; row++) for (var col = 0; col < G; col++) {
+        var dx = (col + 0.5) * cw - x, dy = (row + 0.5) * ch - y;
+        if (dx * dx + dy * dy <= R * R * 0.9 && !grid[row * G + col]) { grid[row * G + col] = 1; covered++; }
+      }
+      pill.textContent = "Coverage: " + Math.min(100, Math.round(covered * 100 / (G * G))) + "%";
+    }
+    function place(x, y) {
+      var sx = box.offsetWidth / W, sy = box.offsetHeight / H;
+      finger.style.transform = "translate(" + (x * sx - 70) + "px," + (y * sy - 70) + "px)";
+      prod.style.transform = "translate(" + (x * sx - 10) + "px," + (y * sy - 330) + "px) rotate(32deg)";
+    }
+    var last = 0, acc = 0;
+    function loop(now) {
+      if (!box.isConnected) return; // the screen changed: stop the demo
+      var dt = last ? Math.min(50, now - last) : 16; last = now;
+      if (t0 > 0) { t0 -= dt; if (t0 <= 0) reset(); }
+      else if (i === 0 && acc === 0) { acc = 1; place(pts[0][0], pts[0][1]); finger.classList.add("on", "down"); prod.classList.add("on"); }
+      else if (i < pts.length - 1) {
+        acc += dt * SPEED / 16;
+        while (acc >= 1 && i < pts.length - 1) {
+          acc -= 1;
+          var a = pts[i], b = pts[i + 1];
+          for (var s = 1; s <= 4; s++) stamp(a[0] + (b[0] - a[0]) * s / 4, a[1] + (b[1] - a[1]) * s / 4);
+          i++; place(b[0], b[1]);
+        }
+      } else { finger.classList.remove("on", "down"); prod.classList.remove("on"); t0 = PAUSE; acc = 0; }
+      requestAnimationFrame(loop);
+    }
+    reset(); requestAnimationFrame(loop);
+  }
+
+  window.ZO_GAMES.strength = function (ctx) {
+    var area = ctx.area, st = ctx.step, products = st.products || [], miles = st.milestones || [];
+    var W = area.clientWidth, H = area.clientHeight, HEAD = 270, CARD_H = 430;
+    var SZ = Math.min(W - 210, H - 230 - HEAD - 50), X0 = (W - SZ) / 2, Y0 = H - 230 - SZ;
+    var N = Math.round(SZ * RES), R = 210; // brush radius in stage px (bigger finger, Yael 2026-11-25)
+    var picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false;
+    var grid = new Uint8Array(GRID * GRID), covered = 0;
+
+    // layers: after (bottom), before (erased by the cream), cream sheen (fades), then the UI
+    var wrap = mk("sk-skin"); wrap.style.cssText = "left:" + X0 + "px;top:" + Y0 + "px;width:" + SZ + "px;height:" + SZ + "px";
+    var after = document.createElement("canvas"), before = document.createElement("canvas"), cream = document.createElement("canvas");
+    [after, before, cream].forEach(function (c, i) { c.width = c.height = N; c.className = "sk-c" + i; wrap.appendChild(c); });
+    var ga = after.getContext("2d"), gb = before.getContext("2d"), gc = cream.getContext("2d");
+    ga.drawImage(placeholder(N, false), 0, 0); gb.drawImage(placeholder(N, true), 0, 0);
+    // real photos replace the placeholder as soon as they load (if they exist)
+    [[PRE.after, ga], [PRE.before, gb]].forEach(function (pair) {
+      var im = pair[0];
+      if (ready(im)) pair[1].drawImage(im, 0, 0, N, N);
+      else im.addEventListener("load", function () { if (!covered) pair[1].drawImage(im, 0, 0, N, N); });
+    });
+    var pill = mk("sk-pct", "Coverage: 0%"); wrap.appendChild(pill);
+    area.appendChild(wrap);
+
+    var cards = mk("sk-cards");
+    products.forEach(function (p, i) {
+      var c = mk("sk-card", '<div class="sk-pack">' + pack(p, i, "c" + i) + "</div><span>" + esc(pname(p)) + "</span>");
+      c.addEventListener("pointerdown", function (e) {
+        e.stopPropagation(); if (!alive || ctx.isPaused()) return;
+        pick(i); painting = true; last = null; placeTool(local(e)); tool.classList.add("on"); // the product is now in the finger
+      });
+      cards.appendChild(c);
+    });
+    area.appendChild(cards);
+    var cardEls = cards.children;
+    var tool = mk("sk-tool"); area.appendChild(tool);
+
+    function pick(i) {
+      picked = i;
+      for (var k = 0; k < cardEls.length; k++) cardEls[k].classList.toggle("picked", k === i);
+      tool.innerHTML = pack(products[i], i, "t" + i);
+      cards.classList.remove("nudge");
+    }
+
+    function stamp(x, y) { // x, y in stage px relative to the skin
+      var cx = x * RES, cy = y * RES, cr = R * RES;
+      gb.globalCompositeOperation = "destination-out";
+      // clear, hard edge between old and new skin (Yael's reference, 2026-11-25)
+      gb.fillStyle = "#000"; gb.beginPath(); gb.arc(cx, cy, cr, 0, Math.PI * 2); gb.fill();
+      gc.fillStyle = "rgba(255,246,240,.32)"; gc.beginPath(); gc.arc(cx, cy, cr, 0, Math.PI * 2); gc.fill();
+      // coverage: cells whose centre is under the brush
+      var cell = SZ / GRID, rr = R * 0.95, c0 = Math.max(0, Math.floor((x - rr) / cell)), c1 = Math.min(GRID - 1, Math.floor((x + rr) / cell));
+      var r0 = Math.max(0, Math.floor((y - rr) / cell)), r1 = Math.min(GRID - 1, Math.floor((y + rr) / cell));
+      for (var row = r0; row <= r1; row++) for (var col = c0; col <= c1; col++) {
+        var dx = (col + 0.5) * cell - x, dy = (row + 0.5) * cell - y;
+        if (dx * dx + dy * dy <= rr * rr && !grid[row * GRID + col]) { grid[row * GRID + col] = 1; covered++; }
+      }
+    }
+
+    function local(e) { var p = ctx.toLocal(e); return { x: p.x - X0, y: p.y - Y0, ax: p.x, ay: p.y }; }
+    function placeTool(p) { tool.style.transform = "translate(" + (p.ax - 30) + "px," + (p.ay - 330) + "px) rotate(32deg)"; }
+    function inSkin(p) { return p.x > -R / 2 && p.y > -R / 2 && p.x < SZ + R / 2 && p.y < SZ + R / 2; }
+
+    // Touching the skin without a product does nothing but nudge the cards: the player drags a product from its card.
+    area.addEventListener("pointerdown", function (e) {
+      if (!alive || ctx.isPaused() || painting) return;
+      if (inSkin(local(e))) { cards.classList.remove("nudge"); void cards.offsetWidth; cards.classList.add("nudge"); }
+    });
+    area.addEventListener("pointermove", function (e) {
+      if (!painting || !alive || ctx.isPaused()) return;
+      var p = local(e); placeTool(p);
+      if (!inSkin(p)) { last = null; return; } // still on the way from the card to the skin
+      if (!last) { stamp(p.x, p.y); last = p; return; }
+      var dx = p.x - last.x, dy = p.y - last.y, d = Math.sqrt(dx * dx + dy * dy), steps = Math.max(1, Math.ceil(d / (R / 3)));
+      for (var s = 1; s <= steps; s++) stamp(last.x + dx * s / steps, last.y + dy * s / steps);
+      last = p;
+    });
+    function up() {
+      if (!painting) return;
+      painting = false; last = null; tool.classList.remove("on");
+      picked = -1; for (var k = 0; k < cardEls.length; k++) cardEls[k].classList.remove("picked"); // drag again from a card
+    }
+    area.addEventListener("pointerup", up); area.addEventListener("pointercancel", up); area.addEventListener("pointerleave", up);
+
+    var fadeAcc = 0;
+    function tick(dt) {
+      if (!alive) return;
+      // the cream sheen melts into the skin in about 0.5 s
+      fadeAcc += dt;
+      if (fadeAcc > 32) {
+        gc.globalCompositeOperation = "destination-out"; gc.fillStyle = "rgba(0,0,0," + Math.min(1, fadeAcc / 260) + ")";
+        gc.fillRect(0, 0, N, N); gc.globalCompositeOperation = "source-over"; fadeAcc = 0;
+      }
+      var now = Math.min(100, Math.floor(covered * 100 / (GRID * GRID)));
+      if (now !== pct) {
+        pct = now; pill.textContent = "Coverage: " + pct + "%";
+        while (nextMile < miles.length && pct >= miles[nextMile][0]) { ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, miles[nextMile][1]); nextMile++; }
+        if (pct >= FULL) full = true;
+      }
+    }
+
+    function end(leftMs) {
+      alive = false; painting = false; tool.classList.remove("on");
+      if (full) {
+        bonus = BONUS_PER_SEC * Math.max(0, Math.ceil((leftMs || 0) / 1000));
+        before.classList.add("gone"); pill.textContent = "Coverage: 100%";
+        if (bonus) ctx.float(X0 + SZ / 2, Y0 + SZ / 2 + 60, "Time bonus +" + bonus);
+      }
+    }
+
+    return { tick: tick, end: end, score: function () { return pct + bonus; }, finished: function () { return full; } };
+  };
+})();

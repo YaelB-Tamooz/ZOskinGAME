@@ -1,0 +1,196 @@
+// 5 STEP SYSTEM · all on-screen copy lives here, never in the code.
+// Step names, taglines and product names come from the Specs (approved copy from the previous tool).
+// Anything marked PLACEHOLDER must be replaced with client-approved text before launch.
+// PLACEHOLDER product names (Yael, 2026-11-24): generic names and silhouettes until the client confirms
+// the final products. Candidates from the Specs: see section 5 (games 1 to 5) and section 7.
+window.ZO_CONTENT = {
+  wallTitle: "Are you a ZO® Expert?",
+  cta: "Take the Challenge",
+  tapToPlay: "Tap to play!",
+  challengeLine: "5 steps · 5 games · 20 s each",
+  prizeLine: "Top 3 win a full-size Peptide Eye or Lip",
+  prizeReminder: "Come back later to see if you're one of today's winners!", // copy review 2026-11-29
+  emptyBoard: "Be the first on today's leaderboard",
+  // Screensaver loop, exactly as Yael's Figma frames (2026-11-26): SCREENSAVER 1, 03, 01, 04.
+  // Text: [text, style] pieces; "|" = line break. Images live in assets/attract/.
+  // Copy review (2026-11-29): 5 frames. "|" = line break. Frames t (timer) and r (top 3) have their own visuals.
+  attract: [
+    { id: "a", sub: "", title: "Test Your|ZO\u00ae Expertise" },
+    { id: "d", kicker: "", lines: [["Complete all|challenges in the|", ""], ["5-Step ZO|Skin Protocol", "blue"]] },
+    { id: "t", lines: [["Race against|the ", ""], ["clock", "blue"]] },
+    { id: "r", lines: [["Rank among|today\u2019s ", ""], ["top 3", "blue"]] },
+    { id: "b", lines: [["and win a", "s"], ["special|prize!", "blue"]] }
+  ],
+
+  register: {
+    title: "Join the Challenge",
+    prize: "", // removed in the copy review (2026-11-29)
+    // From Yael's form design (2026-11-25). Final consent wording still to confirm with the client (GDPR).
+    consent: "I agree to receive an email with a unique ID to collect my reward.",
+    username: "Username",
+    usernameHint: "Full name*",
+    email: "Email",
+    emailHint: "Email*",
+    country: "Country",
+    countryHint: "Select country*", // a typing box with a dropdown (Yael, 2026-11-29)
+    required: "*Fields must be completed",
+    countrySearch: "Type to search",
+    countryNone: "No country found",
+    start: "Start",
+    errors: {
+      username: "Enter your full name",
+      usernameBad: "Please check your name",
+      email: "Check your email address",
+      country: "Choose your country",
+      consent: "Tick the box to continue"
+    }
+  },
+
+  // PLACEHOLDER list: confirm the IMCAS Paris markets with the client.
+  countries: ["France", "Germany", "Italy", "Spain", "United Kingdom", "Netherlands", "Belgium", "Switzerland", "Portugal", "Poland", "Greece", "Israel", "United Arab Emirates", "Saudi Arabia", "Other"],
+
+  // PLACEHOLDER disclaimers: replace with the approved text per market.
+  disclaimers: {
+    // Extra market disclaimer shown under the consent line once a country is chosen (empty until the client sends them).
+    default: "",
+    byCountry: {}
+  },
+
+  steps: [
+    {
+      id: "gsr", short: "GSR®", name: "Get your Skin Ready", headName: "Get Skin Ready", tagline: "Prepare the skin so it can change",
+      game: "Catch game", goal: "**Catch** all the products\nin each **category** before\ntime runs out!", goalSize: 130,
+      line: "Catch as many products as you can", // Yael, 2026-11-30
+      hint: "Drag the bag left and right",
+      // The 9 GSR products and packshots from Yael's Figma, minigame 01 screen (2026-11-26), one list per category.
+      // Images are small (about 300 px) for now.
+      products: [
+        [{ name: "Balancing Cleansing Emulsion", label: "Balancing\n**Cleansing**\nEmulsion", shape: "tall", img: "assets/game1/balancing-cleansing-emulsion.png" },
+         { name: "Hydrating Cleanser", label: "Hydrating\n**Cleanser**", shape: "tall", img: "assets/game1/hydrating-cleanser.png" },
+         { name: "Gentle Cleanser", label: "Gentle\n**Cleanser**", shape: "tall", img: "assets/game1/gentle-cleanser.png" },
+         { name: "Exfoliating Cleanser", label: "Exfoliating\n**Cleanser**", shape: "tall", img: "assets/game1/exfoliating-cleanser.png" }],
+        [{ name: "Dual Action Scrub", label: "Dual\nAction\n**Scrub**", shape: "tall", img: "assets/game1/dual-action-scrub.png" },
+         { name: "Exfoliating Polish", label: "**Exfoliating**\nPolish", shape: "wide", img: "assets/game1/exfoliating-polish.png" }],
+        [{ name: "Complexion Renewal Pads", label: "Complexion\nRenewal **Pads**", shape: "wide", img: "assets/game1/complexion-renewal-pads.png" },
+         { name: "Oil Control Pads", label: "Oil Control\n**Pads**", shape: "wide", img: "assets/game1/oil-control-pads.png" },
+         { name: "Calming Toner", label: "Calming\n**Toner**", shape: "tall", img: "assets/game1/calming-toner.png" }]
+      ],
+      reveal: [
+        { title: "Cleanse", items: ["Balancing Cleansing Emulsion", "Hydrating Cleanser", "Gentle Cleanser", "Exfoliating Cleanser"] },
+        { title: "Exfoliate", items: ["Dual Action Scrub", "Exfoliating Polish"] },
+        { title: "Tone", items: ["Complexion Renewal Pads", "Oil Control Pads", "Calming Toner"] }
+      ]
+    },
+    {
+      id: "strength", short: "Strength", name: "Strength", tagline: "Improve skin function and resilience",
+      game: "Apply the cream", goal: "**Choose** the product\nand **apply** it across the\nentire skin surface!", goalSize: 130, // Yael, 2026-12-01
+      line: "Reach 100% coverage before time runs out.",
+      hint: "Drag and spread the product for complete coverage.",
+      // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
+      products: [
+        { name: "Illuminating AOX Serum", img: "assets/game2/aox-serum.png" },
+        { name: "Daily Power Defense", img: "assets/game2/daily-power-defense.png" }
+      ],
+      milestones: [[50, "Great!"], [75, "Almost!"], [90, "Perfect skin!"]],
+      reveal: [
+        { title: "Strength", items: ["Illuminating AOX Serum", "Daily Power Defense"] }
+      ]
+    },
+    {
+      id: "correct", short: "Correct", name: "Correct", tagline: "Targeted repair and restoration",
+      game: "Find the match", goal: "**Match** each\n**concern** to its\nideal **product**!", // Yael, 2026-11-30
+      line: "Complete as many matches as you can", // Yael, 2026-12-01
+      hint: "Tap a concern, then tap its product", // Yael, 2026-12-01
+      // The 6 concerns and their products, as in Yael's list of 2026-12-01 (Oiliness and Retinol + Acne Complex removed; Acne -> Complexion Clarifying Serum).
+      // Images are small for now; HD versions to come from Yael.
+      pairs: [
+        { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/oiliness.png" },
+        { concern: "Sensitivity & Redness", product: "Rozatrol", img: "assets/game3/sensitivity.png" },
+        { concern: "Aging & Texture", product: "Growth Factor Serum", img: "assets/game3/aging-texture.png" },
+        { concern: "Skin Discoloration", product: "Brightalive Skin Brightener", img: "assets/game3/discoloration.png" },
+        { concern: "Severe Aging & Texture", product: "Complex A+", img: "assets/game3/severe-aging.png" },
+        { concern: "Severe Discoloration", product: "Pigment Control Cr\u00e8me", img: "assets/game3/severe-discoloration.png" }
+      ],
+      reveal: [
+        { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product
+      ]
+    },
+    {
+      id: "protect", short: "Protect", name: "Protect", tagline: "Protect the skin from sun and light damage",
+      game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
+      line: "Catch sun protection products only", // Yael, 2026-12-01
+      hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
+      // The 5 current Protect products, packshots taken from Yael's Figma (2026-11-26). Small images for now.
+      products: [
+        { name: "Sunscreen + Primer SPF 30", img: "assets/game4/primer.png" },
+        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/powder.png" },
+        { name: "Sheer Fluid SPF 50", img: "assets/game4/sheer-fluid.png" },
+        { name: "Daily Sheer SPF 50", img: "assets/game4/daily-sheer.png" },
+        { name: "Smart Tone SPF 50", img: "assets/game4/smart-tone.png" }
+      ],
+      reveal: [
+        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50"] }
+      ]
+    },
+    {
+      id: "optimize", short: "Optimize", name: "Optimize", tagline: "Add-on care to boost and sustain results",
+      game: "Shadow match", goal: "**Complete** the\n**Optimize** range!", // Yael, 2026-12-01
+      line: "Match all products to reveal the range", // Yael, 2026-12-01
+      hint: "Drag each product onto its shadow", // Yael, 2026-12-01
+      // Real Optimize products and packshots from Yael (2026-11-30).
+      products: [
+        { name: "Soothing Hydro Mist", img: "assets/game5/soothing-hydro-mist.png" },
+        { name: "Renewal Creme", img: "assets/game5/renewal-creme.png" },
+        { name: "Recovery Creme", img: "assets/game5/recovery-creme.png" },
+        { name: "Hydrating Creme", img: "assets/game5/hydrating-creme.png" }
+      ],
+      // The poster is Yael's photo (2026-11-30): the shadow version first, each matched product turns into its real
+      // photo cut-out (x, y, w, h = the cut-out's box as fractions of the photo). Completed, the whole photo shows.
+      photo: {
+        shadow: "assets/game5/poster-shadow.jpg", real: "assets/game5/poster-real.jpg", ratio: 2000 / 1901,
+        slots: [
+          { p: 0, cut: "assets/game5/cut-soothing-hydro-mist.png", x: 0.4206, y: 0.0822, w: 0.1801, h: 0.5 },
+          { p: 1, cut: "assets/game5/cut-renewal-creme.png", x: 0.2032, y: 0.5592, w: 0.2701, h: 0.3126 },
+          { p: 2, cut: "assets/game5/cut-recovery-creme.png", x: 0.1376, y: 0.2551, w: 0.2675, h: 0.3001 },
+          { p: 3, cut: "assets/game5/cut-hydrating-creme.png", x: 0.5209, y: 0.3539, w: 0.3457, h: 0.5666 }
+        ]
+      },
+      // Posters: where each product's shadow sits (x, y = centre, h = height, as fractions of the poster box).
+      posters: [
+        [{ p: 0, x: 0.11, y: 0.5, h: 0.74 }, { p: 1, x: 0.37, y: 0.68, h: 0.32 }, { p: 2, x: 0.64, y: 0.36, h: 0.44 }, { p: 3, x: 0.88, y: 0.5, h: 0.76 }],
+        [{ p: 3, x: 0.11, y: 0.5, h: 0.76 }, { p: 2, x: 0.35, y: 0.64, h: 0.44 }, { p: 1, x: 0.63, y: 0.3, h: 0.32 }, { p: 0, x: 0.89, y: 0.52, h: 0.74 }]
+      ],
+      reveal: [
+        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Creme"] }
+      ]
+    }
+  ],
+
+  game: {
+    placeholderNote: "Placeholder game for the skeleton. Tap the blue circles (+10), avoid the grey ones (−5).",
+    timesUp: "Time's up!",
+    perfect: "Perfect skin!",
+    nextStep: "Next step",
+    seeResults: "See results"
+  },
+
+  results: {
+    title: "5-Step ZO Protocol", // results card (copy review 2026-11-29)
+    done: "Completed",
+    board: "Today's leaderboard",
+    again: "Back to start",
+    scored: "You scored",
+    ranked: "You ranked",
+    today: "today",
+    best: "Your best score today"
+  },
+
+  thanks: {
+    title: "Thank you",
+    line: "Come back later to see if you made the top 3.",
+    gift: "" // PLACEHOLDER: gift instructions, if the client offers a gift to every player
+  },
+
+  idle: { title: "Still there?", line: "Tap anywhere to continue", restarting: "Restarting in {n} seconds..." },
+  exit: { title: "Quit the challenge?", line: "Your score will not be saved.", stay: "Keep playing", quit: "Quit" }
+};
