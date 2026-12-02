@@ -806,7 +806,7 @@
       if (name === "reveal") { if (S) S.got = o.got || null; go("reveal", o.score != null ? o.score : 60); return true; }
       if (name === "results" || name === "thanks") {
         S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
-        var me = { username: "reviewer", score: 290, email: "reviewer@test" };
+        var me = o.me || { username: "reviewer", score: 290, email: "reviewer@test" };
         go(name, me); return true;
       }
       if (name === "attract" || name === "register") S = name === "attract" ? null : S;

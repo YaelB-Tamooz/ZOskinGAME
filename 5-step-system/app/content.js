@@ -175,7 +175,7 @@ window.ZO_CONTENT = {
   },
 
   results: {
-    title: "5-Step ZO Protocol", // results card (copy review 2026-11-29)
+    title: "ZO Protocol", // results card (copy review 2026-11-29; "5-Step" removed at the client's request, 2026-12-02)
     done: "Completed",
     board: "Today's leaderboard",
     again: "Back to start",
