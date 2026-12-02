@@ -794,14 +794,16 @@
       if (v && current !== "game") { clearTimers(); return "stopped"; }
       if (!v) poke();
     },
-    open: function (key) {
+    // o (optional, for screen captures): { total: score before this step, score: points shown on the step summary, got: names to highlight }
+    open: function (key, o) {
+      o = o || {};
       var m = /^([a-z]+)(?::(\d))?$/.exec(key || ""); if (!m) return false;
       var name = m[1] === "countdown" || m[1] === "timesup" || m[1] === "nextstep" ? "instruction" : m[1];
       if (!screens[name]) return false;
       closeOverlays();
       var tester = { username: "reviewer", email: "reviewer@test", country: "Other", test: true };
-      if (m[2]) S = { player: tester, step: Math.max(0, Math.min(4, +m[2] - 1)), total: 0, scores: [], times: [], startedAt: Date.now() };
-      if (name === "reveal") { go("reveal", 60); return true; }
+      if (m[2]) S = { player: tester, step: Math.max(0, Math.min(4, +m[2] - 1)), total: o.total || 0, scores: [], times: [], startedAt: Date.now() };
+      if (name === "reveal") { if (S) S.got = o.got || null; go("reveal", o.score != null ? o.score : 60); return true; }
       if (name === "results" || name === "thanks") {
         S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
         var me = { username: "reviewer", score: 290, email: "reviewer@test" };
