@@ -4,7 +4,7 @@
    Update VERSION on each publish of the preview, and GAPS when a gap is closed. */
 (function () {
   "use strict";
-  var VERSION = "WIP \u00b7 Preview v0.99 \u00b7 1 Dec 2026";
+  var VERSION = "WIP \u00b7 Preview v1.00 \u00b7 2 Dec 2026";
   var A = window.ZO_APP;
   if (!A) return;
 
@@ -16,7 +16,7 @@
     register: ["Consent wording, countries, disclaimers"],
     "instruction:1": [LOWRES], "game:1": [LOWRES], "reveal:1": [LOWRES],
     "game:3": [LOWRES], "reveal:3": [LOWRES],
-    "game:4": [LOWRES], "reveal:4": [LOWRES],
+    "game:5": [LOWRES], "reveal:5": [LOWRES], // Protect is step 5 since 2026-12-02
     results: ["Prize copy"]
   };
 

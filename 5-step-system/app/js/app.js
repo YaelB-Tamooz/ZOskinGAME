@@ -589,7 +589,7 @@
     [].concat.apply([], (st.products || []).map(function (p) { return Array.isArray(p) ? p : [p]; }))
       .concat((st.pairs || []).map(function (p) { return { name: p.product, img: p.img }; }))
       .forEach(function (p) { if (p && p.name && p.img) shots[p.name] = p.img; });
-    // Steps 1, 3 and 4 (Yael 2026-12-01): every product is listed, the ones caught or matched are highlighted, the rest dimmed.
+    // Games GSR, Correct and Protect (steps 1, 3 and 5 since 2026-12-02; Yael 2026-12-01): every product is listed, the ones caught or matched are highlighted, the rest dimmed.
     var got = Array.isArray(S.got) ? S.got : null;
     function hl(name) { return got ? (got.indexOf(name) >= 0 ? " got" : " miss") : ""; }
     var cats = st.reveal.map(function (c, ci) {

@@ -1,4 +1,4 @@
-/* Game 5 · Optimize · Shadow match (Specs section 5, game 5; built 2026-11-29).
+/* Game 4 · Optimize · Shadow match (step 4 since 2026-12-02; Specs section 5, game 5; built 2026-11-29).
    A light poster at the top shows 4 Optimize products as black shadows. A tray below shows the same products as
    cards (packshot + name), shuffled. The player drags a card onto its shadow.
    Correct drop: the shadow turns into the real product with a soft glow, +10. Wrong drop: the card flies back to the

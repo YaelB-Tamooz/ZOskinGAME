@@ -1,4 +1,4 @@
-/* Game 4 · Protect · Skip and catch (Specs section 5, game 4; built 2026-11-26).
+/* Game 5 · Protect · Skip and catch (step 5 since 2026-12-02; Specs section 5, game 4; built 2026-11-26).
    3 lanes run towards the player in perspective on a plain white background. The avatar is a skin bust wrapped in
    a glow (redesigned 2026-11-26 at Yael's request; it was a ZO disc with 3 rings). The glow has 3 sizes: it shrinks
    when a threat hits and grows back when a product is caught. Swipe left or right to hop one lane, or tap a lane.

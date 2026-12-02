@@ -16,7 +16,7 @@ window.ZO_CONTENT = {
   // Copy review (2026-11-29): 5 frames. "|" = line break. Frames t (timer) and r (top 3) have their own visuals.
   attract: [
     { id: "a", sub: "", title: "Test Your|ZO\u00ae Expertise" },
-    { id: "d", kicker: "", lines: [["Complete all|challenges in the|", ""], ["5-Step ZO|Skin Protocol", "blue"]] },
+    { id: "d", kicker: "", lines: [["Complete all|challenges in the|", ""], ["ZO Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
     { id: "t", lines: [["Race against|the ", ""], ["clock", "blue"]] },
     { id: "r", lines: [["Rank among|today\u2019s ", ""], ["top 3", "blue"]] },
     { id: "b", lines: [["and win a", "s"], ["special|prize!", "blue"]] }
@@ -115,24 +115,7 @@ window.ZO_CONTENT = {
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product
       ]
     },
-    {
-      id: "protect", short: "Protect", name: "Protect", tagline: "Protect the skin from sun and light damage",
-      game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
-      line: "Catch sun protection products only", // Yael, 2026-12-01
-      hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
-      // The 5 current Protect products, packshots taken from Yael's Figma (2026-11-26). Small images for now.
-      products: [
-        { name: "Sunscreen + Primer SPF 30", img: "assets/game4/primer.png" },
-        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/powder.png" },
-        { name: "Sheer Fluid SPF 50", img: "assets/game4/sheer-fluid.png" },
-        { name: "Daily Sheer SPF 50", img: "assets/game4/daily-sheer.png" },
-        { name: "Smart Tone SPF 50", img: "assets/game4/smart-tone.png" }
-      ],
-      reveal: [
-        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50"] }
-      ]
-    },
-    {
+    { // Step 4 since 2026-12-02 (client, via Yael): Optimize before Protect
       id: "optimize", short: "Optimize", name: "Optimize", tagline: "Add-on care to boost and sustain results",
       game: "Shadow match", goal: "**Complete** the\n**Optimize** range!", // Yael, 2026-12-01
       line: "Match all products to reveal the range", // Yael, 2026-12-01
@@ -162,6 +145,23 @@ window.ZO_CONTENT = {
       ],
       reveal: [
         { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Creme"] }
+      ]
+    },
+    { // Step 5 since 2026-12-02
+      id: "protect", short: "Protect", name: "Protect", tagline: "Protect the skin from sun and light damage",
+      game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
+      line: "Catch sun protection products only", // Yael, 2026-12-01
+      hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
+      // The 5 current Protect products, packshots taken from Yael's Figma (2026-11-26). Small images for now.
+      products: [
+        { name: "Sunscreen + Primer SPF 30", img: "assets/game4/primer.png" },
+        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/powder.png" },
+        { name: "Sheer Fluid SPF 50", img: "assets/game4/sheer-fluid.png" },
+        { name: "Daily Sheer SPF 50", img: "assets/game4/daily-sheer.png" },
+        { name: "Smart Tone SPF 50", img: "assets/game4/smart-tone.png" }
+      ],
+      reveal: [
+        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50"] }
       ]
     }
   ],
