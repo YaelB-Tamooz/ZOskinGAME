@@ -17,7 +17,7 @@ window.ZO_CONTENT = {
   attract: [
     // Kinetic type (Yael, 2026-12-09): lead words small and bold, the "blue" key words big, in capitals, with a ZO Blue gradient
     { id: "a", sub: "", lines: [["Test your", ""], ["ZO\u00ae|Expertise", "blue"]] },
-    { id: "d", kicker: "", lines: [["Complete all|challenges in the", ""], ["ZO Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
+    { id: "d", kicker: "", lines: [["Complete all|challenges in the", ""], ["ZO\u00ae Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
     { id: "t", lines: [["Race against the", ""], ["clock", "blue"]] },
     { id: "r", lines: [["Rank among today\u2019s", ""], ["top 3", "blue"]] },
     { id: "b", lines: [["and win a", "s"], ["special|prize!", "blue"]] }
@@ -179,7 +179,7 @@ window.ZO_CONTENT = {
   },
 
   results: {
-    title: "ZO Protocol", // results card (copy review 2026-11-29; "5-Step" removed at the client's request, 2026-12-02)
+    title: "ZO\u00ae Protocol", // \u00ae added (Yael, 2026-12-09) // results card (copy review 2026-11-29; "5-Step" removed at the client's request, 2026-12-02)
     done: "Completed",
     board: "Today's leaderboard",
     again: "Back to start",

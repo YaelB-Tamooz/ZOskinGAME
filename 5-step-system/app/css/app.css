@@ -998,3 +998,5 @@ body {
 .ss .frame.on.zoomin.ssf-a .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) .7s both; }
 @keyframes ssImgUp { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: none; } }
 @keyframes ssZoomIn { 0% { opacity: 1; transform: scale(8); } 100% { opacity: 1; transform: none; } }
+/* CLOCK: its letters pull together more slowly (Yael, 2026-12-09; 1.1 s instead of 0.6 s) */
+.ss .frame.on.ssf-t .ss-t .blue .wi { animation-duration: 1.1s; }
