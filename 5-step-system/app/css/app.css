@@ -1012,3 +1012,16 @@ body {
 .ss .frame.on.pullout .ss-t .wi { animation: none; opacity: 1; }
 .ss .frame.on.pullout .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) .85s both; }
 @keyframes ssPull { from { transform: scale(7); } to { transform: none; } }
+
+/* Frame 4 reads in order, nothing overlapping (Yael, 2026-12-09): "Rank among today's" word by word first; when it is
+   complete, TOP 3 zooms in, growing only downwards from its top edge so it never covers the line above; then the podium. */
+.ss .frame.on.zoomin.ssf-r .ss-t > span:not(.blue) .wi { animation-delay: calc(.1s + var(--d) * .15s); }
+.ss .frame.on.zoomin.ssf-r .ss-t .blue { transform-origin: 50% 0; animation: ssZoomInTop .6s cubic-bezier(.12,.8,.2,1) .8s both; }
+@keyframes ssZoomInTop { 0% { opacity: 0; transform: scale(3.2); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.ss .frame.on.ssf-r .ssp3 .ssp-b { animation-delay: 1.3s; } .ss .frame.on.ssf-r .ssp2 .ssp-b { animation-delay: 1.45s; } .ss .frame.on.ssf-r .ssp1 .ssp-b { animation-delay: 1.6s; }
+/* podium names and points appear with their bars, not before them (2026-12-09) */
+.ss .frame.on.ssf-r .ssp-n, .ss .frame.on.ssf-r .ssp-s { animation: ssNameIn .35s ease-out both; }
+.ss .frame.on.ssf-r .ssp3 .ssp-n, .ss .frame.on.ssf-r .ssp3 .ssp-s { animation-delay: 1.55s; }
+.ss .frame.on.ssf-r .ssp2 .ssp-n, .ss .frame.on.ssf-r .ssp2 .ssp-s { animation-delay: 1.7s; }
+.ss .frame.on.ssf-r .ssp1 .ssp-n, .ss .frame.on.ssf-r .ssp1 .ssp-s { animation-delay: 1.85s; }
+@keyframes ssNameIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
