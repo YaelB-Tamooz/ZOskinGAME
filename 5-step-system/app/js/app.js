@@ -238,15 +238,23 @@
     // Frame lengths: 4 s each; the timer frame is longer (attractTimerFrameSeconds) so the timer and the Time's up stamp both show (2026-12-09).
     function frameMs(k) { return (/\bssf-t\b/.test(frames[k].className) ? (C.attractTimerFrameSeconds || 8) : C.attractFrameSeconds) * 1000; }
     function timerFrame(f) {
-      // Yael, 2026-12-09: no 3-2-1-GO here any more. The game's timer bar starts at 12 s and runs down fast to 0,
-      // then the game's "Time's up!" stamp lands on it and shakes.
+      // Yael, 2026-12-09: the game's timer bar starts at 12 s and empties smoothly (no steps) to 0 in about 2 s,
+      // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.
       var cd = $("[data-sscd]", f); if (!cd) return;
-      var from = C.attractTimerStart || 12, tick = (C.attractTimerDemoSeconds || 4) * 1000 / from;
-      setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = "";
-      for (var sec = 1; sec <= from; sec++) (function (sec) {
-        later(function () { if (f.classList.contains("on")) setTimer(f, from - sec, (from - sec) / C.gameSeconds, false); }, 300 + sec * tick);
-      })(sec);
-      later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; }, 300 + from * tick + 150);
+      var from = C.attractTimerStart || 12, run = (C.attractTimerDemoSeconds || 2) * 1000, fill = $("[data-fill]", f);
+      fill.style.transition = "none"; setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = "";
+      later(function () {
+        if (!f.classList.contains("on")) return;
+        void fill.offsetWidth; fill.style.transition = "width " + run + "ms linear"; fill.style.width = "0%";
+        var t0 = performance.now();
+        (function count() {
+          if (!f.classList.contains("on")) return;
+          var left = Math.max(0, from * (1 - (performance.now() - t0) / run));
+          $$("[data-tn]", f).forEach(function (e) { e.textContent = String(Math.ceil(left)).padStart(2, "0"); });
+          if (left > 0) requestAnimationFrame(count);
+        })();
+      }, 150);
+      later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; }, 150 + run + 100);
     }
     function nextFrame() { show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();

@@ -935,10 +935,10 @@ body {
 /* timer 30% shorter than the game's (1340 px instead of 1914), centred between the title and the button (Yael, 2026-12-09) */
 .ss-gtimer { position: absolute; left: 410px; width: 1340px; top: 2080px; height: 309px; }
 .ss-gtimer .tnum { width: 1340px; }
-.ss-gtimer .fill { transition: width .2s linear; }
+
 /* the Time's up stamp lands on the timer and shakes (Yael, 2026-12-09) */
 .ss-cd { position: absolute; left: 0; right: 0; top: 1900px; height: 670px; display: flex; align-items: center; justify-content: center; z-index: 3; }
-.ss-stamp { font-size: 200px; animation: stamp .35s ease-out both, ssShake .5s ease-in-out .4s 3; }
+.ss-stamp { font-size: 200px; animation: stamp .3s ease-out both, ssShake .3s ease-in-out .3s 2; } /* fits the 3 s frame */
 @keyframes ssShake { 0%, 100% { transform: rotate(-6deg) translateX(0); } 20% { transform: rotate(-9deg) translateX(-24px); } 40% { transform: rotate(-3deg) translateX(24px); } 60% { transform: rotate(-8deg) translateX(-16px); } 80% { transform: rotate(-4deg) translateX(16px); } }
 /* the podium ends above the screensaver button, which moved up on 2026-12-09 (was 1300 px high) */
 .ss-pod { height: 1120px; }
