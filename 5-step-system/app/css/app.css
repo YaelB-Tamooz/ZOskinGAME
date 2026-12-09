@@ -1046,3 +1046,8 @@ body {
 .ss .frame.on.zoomin.ssf-a .ss-img { animation-delay: 1.45s; }
 /* TOP 3 another 10% bigger (Yael, 2026-12-09; 2.53em before) */
 .ssf-r .ss-mid { --key: 2.78em; }
+/* Frame 3 like frame 4 (Yael, 2026-12-09): "Race against the" word by word first; when it is complete, CLOCK zooms in
+   below it, growing only downwards from its top edge (replaces the slow letter convergence of CLOCK). */
+.ss .frame.on.ssf-t .ss-t > span:not(.blue) .wi { animation-delay: calc(.1s + var(--d) * .15s); }
+.ss .frame.on.ssf-t .ss-t .blue { transform-origin: 50% 0; animation: ssZoomInTop .6s cubic-bezier(.12,.8,.2,1) .8s both; }
+.ss .frame.on.ssf-t .ss-t .blue .wi { animation: none; opacity: 1; }
