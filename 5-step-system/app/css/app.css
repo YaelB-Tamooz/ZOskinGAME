@@ -1472,3 +1472,15 @@ body {
 .mt-card.c.tone2 { background-image: url("../assets/game3/concern/silver.svg"); }
 .mt-card.c.tone3 { background-image: url("../assets/game3/concern/navy.svg"); }
 .mt-card.c .mt-z { display: none; }
+
+/* Game 4 instruction demo with the real photo (Yael, 2026-12-09): the poster is the shadow version of her photo
+   (window on its top part), the dragged Soothing Hydro Mist turns into its real cut-out in place. */
+.sh-demo.photo .sh-dposter.ph { overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgba(0,11,65,.10); }
+.sh-dwin { position: absolute; left: 0; top: -90px; width: 1300px; height: 1236px; }
+.sh-dwin .sh-dbg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sh-dwin .sh-dcut { position: absolute; display: block; opacity: 0; animation: shDemoReal 4s infinite; }
+.sh-demo.photo .sh-dcard { background: #fff; box-shadow: 0 16px 40px rgba(0,11,65,.16); animation-name: shDemoCardP; }
+.sh-demo.photo .sh-dcard img { filter: drop-shadow(0 12px 16px rgba(0,0,0,.18)); }
+.sh-demo.photo .sh-dfinger { animation-name: shDemoFingerP; }
+@keyframes shDemoCardP { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(14px, -619px) scale(1.1); opacity: 1; } 56%, 90% { transform: translate(14px, -619px) scale(1.1); opacity: 0; } 100% { transform: none; opacity: 0; } }
+@keyframes shDemoFingerP { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-16px, -649px); opacity: 1; } 58%, 92% { transform: translate(-16px, -649px); opacity: 0; } 100% { transform: none; opacity: 0; } }
