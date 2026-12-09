@@ -1148,3 +1148,16 @@ body {
 
 /* Game 1 floor (Yael, 2026-12-09): the grey band of the instruction lane, under the bag, full width at the bottom of the box. */
 .ct-floor { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: var(--silver); pointer-events: none; }
+
+/* Instruction text, more impressive (Yael, 2026-12-09): the key (bold) words are bigger, in the ZO Blue gradient, and
+   zoom in from big once the words before them are in, like the screensaver key words; the other words rise in.
+   On the countdown screen the same text stands still; docked in the game header it is plain again. */
+.bigins.words { line-height: 1.18; }
+.bigins.words strong .gw { font-size: 1.32em; font-weight: 700; letter-spacing: -0.02em; padding: 0 .04em;
+  background: linear-gradient(100deg, #000B41 0%, #002C8E 50%, #4A66CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bigins.words:not(.still) strong .gw { animation: gwKey .75s cubic-bezier(.16,.85,.25,1) both; animation-delay: calc(.25s + var(--i) * .14s); transform-origin: 50% 55%; }
+@keyframes gwKey { 0% { opacity: 0; transform: scale(3.4); } 35% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.bigins.words:not(.still) .gw:not(strong .gw) { animation: gwIn .55s cubic-bezier(.2,.9,.3,1.25) both; animation-delay: calc(.25s + var(--i) * .14s); }
+.bigins.still .gw { animation: none; opacity: 1; }
+.bigins.docked .gw, .bigins.docked strong .gw { font-size: inherit; font-weight: inherit; background: none; color: inherit; padding: 0; letter-spacing: inherit; }
+.bigins.docked { line-height: 1.2; }

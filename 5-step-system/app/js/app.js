@@ -574,7 +574,7 @@
   screens.countdown = function () {
     var st = T.steps[S.step];
     var scr = el(shell({ box: boxhead(goalPlain(st.line || st.goal), "0 pts").replace('class="boxhead"', 'class="boxhead hide"') +
-      '<div class="bigins" data-big' + bigSize(st) + '>' + goalRich(st.goal) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
+      '<div class="bigins words still" data-big' + bigSize(st) + '>' + goalWords(st.goal) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
     scr.classList.add("still"); // same layout as the instruction screen: no slide-in, so the text does not jump
     stage.appendChild(scr); fitHead(scr);
     var o = $("[data-cd]", scr), seq = [];
