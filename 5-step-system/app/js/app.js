@@ -305,7 +305,7 @@
       // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.
       var cd = $("[data-sscd]", f); if (!cd) return;
       var from = C.attractTimerStart || 12, k = 1 / (C.attractTextSpeed || 1), run = (C.attractTimerDemoSeconds || 2) * 1000 * k, fill = $("[data-fill]", f);
-      fill.style.transition = "none"; setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = "";
+      fill.style.transition = "none"; setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = ""; f.classList.remove("tzero");
       later(function () {
         if (!f.classList.contains("on")) return;
         void fill.offsetWidth; fill.style.transition = "width " + run + "ms linear"; fill.style.width = "0%";
@@ -314,7 +314,7 @@
           if (!f.classList.contains("on")) return;
           var left = Math.max(0, from * (1 - (performance.now() - t0) / run));
           $$("[data-tn]", f).forEach(function (e) { e.textContent = String(Math.ceil(left)).padStart(2, "0"); });
-          if (left > 0) requestAnimationFrame(count);
+          if (left > 0) requestAnimationFrame(count); else f.classList.add("tzero"); // ends on a blue 00 (Yael, 2026-12-09)
         })();
       }, 150 * k);
       later(function () {
