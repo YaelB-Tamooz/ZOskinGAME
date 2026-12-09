@@ -178,7 +178,8 @@
       d: '<img class="ss-img" src="assets/attract/d-gel.png" alt="" style="left:0;top:1920px;width:2160px;height:1633px">' +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
-      t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-timer"><div class="ss-tfill"></div><span class="ss-tnum">20 s</span></div>',
+      // Yael, 2026-12-09: the game's own "3, 2, 1, GO!" and then the game's real timer bar running down from 20 s
+      t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-cd" data-sscd></div><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + "</div>",
       // "Rank among today's top 3": today's real top 3 rising on a podium
       r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div>'
     };
@@ -234,8 +235,21 @@
         if (was && k !== i) { f.classList.add("out"); later(function () { f.classList.remove("out"); }, 800); } // words leave upwards
       });
     }
-    show();
-    every(function () { i = (i + 1) % frames.length; show(); }, C.attractFrameSeconds * 1000);
+    // Frame lengths: 4 s each; the timer frame is longer (8 s) so its countdown and timer play like in the game (2026-12-09).
+    function frameMs(k) { return (/\bssf-t\b/.test(frames[k].className) ? (C.attractTimerFrameSeconds || 8) : C.attractFrameSeconds) * 1000; }
+    function timerFrame(f) {
+      var cd = $("[data-sscd]", f); if (!cd) return;
+      setTimer(f, C.gameSeconds, 1, false); cd.innerHTML = "";
+      var seq = []; for (var n = C.countdownSeconds; n >= 1; n--) seq.push(String(n)); seq.push("GO!");
+      seq.forEach(function (txt, k) { later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="count">' + txt + "</div>"; }, 300 + k * 800); });
+      var t0 = 300 + seq.length * 800;
+      later(function () { if (f.classList.contains("on")) cd.innerHTML = ""; }, t0);
+      for (var sec = 1; sec <= C.gameSeconds; sec++) (function (sec) {
+        later(function () { if (f.classList.contains("on")) setTimer(f, C.gameSeconds - sec, (C.gameSeconds - sec) / C.gameSeconds, false); }, t0 + sec * 1000);
+      })(sec);
+    }
+    function nextFrame() { show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
+    nextFrame();
     // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
     // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,
     // the next ones stay white with a blue outline; after step 5 they hold one beat, then start again from 1.

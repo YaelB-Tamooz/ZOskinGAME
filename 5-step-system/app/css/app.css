@@ -930,3 +930,11 @@ body {
 @keyframes chipInDim { from { opacity: 0; transform: translateY(20px); } to { opacity: .35; transform: none; } }
 .chip.miss { animation-name: rowInDim; }
 .reveal .prow.miss { animation-name: chipInDim; }
+
+/* Screensaver timer frame (Yael, 2026-12-09): the game's 3-2-1-GO and the game's own timer bar, same size as in the games */
+.ss-gtimer { position: absolute; left: 123px; right: 123px; top: 2330px; height: 309px; }
+.ss-cd { position: absolute; left: 0; right: 0; top: 1600px; height: 560px; display: flex; align-items: center; justify-content: center; }
+.ss-cd .count { font-size: 420px; }
+/* the podium ends above the screensaver button, which moved up on 2026-12-09 (was 1300 px high) */
+.ss-pod { height: 1120px; }
+.ssp1 .ssp-b { height: 760px; } .ssp2 .ssp-b { height: 550px; } .ssp3 .ssp-b { height: 380px; }
