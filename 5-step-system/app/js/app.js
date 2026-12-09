@@ -247,6 +247,13 @@
     (C.attractZoomFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("zoomthru"); });
     // Zoom-in (Yael, 2026-12-09, second reference clip): the key word starts giant and shrinks into place, then the lead words pop in.
     (C.attractZoomInFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("zoomin"); });
+    // Pull-out (Yael, 2026-12-09, third reference clip): the whole headline starts giant, centred on its key word, and the
+    // view pulls back until the full sentence sits in place. The zoom origin is the key word's centre, measured when shown.
+    (C.attractPullOutFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("pullout"); });
+    function aimPull(f) {
+      var p = $(".ss-t", f), k = p && $(".blue", p); if (!k) return;
+      p.style.transformOrigin = (k.offsetLeft + k.offsetWidth / 2) + "px " + (k.offsetTop + k.offsetHeight / 2) + "px";
+    }
     function timerFrame(f) {
       // Yael, 2026-12-09: the game's timer bar starts at 12 s and empties smoothly (no steps) to 0 in about 2 s,
       // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.
@@ -266,7 +273,7 @@
       }, 150);
       later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; }, 150 + run + 100);
     }
-    function nextFrame() { show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
+    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
     // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
     // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,
