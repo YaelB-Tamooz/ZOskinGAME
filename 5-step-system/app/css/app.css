@@ -1356,3 +1356,46 @@ body {
 .gift-lid .bow.l, .gift-lid .bow.r { left: 50%; right: auto; }
 .gift-lid .bow.l { margin-left: -232px; } .gift-lid .bow.r { margin-left: -8px; }
 .gift-lid .knot { top: -56px; }
+
+/* Prize box v2, closer to Yael's reference (2026-12-09): overlapping translucent bands (two light ribbons, a deeper
+   band between them), strong light from the top, lighter lid, tall leaning loops with an inner shade, no knot.
+   ZO tints: #8FA3E8, #4A66CF, #2A4FC4, white and Silver. */
+.gift { filter: drop-shadow(0 30px 50px rgba(0,44,142,.18)); }
+.gift .rib, .gift-lid .knot, .gift-lid .tail { display: none; }
+.gift-body { border-radius: 0 0 28px 28px;
+  background: linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.12) 55%, rgba(255,255,255,0)),
+    linear-gradient(90deg, #8FA3E8 0 190px, #F4F5FA 190px 262px, #6A83DC 262px 410px, #2A4FC4 410px 548px,
+                           #C9D2F2 548px 618px, #4A66CF 618px 100%); }
+.gift-lid { left: -490px; width: 980px; height: 170px; top: -150px; border-radius: 30px;
+  background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.2)),
+    linear-gradient(90deg, #8FA3E8 0 250px, #F4F5FA 250px 322px, #6A83DC 322px 470px, #2A4FC4 470px 608px,
+                           #C9D2F2 608px 678px, #4A66CF 678px 100%); }
+.gift-lid .bow, .gift-lid .bow.l, .gift-lid .bow.r { width: 200px; height: 330px; top: -326px; left: 470px; right: auto; z-index: -1;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; }
+.gift-lid .bow.l { margin-left: -196px; transform-origin: 100% 100%; transform: rotate(-30deg);
+  background: linear-gradient(120deg, #FFFFFF 0 46%, #E3E3E3 46%); }
+.gift-lid .bow.r { margin-left: -4px; transform-origin: 0 100%; transform: rotate(30deg);
+  background: linear-gradient(240deg, #FFFFFF 0 46%, #E3E3E3 46%); }
+.gift-body { background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.08) 60%, rgba(255,255,255,0)),
+    linear-gradient(90deg, #6A83DC 0 190px, #F4F5FA 190px 262px, #4A66CF 262px 410px, #2A4FC4 410px 548px,
+                           #C9D2F2 548px 618px, #3A5BCB 618px 100%); }
+.gift-lid { background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.12)),
+    linear-gradient(90deg, #6A83DC 0 250px, #F4F5FA 250px 322px, #4A66CF 322px 470px, #2A4FC4 470px 608px,
+                           #C9D2F2 608px 678px, #3A5BCB 678px 100%); }
+.gift-lid .bow.l { margin-left: -186px; transform: rotate(-26deg);
+  background: radial-gradient(ellipse 70% 60% at 95% 80%, #E3E3E3 0 60%, #FFFFFF 61%); }
+.gift-lid .bow.r { margin-left: -14px; transform: rotate(26deg);
+  background: radial-gradient(ellipse 70% 60% at 5% 80%, #E3E3E3 0 60%, #FFFFFF 61%); }
+.gift-lid .bow.l { margin-left: -192px; transform: rotate(-32deg);
+  background: radial-gradient(ellipse 48% 80% at 100% 62%, #E3E3E3 0 98%, #FFFFFF 100%); }
+.gift-lid .bow.r { margin-left: -8px; transform: rotate(32deg);
+  background: radial-gradient(ellipse 48% 80% at 0% 62%, #E3E3E3 0 98%, #FFFFFF 100%); }
+.gift-body { background: linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,0) 55%),
+    linear-gradient(90deg, #6A83DC 0 190px, #F4F5FA 190px 262px, #4A66CF 262px 410px, #2A4FC4 410px 548px,
+                           #C9D2F2 548px 618px, #3A5BCB 618px 100%); }
+
+/* Frame 2: two sets of game clips in the same cards, cross-fading every 2.5 s (Yael, 2026-12-09) */
+.ssv2 { position: relative; }
+.ssv2 video { position: absolute; inset: 0; transition: opacity .45s ease; }
+.ssv2 video.sb { opacity: 0; object-fit: contain; background: #fff; }
+.ss-prev2.setb .ssv2 video.sa { opacity: 0; } .ss-prev2.setb .ssv2 video.sb { opacity: 1; }

@@ -210,8 +210,11 @@
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
       // Preview of the games instead of the gel (Yael, 2026-12-09, from her mock-up): two cards side by side playing
       // short clips of game 1 and game 5 in action. They rise in once ZO\u00ae PROTOCOL has landed; previewFrame() restarts the clips.
-      d: '<div class="ss-prev2"><figure class="ssv2"><video src="assets/attract/preview-game1.webm" muted loop playsinline preload="auto"></video></figure>' +
-         '<figure class="ssv2"><video src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video></figure></div>' +
+      // Yael, 2026-12-09: two sets of clips, swapping every 2.5 s: games 1 + 5, then games 2 + 3 (attractClipSetSeconds).
+      d: '<div class="ss-prev2"><figure class="ssv2"><video class="sa" src="assets/attract/preview-game1.webm" muted loop playsinline preload="auto"></video>' +
+         '<video class="sb" src="assets/attract/preview-game2.webm" muted loop playsinline preload="auto"></video></figure>' +
+         '<figure class="ssv2"><video class="sa" src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video>' +
+         '<video class="sb" src="assets/attract/preview-game3.webm" muted loop playsinline preload="auto"></video></figure></div>' +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
       // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)
@@ -326,10 +329,16 @@
     // in the frame that just came in gets this playback rate, durations and delays alike.
     var RATE = C.attractTextSpeed || 1;
     function slow(f) { if (RATE === 1 || !f.getAnimations) return; getComputedStyle(f).opacity; f.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = RATE; }); }
-    function previewFrame(f) {
+    function previewFrame(f, frameLen) {
       $$("video", f).forEach(function (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
+      var box = $(".ss-prev2", f); if (!box) return;
+      box.classList.remove("setb");
+      // first swap 2.5 s after the cards have risen in (1.6 s of CSS, slowed by attractTextSpeed)
+      var setMs = (C.attractClipSetSeconds || 2.5) * 1000, rise = 1600 / (RATE || 1);
+      var t = rise + setMs; // no swap in the frame's last second, so the clips never flick just before the next frame
+      (function swap(ms) { if (t > frameLen - 1000) return; later(function () { if (!f.classList.contains("on")) return; box.classList.toggle("setb"); t += setMs; swap(setMs); }, ms); })(t);
     }
-    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); previewFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
+    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); previewFrame(frames[i], frameMs(i)); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
     // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
     // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,
