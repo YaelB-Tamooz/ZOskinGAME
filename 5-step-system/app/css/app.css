@@ -216,8 +216,8 @@ body {
 /* step layout (Yael's design, 2026-11-24): band, blue step card, bordered box, bottom button or timer.
    Measured from her 810 × 1440 frame, × 2.667 for the 2160 × 3840 stage. */
 .shell { background: #fff; }
-.band { height: 300px; flex: none; background: var(--band); display: flex; align-items: center; justify-content: space-between; padding: 0 143px; }
-.band .logo { height: 74px; }
+.band { height: 240px; flex: none; background: var(--band); display: flex; align-items: center; justify-content: space-between; padding: 0 143px; }
+.band .logo { height: 59px; } /* header 20% lower and logo 20% smaller (Yael, 2026-12-09; were 300 px and 74 px) */
 .bandr { display: flex; align-items: center; gap: 50px; }
 .bandr b { font-family: var(--font); font-weight: 400; font-size: 64px; color: var(--step-blue); letter-spacing: 0; }
 .stepcard { flex: none; margin: 96px 123px 0; height: 459px; border-radius: 53px; background: var(--step-blue); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 60px; padding: 0 80px; overflow: hidden; }
@@ -415,7 +415,7 @@ body {
 
 /* Screensaver 1:1 from Yael's Figma (2026-11-26). Headline font in Figma is Schengen A (Regular/Book/Light);
    Inter stands in until the font file arrives. All positions are Figma px. */
-.ss .band { height: 297px; padding: 0 0 0 146px; }
+.ss .band { height: 238px; padding: 0 0 0 146px; }
 .ss .frames { position: absolute; inset: 0; }
 .ss .frame { position: absolute; inset: 0; display: block; transform: none; transition: opacity .7s ease; pointer-events: none; text-align: left; }
 .ss .frame.on { opacity: 1; }
