@@ -1524,3 +1524,10 @@ body {
 .sh-poster.photo .sh-pw { position: absolute; } /* the photo, covering the full-width poster (2026-12-09) */
 .rn-prod img { height: 380px; } /* game 5 products 10% bigger again (Yael, 2026-12-09; was 345 px) */
 .rn-prod::before { top: 125px; width: 500px; height: 500px; margin: -250px 0 0 -250px; }
+/* Game 5 products 20% bigger (Yael, 2026-12-09; 380 → 456 px), images cropped tight (assets/game4/cut) so every
+   product shows at exactly the same height; the halo grows with them. */
+.rn-prod img { height: 456px; }
+.rn-prod::before { top: 150px; width: 600px; height: 600px; margin: -300px 0 0 -300px; }
+/* the 300 px item box was squeezing the image (flex shrink), so size changes never showed: keep its real size */
+.rn-prod img, .rn-prod .rn-name { flex: none; }
+.rn-prod::before { top: 105px; } /* centred on the 456 px image */

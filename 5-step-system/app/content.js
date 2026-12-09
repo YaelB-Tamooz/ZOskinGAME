@@ -160,11 +160,11 @@ window.ZO_CONTENT = {
       hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
       // The 5 current Protect products, packshots taken from Yael's Figma (2026-11-26). Small images for now.
       products: [
-        { name: "Sunscreen + Primer SPF 30", img: "assets/game4/primer.png" },
-        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/powder.png" },
-        { name: "Sheer Fluid SPF 50", img: "assets/game4/sheer-fluid.png" },
-        { name: "Daily Sheer SPF 50", img: "assets/game4/daily-sheer.png" },
-        { name: "Smart Tone SPF 50", img: "assets/game4/smart-tone.png" }
+        { name: "Sunscreen + Primer SPF 30", img: "assets/game4/cut/primer.png" },
+        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/cut/powder.png" },
+        { name: "Sheer Fluid SPF 50", img: "assets/game4/cut/sheer-fluid.png" },
+        { name: "Daily Sheer SPF 50", img: "assets/game4/cut/daily-sheer.png" },
+        { name: "Smart Tone SPF 50", img: "assets/game4/cut/smart-tone.png" }
       ],
       reveal: [
         { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50"] }
