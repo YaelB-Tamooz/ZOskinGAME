@@ -643,7 +643,7 @@ body {
 /* Game 1 instruction, from Yael's design (2026-11-29) */
 .ct-hint2 { position: absolute; left: 0; right: 0; top: 830px; bottom: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 120px; }
 .ct-cap2 { margin: 0; display: flex; align-items: center; gap: 90px; font-size: 96px; font-weight: 400; color: var(--step-blue); } /* ZO Blue like the other games' instruction lines and the button (Yael, 2026-12-09; was black) */
-.ct-ar { width: 110px; height: 82px; flex: none; color: #151515; }
+.ct-ar { width: 110px; height: 82px; flex: none; color: var(--step-blue); } /* ZO Blue like its caption (Yael, 2026-12-09) */
 .ct-lane { position: relative; width: 1600px; height: 330px; border: 5px dashed var(--step-blue); border-radius: 0 0 150px 150px; overflow: hidden; }
 .ct-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: var(--silver); }
 .ct-slide { position: absolute; left: 50%; bottom: 0; width: 480px; height: 300px; margin-left: -240px; animation: ctDemo2 2.6s ease-in-out infinite alternate; }
@@ -938,3 +938,13 @@ body {
 /* the podium ends above the screensaver button, which moved up on 2026-12-09 (was 1300 px high) */
 .ss-pod { height: 1120px; }
 .ssp1 .ssp-b { height: 760px; } .ssp2 .ssp-b { height: 550px; } .ssp3 .ssp-b { height: 380px; }
+
+/* Screensaver stepper (Yael, 2026-12-09): the active circle sends out the same double wave as TAP TO PLAY */
+.ss .attdots span.on { animation: ssDotPop .6s ease-out, ssDotWave 1.6s ease-out infinite; }
+@keyframes ssDotWave {
+  0% { box-shadow: 0 0 0 0 rgba(0,44,142,.5), 0 0 0 0 rgba(0,44,142,.3); }
+  100% { box-shadow: 0 0 0 40px rgba(0,44,142,0), 0 0 0 80px rgba(0,44,142,0); }
+}
+
+/* Game 1 pouch: a long phase label ("EXFOLIATE & TONE") wraps on 2 smaller lines (2026-12-09) */
+.ct-label.long { font-size: 52px; line-height: 1.05; text-align: center; max-width: 440px; }
