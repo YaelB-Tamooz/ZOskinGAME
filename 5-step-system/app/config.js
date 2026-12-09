@@ -12,8 +12,9 @@ window.ZO_CONFIG = {
   resultsSeconds: 10,           // results and leaderboard, then back to the screensaver (Thank you removed 2026-11-29)
   thankYouSeconds: 8,           // Thank you, then back to the screensaver
   attractFrameSeconds: 3,       // every screensaver frame 3 s (Yael, 2026-12-09; was 4 s)
-  attractZoomFrames: ["a"],     // frames whose key word zooms through the screen at the end (Yael, 2026-12-09)
-  attractFrameSecondsById: { a: 3.5 }, // frame "Test your ZO EXPERTISE" is a little longer for the zoom-through
+  attractZoomInFrames: ["a", "r"], // frames whose key word starts giant and shrinks into place, then the lead words pop in (Yael, 2026-12-09)
+  attractZoomFrames: [],        // frames whose key word zooms out through the screen at the end (tried on frame 1, 2026-12-09; not used)
+  attractFrameSecondsById: {},  // a longer length for a single frame, for example { a: 3.5 }
   attractTimerFrameSeconds: 3,  // "Race against the clock" frame, same 3 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
   attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
   attractTimerDemoSeconds: 2,   // and empties smoothly to 0 in this time, as a fast demo

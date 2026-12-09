@@ -245,6 +245,8 @@
     // Zoom-through (Yael, 2026-12-09, from her reference video): on these frames the key word zooms through the screen
     // after the headline is built, and the frame cuts on it.
     (C.attractZoomFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("zoomthru"); });
+    // Zoom-in (Yael, 2026-12-09, second reference clip): the key word starts giant and shrinks into place, then the lead words pop in.
+    (C.attractZoomInFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("zoomin"); });
     function timerFrame(f) {
       // Yael, 2026-12-09: the game's timer bar starts at 12 s and empties smoothly (no steps) to 0 in about 2 s,
       // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.

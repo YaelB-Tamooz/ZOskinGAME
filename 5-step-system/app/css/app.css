@@ -989,9 +989,12 @@ body {
 @keyframes ssZoomThru { from { transform: scale(1); } to { transform: scale(9); } }
 @keyframes ssZoomAway { to { opacity: 0; } }
 
-/* Zoom-in on "TOP 3" (Yael, 2026-12-09, second reference clip): the key word starts giant, cropped by the screen,
+/* Zoom-in on frames 1 and 4 (Yael, 2026-12-09, second reference clip; class .zoomin from attractZoomInFrames): the key word starts giant, cropped by the screen,
    and snaps down to its place in about half a second; the lead words pop in right after. */
-.ss .frame.on.ssf-r .ss-t .blue { transform-origin: 50% 50%; animation: ssZoomIn .55s cubic-bezier(.12,.8,.2,1) .05s both; }
-.ss .frame.on.ssf-r .ss-t .blue .wi { animation: none; opacity: 1; }
-.ss .frame.on.ssf-r .ss-t > span:not(.blue) .wi { animation-delay: calc(.5s + var(--d) * .08s); }
+.ss .frame.on.zoomin .ss-t .blue { transform-origin: 50% 50%; animation: ssZoomIn .55s cubic-bezier(.12,.8,.2,1) .05s both; }
+.ss .frame.on.zoomin .ss-t .blue .wi { animation: none; opacity: 1; }
+.ss .frame.on.zoomin .ss-t > span:not(.blue) .wi { animation-delay: calc(.5s + var(--d) * .08s); }
+/* frame 1: the cream comes in after the words */
+.ss .frame.on.zoomin.ssf-a .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) .7s both; }
+@keyframes ssImgUp { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: none; } }
 @keyframes ssZoomIn { 0% { opacity: 1; transform: scale(8); } 100% { opacity: 1; transform: none; } }
