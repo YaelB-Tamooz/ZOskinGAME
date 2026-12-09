@@ -16,10 +16,11 @@
   // Instruction screen: the pouch slides left and right on a dashed track.
   window.ZO_HINTS.gsr = function (st) {
     var first = st.reveal[0].title.toUpperCase();
-    // Yael's design (2026-11-29): the caption between two arrows, then a dashed lane with a grey floor where the pouch slides
+    // Yael's design (2026-11-29): the caption between two arrows, then a dashed lane with a grey floor where the pouch slides.
+    // The floor is clipped by the outline's own shape, so its rounded corners follow the dashes (2026-12-09).
     var arrow = function (d) { return '<svg class="ct-ar" viewBox="0 0 80 60" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
     return '<div class="ct-hint2"><p class="ct-cap2">' + arrow("M76 30 H6 M30 6 L6 30 L30 54") + '<span>' + esc(st.hint) + "</span>" + arrow("M4 30 H74 M50 6 L74 30 L50 54") + "</p>" +
-      '<div class="ct-lane"><div class="ct-floor"></div><svg class="ct-dash" viewBox="0 0 1600 330" aria-hidden="true"><path d="M2.5 2.5 V180 A150 150 0 0 0 152.5 327.5 H1447.5 A150 150 0 0 0 1597.5 180 V2.5 Z"/></svg><div class="ct-slide"><div class="ct-pouch"><div class="ct-bag"><span class="ct-label">' + esc(first) + "</span></div></div></div></div></div>";
+      '<div class="ct-lane"><svg class="ct-dash" viewBox="0 0 1600 330" aria-hidden="true"><defs><clipPath id="ct-lane-clip"><path d="M2.5 2.5 V180 A150 150 0 0 0 152.5 327.5 H1447.5 A150 150 0 0 0 1597.5 180 V2.5 Z"/></clipPath></defs><rect class="ct-floorfill" x="0" y="292" width="1600" height="38" clip-path="url(#ct-lane-clip)"/><path d="M2.5 2.5 V180 A150 150 0 0 0 152.5 327.5 H1447.5 A150 150 0 0 0 1597.5 180 V2.5 Z"/></svg><div class="ct-slide"><div class="ct-pouch"><div class="ct-bag"><span class="ct-label">' + esc(first) + "</span></div></div></div></div></div>";
   };
 
   window.ZO_GAMES.gsr = function (ctx) {
