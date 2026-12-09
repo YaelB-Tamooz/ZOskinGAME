@@ -16,7 +16,12 @@
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function gameSeconds() { return fast() ? 6 : C.gameSeconds; }
+  // Per-game length (Yael, 2026-12-09: games 1 and 2 last 15 s, the others 20 s): gameSecondsById in config.js
+  function gameSeconds() {
+    if (fast()) return 6;
+    var st = S && T.steps[S.step], by = C.gameSecondsById || {};
+    return (st && by[st.id]) || C.gameSeconds;
+  }
 
   function fit() {
     var s = Math.min(window.innerWidth / 2160, window.innerHeight / 3840);
@@ -73,11 +78,20 @@
   // Podium from Yael's leaderboard design (2026-12-09): her white podium photo with today's top 3 names, points
   // and the place numbers on top. Shared by the results screen and the "top 3" screensaver frame.
   // top3 = board entries 0..2, meIdx = the player's index on the board (-1 when not shown).
+  // Placeholder players so the podium and the rows are never empty (Yael, 2026-12-09), with the labels from her design:
+  // "Username" / "000 points" on the podium, "Example Name" / "0000 Points" in the rows. Never the player, never stored.
+  function padBoard(b, n) {
+    b = b.slice();
+    for (var i = b.length; i < n; i++) b.push({ ph: true, email: "", username: i < 3 ? "Username" : "Example Name", score: i < 3 ? "000" : "0000" });
+    return b;
+  }
+  function shownName(s) { return s.ph ? s.username : pubName(s.username); }
   function zoPodium(top3, meIdx) {
+    top3 = padBoard(top3, 3);
     var h = '<div class="zpod"><img class="zpod-img" src="assets/results/podium.jpg" alt="">';
     [2, 1, 0].forEach(function (k) { // revealed 3rd, 2nd, then 1st
       var s = top3[k];
-      h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '"><b>' + (s ? esc(pubName(s.username)) : "&nbsp;") +
+      h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '"><b>' + (s ? esc(shownName(s)) : "&nbsp;") +
         "</b><span>" + (s ? s.score + " " + esc(T.results.points) : "&nbsp;") + '</span></div><b class="zpod-n zn' + (k + 1) + '">' + (k + 1) + "</b>";
     });
     return h + "</div>";
@@ -734,13 +748,14 @@
     var b = board(), key = me.email.toLowerCase();
     var idx = b.findIndex(function (s) { return s.email.toLowerCase() === key; });
     var rank = idx + 1, R = T.results;
+    b = padBoard(b, Math.max(8, idx + 2)); // placeholders fill the podium and the 5 rows (Yael, 2026-12-09)
     // 5 rows after the podium: 3 players above the player and 1 below (her design shows 04 to 08 with 07 highlighted)
     var from = Math.max(3, Math.min(idx - 3, b.length - 5)), rows = "", n = 0, meRow = -1;
     for (var i = from; i < Math.min(b.length, from + 5); i++, n++) {
       if (i === idx) meRow = n;
-      rows += '<div class="zrow' + (i === idx ? " me" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
+      rows += '<div class="zrow' + (i === idx ? " me" : "") + (b[i].ph ? " ph" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
         '</span><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.6 7.5-6.6s7.5 2.4 7.5 6.6z"/></svg></span>' +
-        '<span class="nm">' + esc(pubName(b[i].username)) + '</span><span class="pt">' + b[i].score + " " + esc(R.Points) + "</span>" + (i === idx ? '<span class="shine"></span>' : "") + "</div>";
+        '<span class="nm">' + esc(shownName(b[i])) + '</span><span class="pt">'  + b[i].score + " " + esc(R.Points) + "</span>" + (i === idx ? '<span class="shine"></span>' : "") + "</div>";
     }
     var circles = "";
     for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '">' + (ci + 1) + "</span>";

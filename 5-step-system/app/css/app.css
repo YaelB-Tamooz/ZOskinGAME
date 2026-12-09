@@ -1291,3 +1291,7 @@ body {
 @keyframes giftRise { from { transform: translateY(700px); } }
 @keyframes giftFloat { 0%, 100% { transform: none; } 50% { transform: translateY(-36px); } }
 @keyframes giftGlow { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: .55; transform: scale(1.1); } }
+
+/* Exit is a hidden button (Yael, 2026-12-09): invisible, only the booth staff know it. Tap the top-right corner of the
+   header band to open the exit confirmation. */
+.band .exit { position: absolute; top: 0; right: 0; width: 360px; height: 100%; padding: 0; border: 0; border-radius: 0; opacity: 0; font-size: 0; background: transparent; }

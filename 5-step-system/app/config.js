@@ -3,6 +3,7 @@
 window.ZO_CONFIG = {
   market: "EU",                 // which market disclaimer set to use (see content.js)
   gameSeconds: 20,              // length of every mini-game
+  gameSecondsById: { gsr: 15, strength: 15 }, // games 1 and 2 last 15 s (Yael, 2026-12-09)
   countdownSeconds: 3,          // "3, 2, 1, GO!" before each game
   timesUpMs: 1000,              // "Time's up!" stamp
   stepRevealSeconds: 15,        // step summary auto-advance; tap NEXT STEP to go on earlier (Yael, 2026-12-09: longer to review; was 8 s)
