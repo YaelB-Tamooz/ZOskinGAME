@@ -33,7 +33,7 @@
     var phases = ctx.step.phases || cats.map(function (c, k) { return { label: c.title, cats: [k] }; });
     var W = area.clientWidth, H = area.clientHeight;
     var PW = 600, PH = 320, PY = H - PH - 90, IW = 600, IH = 540, TOP = 300; // packshot + name box (Yael's design, 2026-11-29)
-    var SPEED = [0.36, 0.40, 0.44]; // stage px per ms, per phase, a little faster each phase (about the pace of the old steps)
+    var SPEED = [0.45, 0.50, 0.55]; // stage px per ms, per phase, a little faster each phase (25% faster since the game got easier, Yael 2026-12-09; was 0.36, 0.40, 0.44)
     var px = W / 2, target = W / 2, score = 0, streak = 0, ph = 0, counts = phases.map(function () { return 0; });
     var items = [], lastLane = -1, alive = true, now = 0, sinceSpawn = 1e9, MAX_FALLING = 2;
     // Products enter from the instruction line at the top of the box, cut off at first, then fully (Yael, 2026-11-29)
