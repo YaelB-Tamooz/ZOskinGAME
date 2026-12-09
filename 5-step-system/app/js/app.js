@@ -206,7 +206,8 @@
     }
     // Word-by-word text was tried and removed (Yael, 2026-11-29: not fluid, pixel squares). Text appears with its frame again.
     // Images still enter with their own motion (data-fx) and then float.
-    if (false) $$(".frame", scr).forEach(function (f) {
+    // Back on (Yael, 2026-12-09, kinetic typography reference video): every headline word pops in one by one.
+    $$(".frame", scr).forEach(function (f) {
       var n = 0;
       $$(".ss-t", f).forEach(function (t) {
         (function wrap(node) {

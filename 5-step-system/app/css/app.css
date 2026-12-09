@@ -953,3 +953,17 @@ body {
 
 /* Game 1 pouch: a long phase label ("EXFOLIATE & TONE") wraps on 2 smaller lines (2026-12-09) */
 .ct-label.long { font-size: 52px; line-height: 1.05; text-align: center; max-width: 440px; }
+
+/* Screensaver headlines, kinetic typography (Yael, 2026-12-09, from her reference video): words pop in one by one,
+   about 0.12 s apart, with a small bounce; the ZO Blue words zoom in big and settle. No mask, no blur (the masked
+   slide-up of 2026-11-29 looked pixelated and was removed). The frames still crossfade out. */
+.ss .w { overflow: visible; padding: 0; margin: 0; }
+.ss .wi { transform: none; opacity: 0; }
+.ss .frame.on .wi { animation: ssKinIn .34s cubic-bezier(.2,.9,.3,1.25) both; animation-delay: calc(.12s + var(--d) * .12s); }
+.ss .frame.on .blue .wi { animation-name: ssKinKey; animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+.ss .frame.out .wi { animation: none; opacity: 1; }
+@keyframes ssKinIn { from { opacity: 0; transform: translateY(.35em) scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes ssKinKey { 0% { opacity: 0; transform: scale(1.9); } 60% { opacity: 1; transform: scale(.96); } 100% { opacity: 1; transform: none; } }
+/* quick 0.2 s crossfade so the old headline is gone before the new words pop in (was 0.7 s; 2026-12-09) */
+.ss .frame { transition: opacity .2s ease; }
+.ss .frame.out { opacity: 0; transition: opacity .2s ease; }
