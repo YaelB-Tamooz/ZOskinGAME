@@ -1161,3 +1161,6 @@ body {
 .bigins.still .gw { animation: none; opacity: 1; }
 .bigins.docked .gw, .bigins.docked strong .gw { font-size: inherit; font-weight: inherit; background: none; color: inherit; padding: 0; letter-spacing: inherit; }
 .bigins.docked { line-height: 1.2; }
+/* Instruction text aligned left (Yael, 2026-12-09), on every instruction screen. */
+.bigins.words:not(.docked) { text-align: left; text-wrap: wrap; }
+.bigins.words:not(.still) strong .gw { transform-origin: 0% 55%; }
