@@ -61,7 +61,7 @@
   window.ZO_HINTS.protect = function (st) {
     var p = (st.products || [])[0];
     return '<div class="rn-hint"><div class="rn-demo">' +
-      '<svg class="rn-road" viewBox="0 0 1200 900" preserveAspectRatio="none"><defs><linearGradient id="rnRoadD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D5FF" stop-opacity="0"/><stop offset="1" stop-color="#C3D5FF" stop-opacity=".7"/></linearGradient></defs>' +
+      '<svg class="rn-road" viewBox="0 0 1200 900" preserveAspectRatio="none"><defs><linearGradient id="rnRoadD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6D6D6" stop-opacity="0"/><stop offset="1" stop-color="#D6D6D6" stop-opacity=".7"/></linearGradient></defs>' +
       '<path class="f" d="M357 0 L843 0 L1140 900 L60 900Z"/><path class="g" d="M357 0 L60 900 M843 0 L1140 900"/><path class="e" d="M357 0 L60 900 M843 0 L1140 900"/><path class="d" d="M495 0 L367 900 M705 0 L833 900"/></svg>' +
       '<div class="rn-threat rn-dt">' + threatHtml("UVA") + "</div>" +
       (p ? '<div class="rn-prod rn-dp"><img src="' + p.img + '" alt="">' + rnName(p.name) + '</div>' : "") +
@@ -86,7 +86,7 @@
     var m1b = CX - 0.5 * LANE_W, m2b = CX + 0.5 * LANE_W, m1t = CX - 0.5 * LANE_W * PERS, m2t = CX + 0.5 * LANE_W * PERS;
     // Road v2 (Yael, 2026-12-09): a tinted surface that gets stronger towards the player, ZO Blue edges with a glow
     road.innerHTML = '<svg width="' + W + '" height="' + FH + '" viewBox="0 0 ' + W + " " + FH + '">' +
-      '<defs><linearGradient id="rnRoadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D5FF" stop-opacity="0"/><stop offset=".55" stop-color="#C3D5FF" stop-opacity=".35"/><stop offset="1" stop-color="#C3D5FF" stop-opacity=".7"/></linearGradient></defs>' +
+      '<defs><linearGradient id="rnRoadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6D6D6" stop-opacity="0"/><stop offset=".55" stop-color="#D6D6D6" stop-opacity=".35"/><stop offset="1" stop-color="#D6D6D6" stop-opacity=".7"/></linearGradient></defs>' +
       '<path class="f" d="M' + tl + " " + HOR + " L" + tr + " " + HOR + " L" + br + " " + FH + " L" + bl + " " + FH + 'Z"/>' +
       '<path class="g" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
       '<path class="e" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
