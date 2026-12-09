@@ -96,19 +96,40 @@
     function pop(cls) { pouch.classList.remove("glow", "shake"); void pouch.offsetWidth; pouch.classList.add(cls); }
 
     var got = {}; // product names caught at least once
+    // Catch celebration (Yael, 2026-12-09): the product keeps falling into the bag without a pause, the bag bounces,
+    // a ring and a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
+    var CONF = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"];
+    function burst(x, y, n, big) {
+      var ring = mk("ct-ring" + (big ? " big" : "")); ring.style.left = x + "px"; ring.style.top = y + "px"; area.appendChild(ring);
+      ctx.later(function () { ring.remove(); }, 700);
+      for (var k = 0; k < n; k++) {
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25, v = (big ? 700 : 520) + Math.random() * (big ? 600 : 420);
+        var c = mk("ct-conf" + (Math.random() < 0.35 ? " dot" : ""));
+        c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = CONF[k % CONF.length];
+        c.style.setProperty("--dx", Math.round(Math.cos(a) * v) + "px");
+        c.style.setProperty("--dy", Math.round(Math.sin(a) * v) + "px");
+        c.style.setProperty("--r", Math.round((Math.random() - 0.5) * 900) + "deg");
+        c.style.animationDuration = (750 + Math.random() * 350) + "ms";
+        area.appendChild(c);
+        (function (c) { ctx.later(function () { c.remove(); }, 1200); })(c);
+      }
+    }
+
+    var got = {}; // product names caught at least once
     function catchItem(it) {
       got[it.nm] = 1; streak += 1; counts[ph] += 1; score += POINTS.hit; showCat(); pop("glow");
+      var big = streak % POINTS.streakEvery === 0;
+      burst(px, PY + 40, big ? 54 : 36, big);
       ctx.float(px, PY - 60, "+" + POINTS.hit);
-      if (streak % POINTS.streakEvery === 0) { score += POINTS.streak; ctx.float(px, PY - 220, "Streak +" + POINTS.streak); }
-      it.state = "in"; it.el.classList.add("in");
-      ctx.later(function () { it.el.remove(); }, 300);
+      if (big) { score += POINTS.streak; ctx.float(px, PY - 220, "Streak +" + POINTS.streak); }
+      it.state = "in"; it.t = 0; it.el.classList.add("in");
     }
 
     function tick(dt, elapsed) {
       if (!alive) return;
       now = elapsed;
       var c = phaseAt(elapsed);
-      if (c !== ph) { ph = c; showCat(); pop("glow"); pouch.classList.add("flip"); ctx.later(function () { pouch.classList.remove("flip"); }, 500); }
+      if (c !== ph) { ph = c; showCat(); pop("glow"); label.classList.remove("swap"); void label.offsetWidth; label.classList.add("swap"); } // new category slides in on the bag; the bag no longer flips (Yael, 2026-12-09)
       var toNext = (ph + 1) * dur / phases.length - elapsed;
       if (ph < phases.length - 1 && toNext <= 3000) { cue.textContent = phaseLabel(ph + 1) + " in " + Math.ceil(toNext / 1000); cue.classList.add("on"); }
       else cue.classList.remove("on");
@@ -126,10 +147,17 @@
           if (before < PY + 40 && after >= PY + 40) {
             var half = (it.shot ? it.shot.offsetWidth : 200) / 2;
             if (Math.abs(shotX(it) - px) < PW / 2 - 20 + half) catchItem(it); else miss(it);
-            if (it.state === "gone" || it.state === "in") { items.splice(i, 1); continue; }
+            if (it.state === "gone") { items.splice(i, 1); continue; }
+            if (it.state === "in") { place(it); continue; }
           }
           falling++;
-        } else if (it.state === "gone" || it.state === "in") { items.splice(i, 1); continue; }
+        } else if (it.state === "in") {
+          // drops on into the bag at its own speed, drawn to the bag's centre, shrinking and fading in 0.22 s
+          it.t += dt; var k2 = Math.min(1, it.t / 220);
+          it.y += it.vy * dt; it.x += (px - shotX(it)) * Math.min(1, dt / 60);
+          it.sc = 1 - 0.65 * k2; it.el.style.opacity = String(1 - k2);
+          if (k2 >= 1) { it.el.remove(); items.splice(i, 1); continue; }
+        } else if (it.state === "gone") { items.splice(i, 1); continue; }
         place(it);
       }
       // the same time gap between products: half the fall time, so 2 at most on screen (Yael, 2026-11-29)
@@ -137,7 +165,7 @@
       if (sinceSpawn >= fallMs(ph) / 2 && falling < MAX_FALLING) { sinceSpawn = 0; spawn(); }
     }
 
-    function place(it) { it.el.style.transform = "translate(" + (it.x - IW / 2) + "px," + (it.y - LINE) + "px) rotate(" + it.rot + "deg)"; }
+    function place(it) { it.el.style.transform = "translate(" + (it.x - IW / 2) + "px," + (it.y - LINE) + "px) rotate(" + it.rot + "deg) scale(" + (it.sc || 1) + ")"; }
 
     function end() { alive = false; cue.classList.remove("on"); }
 
