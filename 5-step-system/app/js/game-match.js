@@ -1,8 +1,9 @@
 /* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
-   All 6 concern cards on top (2 rows of 3) and all 6 product cards below (2 rows of 3), each half shuffled.
+   4 concern cards in one row on top and 4 product cards in one row below (products shuffled). Each concern and
+   its product share a card colour (lavender, ZO Blue, silver, navy). A matched pair's places get the next pair.
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
-   Correct pair: the two cards merge, glow and fly to the pairs counter; their places stay empty.
+   Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
    Wrong pair: both cards shake and fly back. 25 s (gameSecondsById.correct).
    Scoring: correct +10, wrong −5 (never below 0); all 6 matched ends the game early with +3 per second left. */
 (function () {
@@ -27,8 +28,8 @@
   window.ZO_HINTS.correct = function (st) {
     var p = st.pairs[0];
     return '<div class="mt-hint"><div class="mt-demo"><div class="mt-dslot" style="left:430px"></div><div class="mt-dslot" style="left:780px"></div>' +
-      '<div class="mt-card c d1">' + cardHtml("c", p) + "</div>" +
-      '<div class="mt-card p d2">' + cardHtml("p", p) + "</div>" +
+      '<div class="mt-card c tone1 d1">' + cardHtml("c", p) + "</div>" +
+      '<div class="mt-card p tone1 d2">' + cardHtml("p", p) + "</div>" +
       '<div class="mt-ok">✓</div><div class="mt-finger"></div></div>' +
       '<p class="mt-cap">' + esc(st.hint) + "</p></div>";
   };
@@ -37,14 +38,15 @@
     var area = ctx.area, pairs = shuffle(ctx.step.pairs), total = pairs.length;
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 350, SLOT_W = 400, SLOT_H = 290;
-    // Easier board (Yael, 2026-12-09): all 6 concerns on top (2 rows of 3), all 6 products below (2 rows of 3),
-    // each half shuffled. A matched pair leaves its two places empty; nothing new is dealt.
-    var GRID_T = BAR_T + SLOT_H + 110, COLS = 3, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS);
-    var RG = 36, SEC = 80, CHC = 240, CHP = 410;
-    var gridH = 2 * CHC + 2 * CHP + 2 * RG + SEC;
-    var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - gridH) / 2));
-    var score = 0, matched = 0, next = 0, alive = true, busy = false, bonus = 0;
+    // Colour pairs (Yael, 2026-12-09): always 4 concerns in one row on top and 4 products in one row below.
+    // Each concern and its product share a card colour (lavender, ZO Blue, silver, navy), so the match is easier.
+    // A matched pair leaves two places; the next pair is dealt there in the same colour until all 6 are matched.
+    var COLS = 4, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS), RG = 60;
+    var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(720, Math.floor((H - 90 - GRID_T - RG) / 2));
+    var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - (2 * CH + RG)) / 2));
+    var score = 0, matched = 0, alive = true, busy = false, bonus = 0;
     var sel = []; // up to 2 cells
+    var queue = pairs.slice();
 
     // match bar
     var bar = mk("mt-bar");
@@ -54,26 +56,35 @@
     area.appendChild(bar);
     var slots = bar.querySelectorAll(".mt-slot"), countEl = bar.querySelector("[data-m]"), countBox = bar.querySelector(".mt-count");
 
-    // 12 places: 0-5 concerns (top half), 6-11 products (bottom half)
+    // 8 places: 0-3 concerns (top row), 4-7 products (bottom row)
     var cells = [];
-    for (var i = 0; i < 12; i++) {
-      var prod = i >= 6, j = i % 6, col = j % COLS, row = Math.floor(j / COLS), h = prod ? CHP : CHC;
-      var y = gridTop + (prod ? 2 * (CHC + RG) - RG + SEC : 0) + row * (h + RG);
-      cells.push({ x: PAD + col * (CW + GAP), y: y, w: CW, h: h, el: null, kind: null, pair: null });
+    for (var i = 0; i < 8; i++) {
+      var prod = i >= 4, col = i % 4;
+      cells.push({ x: PAD + col * (CW + GAP), y: gridTop + (prod ? CH + RG : 0), w: CW, h: CH, el: null, kind: null, pair: null, tone: 0 });
     }
-    function place(cell, kind, pair, delay) {
-      var c = mk("mt-card " + kind + " in", cardHtml(kind, pair));
+    function place(cell, kind, pair, tone, delay) {
+      var c = mk("mt-card " + kind + " tone" + tone + " in", cardHtml(kind, pair));
       c.style.left = cell.x + "px"; c.style.top = cell.y + "px"; c.style.width = cell.w + "px"; c.style.height = cell.h + "px";
       c.style.animationDelay = (delay || 0) + "ms";
-      cell.el = c; cell.kind = kind; cell.pair = pair;
+      cell.el = c; cell.kind = kind; cell.pair = pair; cell.tone = tone;
       c.addEventListener("pointerdown", function (e) { e.stopPropagation(); tap(cell); });
       area.appendChild(c);
+      // long words (DISCOLORATION) shrink until they fit the card width
+      var t = c.querySelector(".mt-cn");
+      if (t) for (var fs = 54; fs > 30 && t.scrollWidth > t.clientWidth + 1; fs -= 2) t.style.fontSize = fs - 2 + "px";
+      var n = c.querySelector(".mt-pn");
+      if (n) for (var fp = 40; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
     }
-    // deal: every concern on top, every product below, each half in its own random order
-    var oc = shuffle(pairs), op = shuffle(pairs);
-    for (var k = 0; k < 6 && k < total; k++) {
-      place(cells[k], "c", oc[k], k * 70);
-      place(cells[6 + k], "p", op[k], 300 + k * 70);
+    // deal 4 pairs: concern k on top in colour k, the products below in a random order
+    var first = queue.splice(0, 4), order = shuffle([0, 1, 2, 3]);
+    first.forEach(function (pr, k) {
+      place(cells[k], "c", pr, k, k * 80);
+      place(cells[4 + order[k]], "p", pr, k, 350 + order[k] * 80);
+    });
+    // a matched pair's two places get the next pair, in the same colour
+    function deal(top, bottom, tone) {
+      var pr = queue.shift(); if (!pr) return;
+      place(top, "c", pr, tone, 0); place(bottom, "p", pr, tone, 120);
     }
 
     function slotRect(n) {
@@ -127,6 +138,8 @@
             ctx.later(function () { g.remove(); }, 450);
             c.el.remove(); c.el = null; c.ghost = null;
           });
+          var top = a.kind === "c" ? a : b, bottom = top === a ? b : a;
+          ctx.later(function () { if (alive) deal(top, bottom, top.tone); }, 250);
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
           busy = false;
         }, 520);

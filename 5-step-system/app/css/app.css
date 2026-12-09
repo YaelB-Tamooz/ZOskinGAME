@@ -1428,3 +1428,20 @@ body {
 /* Registered mark much smaller everywhere (Yael, 2026-12-09): ZO® EXPERTISE, ZO® PROTOCOL and GSR® in the step header */
 .ss .ss-t sup.rm { font-size: .25em; font-weight: 500; vertical-align: top; position: relative; top: .25em; margin-left: .04em; letter-spacing: 0; line-height: 1; }
 .sn .rmark { font-size: 36px; font-weight: 400; margin: 18px 0 0 6px; }
+
+/* Game 3 colour pairs (Yael, 2026-12-09): a concern and its product share a card colour; concern text top-left
+   over the Z watermark, product packshot on the left with its name on the right. */
+.mt-card.tone0 { background: #E9EAF6; } .mt-card.tone1 { background: #002C8E; }
+.mt-card.tone2 { background: #E3E3E3; } .mt-card.tone3 { background: #000B41; }
+.mt-card.tone0 .mt-cn, .mt-card.tone0 .mt-pn, .mt-card.tone2 .mt-cn, .mt-card.tone2 .mt-pn { color: var(--step-blue); }
+.mt-card.tone1 .mt-cn, .mt-card.tone1 .mt-pn, .mt-card.tone3 .mt-cn, .mt-card.tone3 .mt-pn { color: #fff; }
+.mt-card.tone1 .mt-z, .mt-card.tone3 .mt-z { background: #fff; opacity: .07; }
+.mt-card.tone2 .mt-z { background: #000; opacity: .07; }
+.gbox .mt-card.c { border-radius: 16px; align-items: flex-start; justify-content: flex-start; text-align: left; padding: 60px 34px; }
+.gbox .mt-card.c .mt-z { inset: auto -20px -20px -20px; height: 78%; }
+.gbox .mt-card.c .mt-cn { font-size: 54px; font-weight: 700; line-height: 1.12; }
+.gbox .mt-card.p { border-radius: 16px; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; padding: 0 24px 0 0; overflow: hidden; }
+.gbox .mt-card.p .mt-pk { position: relative; top: auto; left: auto; right: auto; height: 78%; width: 44%; flex: none; justify-content: center; }
+.gbox .mt-card.p .mt-pk img { height: 100%; width: 100%; object-fit: contain; }
+.gbox .mt-card.p .mt-pn { font-size: 40px; flex: 1; min-width: 0; padding-left: 10px; overflow: hidden; }
+.gbox .mt-card.c .mt-cn { display: block; width: 100%; }
