@@ -1484,3 +1484,17 @@ body {
 .sh-demo.photo .sh-dfinger { animation-name: shDemoFingerP; }
 @keyframes shDemoCardP { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(14px, -619px) scale(1.1); opacity: 1; } 56%, 90% { transform: translate(14px, -619px) scale(1.1); opacity: 0; } 100% { transform: none; opacity: 0; } }
 @keyframes shDemoFingerP { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-16px, -649px); opacity: 1; } 58%, 92% { transform: translate(-16px, -649px); opacity: 0; } 100% { transform: none; opacity: 0; } }
+
+/* Game 5 runner v2 (Yael, 2026-12-09): user icon avatar with a pulsing shield halo; a more present road. */
+.rn-av { --sk1: #2A4FC4; --sk2: #000B41; --ft: #FFFFFF; }
+.rn-av[data-g="0"] { --sk1: #F1F1F1; --sk2: #C9C9C9; --ft: #8A8A8A; }
+.rn-av .rn-face, .rn-av[data-g="0"] .rn-face { left: 50px; top: 50px; width: 240px; height: 240px; filter: drop-shadow(0 18px 26px rgba(0,11,65,.28)); }
+.rn-demo .rn-av .rn-face { left: 45px; top: 45px; width: 210px; height: 210px; }
+.rn-av .rn-glow { background: radial-gradient(circle, rgba(74,102,207,.34) 0 46%, rgba(74,102,207,.16) 58%, rgba(74,102,207,0) 71%); }
+.rn-av .rn-glow::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 6px solid rgba(0,44,142,.35); animation: rnPulse 1.6s ease-out infinite; }
+@keyframes rnPulse { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.rn-roadwrap path.f, .rn-road path.f { stroke: none; opacity: 1; animation: none; }
+.rn-roadwrap path.f { fill: url(#rnRoadG); } .rn-road path.f { fill: url(#rnRoadD); }
+.rn-roadwrap path.g, .rn-road path.g { stroke: #4A66CF; stroke-width: 40; opacity: .1; stroke-dasharray: none; animation: none; }
+.rn-roadwrap path.e, .rn-road path.e { stroke: var(--step-blue); stroke-width: 10; opacity: .75; stroke-linecap: round; }
+.rn-roadwrap path.d, .rn-road path.d { stroke: var(--step-blue); stroke-width: 12; opacity: .45; stroke-linecap: round; }

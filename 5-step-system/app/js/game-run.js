@@ -47,16 +47,22 @@
   // Skin bust (front view, eyes closed, calm smile) inside a breathing glow.
   // Simple flat 2D avatar (Yael, 2026-11-29): a ZO Blue round face with closed eyes and a smile in Ritual White,
   // inside a flat glow disc. Silver Grey face when the glow is gone. ZO palette only.
-  var FACE = '<svg class="rn-face" viewBox="0 0 200 200" aria-hidden="true">' +
-    '<circle cx="100" cy="100" r="86" style="fill:var(--sk1)"/>' +
-    '<path d="M58 92 Q72 104 86 92 M114 92 Q128 104 142 92 M70 128 Q100 152 130 128" style="fill:none;stroke:var(--ft)" stroke-width="9" stroke-linecap="round"/></svg>';
+  // Avatar v2 (Yael, 2026-12-09): a user icon (head and shoulders) in a ZO Blue gradient circle with a white ring and
+  // a soft light on top; the halo around it shows the shield. Silver when the shield is gone (--sk1/--sk2/--ft).
+  var FACE = '<svg class="rn-face" viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+    '<linearGradient id="rnAvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk1)"/><stop offset="1" style="stop-color:var(--sk2)"/></linearGradient>' +
+    '<clipPath id="rnAvC"><circle cx="100" cy="100" r="84"/></clipPath></defs>' +
+    '<circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="84" fill="url(#rnAvG)"/>' +
+    '<g clip-path="url(#rnAvC)" style="fill:var(--ft)"><circle cx="100" cy="82" r="31"/><path d="M36 196 C36 146 66 124 100 124 C134 124 164 146 164 196 Z"/></g>' +
+    '<ellipse cx="100" cy="44" rx="52" ry="18" fill="#fff" opacity=".14"/></svg>';
   function avatarHtml() { return '<div class="rn-glow"></div>' + FACE; }
 
   // Instruction screen: the avatar hops aside to skip a threat, then hops back to catch a product.
   window.ZO_HINTS.protect = function (st) {
     var p = (st.products || [])[0];
     return '<div class="rn-hint"><div class="rn-demo">' +
-      '<svg class="rn-road" viewBox="0 0 1200 900" preserveAspectRatio="none"><path d="M357 0 L60 900 M843 0 L1140 900"/><path class="d" d="M495 0 L367 900 M705 0 L833 900"/></svg>' +
+      '<svg class="rn-road" viewBox="0 0 1200 900" preserveAspectRatio="none"><defs><linearGradient id="rnRoadD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D5FF" stop-opacity="0"/><stop offset="1" stop-color="#C3D5FF" stop-opacity=".7"/></linearGradient></defs>' +
+      '<path class="f" d="M357 0 L843 0 L1140 900 L60 900Z"/><path class="g" d="M357 0 L60 900 M843 0 L1140 900"/><path class="e" d="M357 0 L60 900 M843 0 L1140 900"/><path class="d" d="M495 0 L367 900 M705 0 L833 900"/></svg>' +
       '<div class="rn-threat rn-dt">' + threatHtml("UVA") + "</div>" +
       (p ? '<div class="rn-prod rn-dp"><img src="' + p.img + '" alt="">' + rnName(p.name) + '</div>' : "") +
       '<div class="rn-av rn-dav">' + avatarHtml() + "</div>" +
@@ -78,7 +84,11 @@
     var PERS = 0.45; // road width at the horizon vs. at the avatar: flatter perspective (was 0.22, Yael 2026-11-29)
     var bl = CX - 1.5 * LANE_W, br = CX + 1.5 * LANE_W, tl = CX - 1.5 * LANE_W * PERS, tr = CX + 1.5 * LANE_W * PERS;
     var m1b = CX - 0.5 * LANE_W, m2b = CX + 0.5 * LANE_W, m1t = CX - 0.5 * LANE_W * PERS, m2t = CX + 0.5 * LANE_W * PERS;
+    // Road v2 (Yael, 2026-12-09): a tinted surface that gets stronger towards the player, ZO Blue edges with a glow
     road.innerHTML = '<svg width="' + W + '" height="' + FH + '" viewBox="0 0 ' + W + " " + FH + '">' +
+      '<defs><linearGradient id="rnRoadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D5FF" stop-opacity="0"/><stop offset=".55" stop-color="#C3D5FF" stop-opacity=".35"/><stop offset="1" stop-color="#C3D5FF" stop-opacity=".7"/></linearGradient></defs>' +
+      '<path class="f" d="M' + tl + " " + HOR + " L" + tr + " " + HOR + " L" + br + " " + FH + " L" + bl + " " + FH + 'Z"/>' +
+      '<path class="g" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
       '<path class="e" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
       '<path class="d" d="M' + m1t + " " + HOR + " L" + m1b + " " + FH + " M" + m2t + " " + HOR + " L" + m2b + " " + FH + '"/></svg>';
     field.appendChild(road);
