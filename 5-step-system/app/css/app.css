@@ -1413,3 +1413,6 @@ body {
 .ct-cap2, .sk-cap, .mt-cap, .rn-cap, .sh-cap { font-size: 60px; font-weight: 400; line-height: 1.25; color: var(--step-blue); }
 .ct-cap2 { gap: 56px; }
 .ct-cap2 .ct-ar { width: 64px; height: 48px; }
+/* Game 2 caption centred on the page (Yael, 2026-12-09); the frame stays centred too */
+.sk-hint { align-items: center; padding-left: 0; }
+.sk-cap { padding-left: 0; text-align: center; }
