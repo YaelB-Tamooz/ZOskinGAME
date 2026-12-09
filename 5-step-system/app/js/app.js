@@ -237,7 +237,14 @@
       });
     }
     // Frame lengths: 4 s each; the timer frame is longer (attractTimerFrameSeconds) so the timer and the Time's up stamp both show (2026-12-09).
-    function frameMs(k) { return (/\bssf-t\b/.test(frames[k].className) ? (C.attractTimerFrameSeconds || 8) : C.attractFrameSeconds) * 1000; }
+    function frameMs(k) {
+      var id = (/\bssf-([a-z])\b/.exec(frames[k].className) || [])[1], by = C.attractFrameSecondsById || {};
+      if (by[id]) return by[id] * 1000; // a longer frame for the zoom-through (Yael, 2026-12-09)
+      return (id === "t" ? (C.attractTimerFrameSeconds || 3) : C.attractFrameSeconds) * 1000;
+    }
+    // Zoom-through (Yael, 2026-12-09, from her reference video): on these frames the key word zooms through the screen
+    // after the headline is built, and the frame cuts on it.
+    (C.attractZoomFrames || []).forEach(function (id) { var f = $(".ssf-" + id, scr); if (f) f.classList.add("zoomthru"); });
     function timerFrame(f) {
       // Yael, 2026-12-09: the game's timer bar starts at 12 s and empties smoothly (no steps) to 0 in about 2 s,
       // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.

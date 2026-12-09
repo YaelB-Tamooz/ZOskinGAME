@@ -981,3 +981,10 @@ body {
 .ss .ss-mid { top: 1000px; font-size: 150px; line-height: 1.05; --key: 2.3em; }
 .ssf-b .ss-big { font-size: 150px; line-height: 1.05; --key: 1.3em; }
 .ssf-b .ss-big .s { font-size: 1em; }
+
+/* Zoom-through (Yael, 2026-12-09, reference video): once the headline is built, the key word zooms up until it fills
+   the screen, while the lead words and the picture fade away; the frame cuts on the giant word. Timed for a 3.5 s frame. */
+.ss .frame.on.zoomthru .ss-t .blue { transform-origin: 50% 55%; animation: ssZoomThru 1.25s cubic-bezier(.55,0,.75,.2) 2.25s both; }
+.ss .frame.on.zoomthru .ss-t > span:not(.blue), .ss .frame.on.zoomthru .ss-img { animation: ssZoomAway .35s ease-in 2.25s both; }
+@keyframes ssZoomThru { from { transform: scale(1); } to { transform: scale(9); } }
+@keyframes ssZoomAway { to { opacity: 0; } }
