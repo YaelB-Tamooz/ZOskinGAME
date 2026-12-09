@@ -516,6 +516,17 @@
   function goalRich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
   // Optional per-step size for the big instruction (step.goalSize, px); the docked header line ignores it.
   function bigSize(st) { return st.goalSize ? ' style="--gs:' + st.goalSize + 'px"' : ""; }
+  // Instruction text built word by word (Yael, 2026-12-09): each word in its own span with its index; bold kept.
+  function goalWords(s) {
+    var n = 0;
+    return String(s).split("\n").map(function (line) {
+      return line.split(/(\*\*.+?\*\*)/).map(function (seg) {
+        var b = /^\*\*.+\*\*$/.test(seg), t = b ? seg.slice(2, -2) : seg;
+        var w = t.split(/(\s+)/).map(function (x) { return /^\s*$/.test(x) ? x : '<span class="gw" style="--i:' + (n++) + '">' + esc(x) + "</span>"; }).join("");
+        return b ? "<strong>" + w + "</strong>" : w;
+      }).join("");
+    }).join("<br>");
+  }
   function goalPlain(s) { return esc(String(s).replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ")); }
   // The header instruction keeps the same size in every game (50 px) and wraps to 2 lines when it is long
   // (Yael, 2026-11-26; replaces the 2026-11-25 shrink-to-one-line rule).
@@ -540,7 +551,7 @@
     var hello = ""; // no "Hi {username}" greeting (removed by Yael, 2026-11-25)
     var scr = el(shell({ exit: true, sweep: S.step > 0,
       // Instruction text large, black and centred (Yael, 2026-11-24); it shrinks into the box header when the game starts.
-      box: '<div class="bigins"' + bigSize(st) + '>' + hello + goalRich(st.goal) + "</div>" + ((window.ZO_HINTS || {})[st.id] ? window.ZO_HINTS[st.id](st) :
+      box: '<div class="bigins words"' + bigSize(st) + '>' + hello + goalWords(st.goal) + "</div>" + ((window.ZO_HINTS || {})[st.id] ? window.ZO_HINTS[st.id](st) :
         '<div class="hand"></div><p class="hintcap">' + esc(st.hint) + '</p><span class="badge boxbadge">Gesture hint placeholder · ' + esc(st.game) + "</span>"),
       foot: '<button class="cta" data-go>Start</button>' }));
     stage.appendChild(scr); bindExit();
