@@ -1003,3 +1003,5 @@ body {
 /* SPECIAL, then PRIZE!: one after the other and bigger (Yael, 2026-12-09) */
 .ssf-b .ss-big { width: 1320px !important; --key: 1.75em; }
 .ss .frame.on.ssf-b .ss-t .blue .wi { animation-duration: 1.1s; animation-delay: calc(.4s + (var(--d) - 3) * .8s); } /* slower (Yael, 2026-12-09) */
+/* ZO® EXPERTISE 10% bigger (Yael, 2026-12-09; was 1.6em) */
+.ssf-a .ss-a-title { --key: 1.76em; }
