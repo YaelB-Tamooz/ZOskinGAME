@@ -5,7 +5,7 @@ window.ZO_CONFIG = {
   gameSeconds: 20,              // length of every mini-game
   countdownSeconds: 3,          // "3, 2, 1, GO!" before each game
   timesUpMs: 1000,              // "Time's up!" stamp
-  stepRevealSeconds: 8,         // step reveal auto-advance (copy review 2026-11-29: 8 s, tap to go on earlier)
+  stepRevealSeconds: 15,        // step summary auto-advance; tap NEXT STEP to go on earlier (Yael, 2026-12-09: longer to review; was 8 s)
   nextStepMs: 1100,             // transition to the next step
   idleSeconds: 30,              // no touch on registration or instruction screens (never during a game)
   idleCountdownSeconds: 10,     // "Still there?" countdown (copy review 2026-11-29: 10 s)
@@ -17,9 +17,9 @@ window.ZO_CONFIG = {
   attractZoomFrames: [],        // frames whose key word zooms out through the screen at the end (tried on frame 1, 2026-12-09; not used)
   attractPullOutFrames: [],     // frames that start close on the key word and pull back to the whole sentence (tried on frame 2, 2026-12-09; replaced by the slide-in)
   attractFrameSecondsById: { d: 7.6 }, // frame "ZO PROTOCOL" is longer so the game 1 and game 5 clips can play (Yael, 2026-12-09)
-  attractTimerFrameSeconds: 4.5, // "Race against the clock" frame, same 4.5 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
+  attractTimerFrameSeconds: 3.6, // "Race against the clock" frame, shorter (Yael, 2026-12-09: felt slow; was 4.5 s): the timer empties from 12 s, then the Time's up stamp
   attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
-  attractTimerDemoSeconds: 2,   // and empties smoothly to 0 in this time, as a fast demo
+  attractTimerDemoSeconds: 1.1, // and empties smoothly to 0 in this time, a fast demo (Yael, 2026-12-09: faster; was 2 s)
   attractStepperSeconds: 1.2,   // screensaver 1-5 circles: one step every 1.2 s, own loop, not tied to the frames (Yael, 2026-12-09; was 0.7 s, restarting with each frame)
   testMenu: false,               // TESTING ONLY: "Test a game" buttons 1 to 5 on the screensaver. Set to false for the event.       // 5 frames = 20 s loop
   leaderboardReset: "daily",    // "daily" or "congress" (open question with the client)

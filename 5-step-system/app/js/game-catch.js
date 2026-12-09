@@ -1,7 +1,7 @@
 /* Game 1 · GSR · Catch game (Specs section 5, game 1).
    The player drags the ZO pouch along the bottom. Only correct products fall (easier version, Yael 2026-12-09), smoothly,
    in phases that change with the clock: CLEANSE, then EXFOLIATE, then TONE (only that category falls).
-   Catch +10, 3 in a row +5, misses cost nothing. */
+   Catch +10, 3 in a row +5, a miss −5 (never below 0; Yael 2026-12-09). */
 (function () {
   "use strict";
   window.ZO_GAMES = window.ZO_GAMES || {};
@@ -43,6 +43,8 @@
     var Y0 = LINE - IH; // starts just above the line, hidden
 
     var pouch = mk("ct-pouch", '<div class="ct-bag"><span class="ct-label"></span><span class="ct-count"></span></div>');
+    // grey floor under the bag, as on the instruction screen (Yael, 2026-12-09); the box's rounded corners clip it
+    var floor = mk("ct-floor"); floor.style.height = (H - (PY + PH) + 50) + "px"; area.appendChild(floor);
     var cue = mk("ct-cue");
     area.appendChild(pouch); area.appendChild(cue);
     var label = pouch.querySelector(".ct-label"), counter = pouch.querySelector(".ct-count");
@@ -91,10 +93,13 @@
       if (it.sx == null) it.sx = it.shot.offsetLeft + (it.shot.offsetParent && it.shot.offsetParent !== it.el ? it.shot.offsetParent.offsetLeft : 0) + it.shot.offsetWidth / 2;
       return it.x - IW / 2 + it.sx;
     }
-    // a product that reaches the basket line beside the basket fades away there, no points
+    // A missed product (Yael, 2026-12-09): it no longer vanishes at the bag line. It keeps falling to the bottom of the
+    // box, greyed and shaking, with "Missed −5 pt" shaking where it passed the bag; −5 points (never below 0), streak reset.
     function miss(it) {
-      it.state = "gone"; it.el.classList.add("miss");
-      ctx.later(function () { it.el.remove(); }, 350);
+      it.state = "missed"; it.el.classList.add("missed");
+      streak = 0; score = Math.max(0, score + POINTS.miss);
+      var m = mk("ct-missed", "Missed \u22125 pt"); m.style.left = Math.max(330, Math.min(W - 330, shotX(it))) + "px"; m.style.top = (PY - 40) + "px"; // kept inside the box
+      area.appendChild(m); ctx.later(function () { m.remove(); }, 1100);
     }
     function pop(cls) { pouch.classList.remove("glow", "shake"); void pouch.offsetWidth; pouch.classList.add(cls); }
 
@@ -150,10 +155,12 @@
             var half = (it.shot ? it.shot.offsetWidth : 200) / 2;
             if (it.hitf != null) half = it.hitf < 0.4 ? 90 : half; // a card: only the packshot catches, not the name box
             if (Math.abs(shotX(it) - px) < PW / 2 - 20 + half) catchItem(it); else miss(it);
-            if (it.state === "gone") { items.splice(i, 1); continue; }
-            if (it.state === "in") { place(it); continue; }
+            if (it.state === "in" || it.state === "missed") { place(it); continue; }
           }
           falling++;
+        } else if (it.state === "missed") {
+          it.y += it.vy * dt; // on down to the end of the way, then gone
+          if (it.y - LINE > H - LINE + 40) { it.el.remove(); items.splice(i, 1); continue; }
         } else if (it.state === "in") {
           // drops on into the bag at its own speed, drawn to the bag's centre, shrinking and fading in 0.22 s
           it.t += dt; var k2 = Math.min(1, it.t / 220);

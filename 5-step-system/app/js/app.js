@@ -170,7 +170,7 @@
     var F = {
       a: '<p class="ss-t ss-a-title">{lines}</p><img class="ss-img" src="assets/attract/a-cream.png" alt="" style="left:0;top:1802px;width:2160px;height:1439px"><p class="ss-t ss-a-sub">{sub}</p>',
       b: '<p class="ss-t ss-big" style="left:245px;top:1016px;width:1035px">{lines}</p>' +
-         '<img class="ss-img" src="assets/attract/b-jar.png" alt="" style="left:0;top:1565px;width:608px;height:1334px">' +
+         '<img class="ss-img" src="assets/attract/b-jar.png" alt="" style="left:0;top:1732px;width:456px;height:1000px">' +
          '<img class="ss-img" src="assets/attract/b-eye.png" alt="" style="left:1241px;top:931px;width:919px;height:1991px">',
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
@@ -184,8 +184,20 @@
       // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)
       t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + '</div><div class="ss-cd" data-sscd></div>',
       // "Rank among today's top 3": today's real top 3 rising on a podium
-      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div>'
+      // confetti bursts over the podium once the bars are up (Yael, 2026-12-09)
+      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div><div class="ss-conf">' + confetti(70) + "</div>"
     };
+    function confetti(n) {
+      var cols = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"], h = "";
+      for (var k = 0; k < n; k++) {
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, v = 500 + Math.random() * 700;
+        var dy = Math.sin(a) * v * 0.35; // a flatter burst that stays below the headline
+        h += '<i class="' + (Math.random() < 0.35 ? "dot" : "") + '" style="background:' + cols[k % cols.length] +
+          ";--dx:" + Math.round(Math.cos(a) * v) + "px;--dy:" + Math.round(dy) + "px;--r:" + Math.round((Math.random() - 0.5) * 1000) +
+          "deg;--t:" + (1.6 + Math.random() * 0.9).toFixed(2) + "s;--w:" + (k % 2 ? 0.12 : 0).toFixed(2) + 's"></i>';
+      }
+      return h;
+    }
     var top3 = board().slice(0, 3), podHtml = [1, 0, 2].map(function (k) {
       var s = top3[k];
       return '<div class="ssp ssp' + (k + 1) + '"><span class="ssp-n">' + (s ? esc(pubName(s.username)) : "") + '</span><span class="ssp-s">' + (s ? s.score + " pts" : "") + '</span><div class="ssp-b"><b>' + (k + 1) + "</b></div></div>";
