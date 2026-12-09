@@ -244,8 +244,10 @@
       seq.forEach(function (txt, k) { later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="count">' + txt + "</div>"; }, 300 + k * 800); });
       var t0 = 300 + seq.length * 800;
       later(function () { if (f.classList.contains("on")) cd.innerHTML = ""; }, t0);
+      // demo pace (Yael, 2026-12-09): the 20 s run down in about 4 s, like time racing (attractTimerDemoSeconds)
+      var tick = (C.attractTimerDemoSeconds || 4) * 1000 / C.gameSeconds;
       for (var sec = 1; sec <= C.gameSeconds; sec++) (function (sec) {
-        later(function () { if (f.classList.contains("on")) setTimer(f, C.gameSeconds - sec, (C.gameSeconds - sec) / C.gameSeconds, false); }, t0 + sec * 1000);
+        later(function () { if (f.classList.contains("on")) setTimer(f, C.gameSeconds - sec, (C.gameSeconds - sec) / C.gameSeconds, false); }, t0 + sec * tick);
       })(sec);
     }
     function nextFrame() { show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
