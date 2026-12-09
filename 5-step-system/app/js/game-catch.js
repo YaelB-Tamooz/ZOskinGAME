@@ -1,6 +1,6 @@
 /* Game 1 · GSR · Catch game (Specs section 5, game 1).
    The player drags the ZO pouch along the bottom. Only correct products fall (easier version, Yael 2026-12-09), smoothly,
-   in phases that change with the clock: CLEANSE (the 4 cleansers), then EXFOLIATE & TONE (the other 5 mixed).
+   in phases that change with the clock: CLEANSE, then EXFOLIATE, then TONE (only that category falls).
    Catch +10, 3 in a row +5, misses cost nothing. */
 (function () {
   "use strict";
@@ -24,14 +24,14 @@
   };
 
   window.ZO_GAMES.gsr = function (ctx) {
-    // Easier version (Yael, 2026-12-09): only correct products fall, in phases set in content.js (CLEANSE with the
-    // 4 cleansers, then EXFOLIATE & TONE with the other 5 mixed); every catch scores. Products fall smoothly at a
+    // Easier version (Yael, 2026-12-09): only correct products fall, in phases set in content.js (CLEANSE, then
+    // EXFOLIATE, then TONE, one category at a time); every catch scores. Products fall smoothly at a
     // constant speed again (the Tetris steps of 2026-11-26 are gone).
     var area = ctx.area, cats = ctx.step.reveal, dur = ctx.duration, prodsBy = ctx.step.products || [];
     var phases = ctx.step.phases || cats.map(function (c, k) { return { label: c.title, cats: [k] }; });
     var W = area.clientWidth, H = area.clientHeight;
     var PW = 600, PH = 320, PY = H - PH - 90, IW = 600, IH = 540, TOP = 300; // packshot + name box (Yael's design, 2026-11-29)
-    var SPEED = [0.36, 0.42]; // stage px per ms, per phase (about the pace of the old steps)
+    var SPEED = [0.36, 0.40, 0.44]; // stage px per ms, per phase, a little faster each phase (about the pace of the old steps)
     var px = W / 2, target = W / 2, score = 0, streak = 0, ph = 0, counts = phases.map(function () { return 0; });
     var items = [], lastLane = -1, alive = true, now = 0, sinceSpawn = 1e9, MAX_FALLING = 2;
     // Products enter from the instruction line at the top of the box, cut off at first, then fully (Yael, 2026-11-29)
@@ -76,7 +76,7 @@
       field.appendChild(node);
       var x = IW / 2 + 60 + lane * ((W - IW - 120) / (lanes - 1));
       var shot = node.querySelector(".ct-row .ct-img");
-      items.push({ nm: pr.name, el: node, shot: shot, lane: lane, x: x, y: Y0, vy: speed(aim), vx: 0, state: "fall", rot: 0 });
+      items.push({ nm: pr.name, el: node, shot: shot, lane: lane, x: x, y: Y0, vy: speed(ph), vx: 0, state: "fall", rot: 0 }); // falls at the current pace, so it lands exactly in the phase it belongs to
       place(items[items.length - 1]);
     }
 

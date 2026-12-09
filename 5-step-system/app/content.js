@@ -75,9 +75,9 @@ window.ZO_CONTENT = {
          { name: "Oil Control Pads", label: "Oil Control\n**Pads**", shape: "wide", img: "assets/game1/oil-control-pads.png" },
          { name: "Calming Toner", label: "Calming\n**Toner**", shape: "tall", img: "assets/game1/calming-toner.png" }]
       ],
-      // Game phases (Yael, 2026-12-09): only correct products fall; first the 4 cleansers, then exfoliate and tone together.
+      // Game phases (Yael, 2026-12-09): only correct products fall, one category at a time: Cleanse, Exfoliate, Tone.
       // Each phase gets an equal share of the game time. cats = indexes in products/reveal.
-      phases: [{ label: "Cleanse", cats: [0] }, { label: "Exfoliate & Tone", cats: [1, 2] }],
+      phases: [{ label: "Cleanse", cats: [0] }, { label: "Exfoliate", cats: [1] }, { label: "Tone", cats: [2] }],
       reveal: [
         { title: "Cleanse", items: ["Balancing Cleansing Emulsion", "Hydrating Cleanser", "Gentle Cleanser", "Exfoliating Cleanser"] },
         { title: "Exfoliate", items: ["Dual Action Scrub", "Exfoliating Polish"] },
