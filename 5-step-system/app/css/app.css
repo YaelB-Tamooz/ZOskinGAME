@@ -1522,3 +1522,5 @@ body {
 @keyframes rnProdGlow { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.08); opacity: 1; } }
 .rn-prod .rn-name { position: relative; z-index: 1; }
 .sh-poster.photo .sh-pw { position: absolute; } /* the photo, covering the full-width poster (2026-12-09) */
+.rn-prod img { height: 380px; } /* game 5 products 10% bigger again (Yael, 2026-12-09; was 345 px) */
+.rn-prod::before { top: 125px; width: 500px; height: 500px; margin: -250px 0 0 -250px; }
