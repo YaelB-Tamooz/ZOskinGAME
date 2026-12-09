@@ -1060,7 +1060,7 @@ body {
 /* Frame 1 only: "Test your" higher, ZO® EXPERTISE about 25% bigger and closer under it, the cream bigger and further left. */
 .ssf-a .ss-a-title { top: 914px; left: 0; width: 2160px; --key: 2.62em; } /* 15% bigger again (Yael, 2026-12-09); full width so the wide word stays centred */
 .ssf-a .ss-t .blue { margin-top: .2em; line-height: .78; }
-.ssf-a .ss-img { left: -212px !important; top: 1707px !important; width: 2192px !important; height: 1461px !important; }
+.ssf-a .ss-img { left: -32px !important; top: 1707px !important; width: 2192px !important; height: 1461px !important; }
 
 /* Frame 3 from Yael's adjustment (2026-12-09): the timer bar 300 px higher, closer to CLOCK, with a bigger number;
    the Time's up stamp follows it. */
