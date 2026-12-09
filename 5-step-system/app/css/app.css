@@ -988,3 +988,10 @@ body {
 .ss .frame.on.zoomthru .ss-t > span:not(.blue), .ss .frame.on.zoomthru .ss-img { animation: ssZoomAway .35s ease-in 2.25s both; }
 @keyframes ssZoomThru { from { transform: scale(1); } to { transform: scale(9); } }
 @keyframes ssZoomAway { to { opacity: 0; } }
+
+/* Zoom-in on "TOP 3" (Yael, 2026-12-09, second reference clip): the key word starts giant, cropped by the screen,
+   and snaps down to its place in about half a second; the lead words pop in right after. */
+.ss .frame.on.ssf-r .ss-t .blue { transform-origin: 50% 50%; animation: ssZoomIn .55s cubic-bezier(.12,.8,.2,1) .05s both; }
+.ss .frame.on.ssf-r .ss-t .blue .wi { animation: none; opacity: 1; }
+.ss .frame.on.ssf-r .ss-t > span:not(.blue) .wi { animation-delay: calc(.5s + var(--d) * .08s); }
+@keyframes ssZoomIn { 0% { opacity: 1; transform: scale(8); } 100% { opacity: 1; transform: none; } }
