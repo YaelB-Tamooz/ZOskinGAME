@@ -182,9 +182,15 @@
     }
     var F = {
       a: '<p class="ss-t ss-a-title">{lines}</p><img class="ss-img" src="assets/attract/a-cream.png" alt="" style="left:0;top:1802px;width:2160px;height:1439px"><p class="ss-t ss-a-sub">{sub}</p>',
+      // Prize reveal (Yael, 2026-12-09, from her reference clip, in the ZO language): a ZO Blue gift box with a silver
+      // ribbon drops in, shakes, its lid pops off and the Peptide Eye jar rises out of it with a burst of confetti.
+      // The second blue jar on the left was removed (Yael: irrelevant).
       b: '<p class="ss-t ss-big" style="left:245px;top:1016px;width:1035px">{lines}</p>' +
-         '<img class="ss-img" src="assets/attract/b-jar.png" alt="" style="left:0;top:1732px;width:456px;height:1000px">' +
-         '<img class="ss-img" src="assets/attract/b-eye.png" alt="" style="left:1241px;top:931px;width:919px;height:1991px">',
+         '<div class="gift"><div class="gift-glow"></div><div class="gift-rim"></div>' +
+         '<div class="gift-out"><img src="assets/attract/b-eye.png" alt=""></div>' +
+         '<div class="gift-body"><i class="rib"></i></div>' +
+         '<div class="gift-lid"><i class="rib"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
+         '<div class="ss-conf gift-conf">' + confetti(80) + "</div>",
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
