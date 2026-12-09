@@ -756,6 +756,9 @@
   screens.results = function (me) {
     var b = board(), key = me.email.toLowerCase();
     var idx = b.findIndex(function (s) { return s.email.toLowerCase() === key; });
+    // Review only (Yael, 2026-12-09): opened from the preview test menu, the tester is not on the board, so put a demo
+    // player at rank 07 so the position animation plays as in her design (rows 04 to 08, row 07 lights up in ZO Blue).
+    if (idx < 0 && me.test) { b = padBoard(b, 6).slice(0, 6); b.push({ ph: true, email: key, username: "Example Name", score: me.score }); idx = 6; }
     var rank = idx + 1, R = T.results;
     b = padBoard(b, Math.max(8, idx + 2)); // placeholders fill the podium and the 5 rows (Yael, 2026-12-09)
     // 5 rows after the podium: 3 players above the player and 1 below (her design shows 04 to 08 with 07 highlighted)
@@ -921,7 +924,7 @@
       if (name === "reveal") { if (S) S.got = o.got || null; go("reveal", o.score != null ? o.score : 60); return true; }
       if (name === "results" || name === "thanks") {
         S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
-        var me = o.me || { username: "reviewer", score: 290, email: "reviewer@test" };
+        var me = o.me || { username: "reviewer", score: 290, email: "reviewer@test", test: true };
         go(name, me); return true;
       }
       if (name === "attract" || name === "register") S = name === "attract" ? null : S;
