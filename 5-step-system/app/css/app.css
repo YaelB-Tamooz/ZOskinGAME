@@ -1164,3 +1164,6 @@ body {
 /* Instruction text aligned left (Yael, 2026-12-09), on every instruction screen. */
 .bigins.words:not(.docked) { text-align: left; text-wrap: wrap; }
 .bigins.words:not(.still) strong .gw { transform-origin: 0% 55%; }
+/* Tighter lines (Yael, 2026-12-09): the big key words no longer push the lines apart. */
+.bigins.words:not(.docked) { line-height: 1.1; }
+.bigins.words:not(.docked) strong .gw { line-height: .95; padding: .02em .04em .16em; margin: -.06em 0 -.18em; vertical-align: baseline; } /* bottom padding keeps descenders (g, y) inside the gradient */
