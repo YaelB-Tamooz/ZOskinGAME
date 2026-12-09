@@ -238,7 +238,7 @@ body {
 .gbox .hand { top: 50%; }
 .hintcap { position: absolute; left: 0; right: 0; top: 62%; text-align: center; font-size: 64px; font-weight: 300; color: var(--step-blue); margin: 0; }
 .gbox .overlay { z-index: 3; }
-.foot { flex: none; margin: 140px 123px 160px; height: 309px; }
+.foot { flex: none; margin: 140px 123px 544px; height: 355px; } /* main button 15% taller and 384 px (10% of the screen) higher (Yael, 2026-12-09; was 309 px high, 160 px from the bottom) */
 .cta { width: 100%; height: 100%; border: none; border-radius: 59px; background: var(--step-blue); color: #fff; font-family: var(--font); font-weight: 500; font-size: 99px; text-transform: uppercase; cursor: pointer; transition: transform .15s; }
 .cta:active { transform: scale(.98); }
 .timer { position: relative; height: 100%; border-radius: 59px; background: var(--silver); overflow: hidden; }
@@ -346,7 +346,7 @@ body {
 .boxhead.hide { opacity: 0; }
 
 /* registration: main button above the keyboard (Yael, 2026-11-25) */
-.regfoot { flex: none; height: 309px; margin: 40px 123px 60px; }
+.regfoot { flex: none; height: 355px; margin: 40px 123px 60px; } /* 15% taller (2026-12-09); stays right above the keyboard */
 .cta.dim { opacity: .35; }
 
 /* registration form, Yael's design (2026-11-25), measured from her 810 × 1438 frame × 2.667 */
@@ -437,7 +437,7 @@ body {
 .ss .attdots { position: absolute; top: 529px; gap: 92px; }
 .ss .attdots::before { left: 120px; right: 120px; height: 6px; margin-top: -3px; }
 .ss .attdots span { width: 240px; height: 240px; font-size: 93px; font-weight: 400; letter-spacing: -0.01em; }
-.ss .attract-foot { margin: 0 118px 206px; height: 311px; }
+.ss .attract-foot { margin: 0 118px 590px; height: 358px; } /* 15% taller, 384 px higher (Yael, 2026-12-09; was 311 px, 206 px from the bottom) */
 .ss .attract-foot .cta { border-radius: 80px; font-size: 97.78px; font-weight: 400; }
 
 /* TAP TO PLAY more prominent (Yael, 2026-11-26): the button swells and sends out a double ring */

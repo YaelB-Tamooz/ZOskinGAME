@@ -233,16 +233,20 @@
         f.classList.toggle("on", k === i);
         if (was && k !== i) { f.classList.add("out"); later(function () { f.classList.remove("out"); }, 800); } // words leave upwards
       });
-      // the 1 to 5 circles fill one by one on every frame (Yael, 2026-11-26): the current step is solid blue,
-      // the steps already passed turn light lilac, the next ones stay white with a blue outline
-      var dots = $$(".attdots span", scr);
-      dots.forEach(function (d) { d.className = ""; });
-      dots.forEach(function (d, k) {
-        later(function () { if (k) dots[k - 1].className = "done"; d.className = "on"; }, 200 + k * 700);
-      });
     }
     show();
     every(function () { i = (i + 1) % frames.length; show(); }, C.attractFrameSeconds * 1000);
+    // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
+    // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,
+    // the next ones stay white with a blue outline; after step 5 they hold one beat, then start again from 1.
+    var dots = $$(".attdots span", scr), dk = -1, stepMs = (C.attractStepperSeconds || 1.2) * 1000;
+    function stepDots() {
+      dk = (dk + 1) % (dots.length + 1);
+      if (dk === dots.length) return; // hold on 5 for one beat
+      dots.forEach(function (d, k) { d.className = k < dk ? "done" : k === dk ? "on" : ""; });
+    }
+    stepDots();
+    every(stepDots, stepMs);
     scr.addEventListener("pointerdown", function (e) {
       var r = stage.getBoundingClientRect(), k = 2160 / r.width;
       var rp = el('<div class="ripple"></div>'); rp.style.left = (e.clientX - r.left) * k + "px"; rp.style.top = (e.clientY - r.top) * k + "px";
