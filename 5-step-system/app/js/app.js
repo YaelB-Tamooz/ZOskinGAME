@@ -203,7 +203,7 @@
          '<div class="gift"><div class="gift-glow"></div><div class="gift-rim"></div>' +
          '<div class="gift-out"><img src="assets/attract/b-eye.png" alt=""></div>' +
          '<div class="gift-body"><i class="rib"></i></div>' +
-         '<div class="gift-lid"><i class="rib"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
+         '<div class="gift-lid"><i class="rib"></i><i class="tail l"></i><i class="tail r"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
          '<div class="ss-conf gift-conf">' + confetti(80) + "</div>",
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +

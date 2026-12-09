@@ -1310,3 +1310,19 @@ body {
 .gift-lid .bow::after { content: ""; position: absolute; left: 32%; top: 30%; width: 36%; height: 40%; border-radius: 50%; background: #fff; }
 .gift-lid .knot { background: #4A66CF; border-radius: 30px; top: -50px; height: 100px; }
 .gift-glow { display: none; }
+
+/* Frame 1 (Yael, 2026-12-09): the cream goes slightly over the text, covering the bottom ~10% of EXPERTISE */
+.ssf-a .ss-img { top: 1667px !important; z-index: 2; }
+.ssf-a .ss-t { z-index: 1; }
+
+/* Prize box bow, more prominent (Yael, 2026-12-09): two big solid loops with a darker fold, a knot and two tails */
+.gift-lid .bow { width: 430px; height: 300px; top: -270px; border: 0; background: #8FA3E8; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; }
+.gift-lid .bow::after { display: block; content: ""; position: absolute; left: 30%; top: 32%; width: 40%; height: 34%; border-radius: 50%; background: #4A66CF; }
+.gift-lid .bow.l { left: 60px; transform: rotate(-24deg); } .gift-lid .bow.r { right: 60px; transform: rotate(24deg); }
+.gift-lid .knot { width: 190px; height: 170px; margin-left: -95px; top: -110px; border-radius: 50px; background: #8FA3E8; border: 0; box-shadow: inset 0 0 0 22px #4A66CF; }
+.gift-lid .tail { position: absolute; top: 30px; width: 120px; height: 330px; background: #8FA3E8; z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+.gift-lid .tail.l { left: 50%; margin-left: -175px; transform: rotate(18deg); transform-origin: 50% 0; }
+.gift-lid .tail.r { left: 50%; margin-left: 55px; transform: rotate(-18deg); transform-origin: 50% 0; }
+.gift-lid { isolation: isolate; }
+.gift .rib { width: 150px; margin-left: -75px; }
