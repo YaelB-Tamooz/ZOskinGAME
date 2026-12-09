@@ -94,7 +94,7 @@
   /* Instruction screen: a mini skin wiped from before to after, with the % rising, and the two product cards. */
   /* Instruction screen (Yael, 2026-11-26): no product cards. A finger paints the skin exactly like in the game:
      zigzag strokes with a hard edge reveal the smooth skin, the % rises, then the demo loops. */
-  var DEMO = { w: 1300, h: 980, r: 150 };
+  var DEMO = { w: 1716, h: 930, r: 150 }; // wide and short frame, Yael 2026-12-09
   window.ZO_HINTS.strength = function (st) {
     setTimeout(startDemo, 0); // the hint HTML is in the page on the next tick
     return '<div class="sk-hint"><div class="sk-mini" data-skdemo>' +

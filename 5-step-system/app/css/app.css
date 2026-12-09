@@ -1400,3 +1400,10 @@ body {
 .ssv2 video.sb { opacity: 0; object-fit: contain; background: #fff; }
 .ss-prev2.setb .ssv2 video.sa { opacity: 0; } .ss-prev2.setb .ssv2 video.sb { opacity: 1; }
 .gift-out img { left: 120px; width: 640px; top: 1020px; }
+
+/* Game 2 instruction, Yael's design (2026-12-09): wide, short skin frame almost the card's width,
+   Coverage pill top left, caption left-aligned under it */
+.sk-hint { align-items: flex-start; padding-left: 96px; gap: 110px; }
+.sk-mini { width: 1716px; height: 930px; border-radius: 46px; }
+.sk-mini .sk-pct { left: 47px; right: auto; top: 57px; font-size: 56px; padding: 20px 42px; background: #fff; }
+.sk-cap { padding-left: 114px; font-size: 60px; }
