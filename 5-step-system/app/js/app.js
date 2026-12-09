@@ -175,9 +175,10 @@
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
-      // Mini preview of the 5 games instead of the gel (Yael, 2026-12-09): real in-game screens, in step order, rising one by one.
-      d: '<div class="ss-prev">' + T.steps.map(function (st, k) {
-           return '<figure class="ssv" style="--k:' + k + '"><img src="assets/attract/preview-' + (k + 1) + '.png" alt=""><figcaption><b>' + (k + 1) + '</b> ' + esc(st.short) + "</figcaption></figure>";
+      // Preview of the games instead of the gel (Yael, 2026-12-09): one game at a time, big, in step order (1 to 5),
+      // each sliding in after the previous one; real in-game screens. The sequence runs from previewFrame().
+      d: '<div class="ss-prev1">' + T.steps.map(function (st, k) {
+           return '<figure class="ssv1" data-pv="' + k + '"><img src="assets/attract/preview-' + (k + 1) + '.png" alt=""><figcaption><b>' + (k + 1) + '</b> ' + esc(st.short) + "</figcaption></figure>";
          }).join("") + "</div>" +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
@@ -283,7 +284,19 @@
     // in the frame that just came in gets this playback rate, durations and delays alike.
     var RATE = C.attractTextSpeed || 1;
     function slow(f) { if (RATE === 1 || !f.getAnimations) return; getComputedStyle(f).opacity; f.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = RATE; }); }
-    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
+    function previewFrame(f) {
+      var cards = $$("[data-pv]", f); if (!cards.length) return;
+      cards.forEach(function (c) { c.className = "ssv1"; });
+      var start = (C.attractPreviewStart || 2.4) * 1000, step = (C.attractPreviewStepSeconds || 1) * 1000;
+      cards.forEach(function (c, k) {
+        later(function () {
+          if (!f.classList.contains("on")) return;
+          if (k) cards[k - 1].className = "ssv1 out";
+          c.className = "ssv1 in";
+        }, start + k * step);
+      });
+    }
+    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); previewFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
     // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
     // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,

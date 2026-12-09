@@ -16,7 +16,9 @@ window.ZO_CONFIG = {
   attractZoomInFrames: ["a", "r"], // frames whose key word starts giant and shrinks into place, then the lead words pop in (Yael, 2026-12-09)
   attractZoomFrames: [],        // frames whose key word zooms out through the screen at the end (tried on frame 1, 2026-12-09; not used)
   attractPullOutFrames: [],     // frames that start close on the key word and pull back to the whole sentence (tried on frame 2, 2026-12-09; replaced by the slide-in)
-  attractFrameSecondsById: {},  // a longer length for a single frame, for example { d: 3.5 }
+  attractFrameSecondsById: { d: 7.6 }, // frame "ZO PROTOCOL" is longer to show the 5 game previews one by one (Yael, 2026-12-09)
+  attractPreviewStart: 2.4,     // seconds into that frame when the first game preview appears (after the headline is built)
+  attractPreviewStepSeconds: 1, // each game preview stays this long before the next one slides in
   attractTimerFrameSeconds: 4.5, // "Race against the clock" frame, same 4.5 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
   attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
   attractTimerDemoSeconds: 2,   // and empties smoothly to 0 in this time, as a fast demo

@@ -1077,3 +1077,13 @@ body {
 .ssv figcaption b { color: var(--step-blue); font-weight: 600; margin-right: 6px; }
 .ss .frame.on.ssf-d .ssv { animation: ssPrevIn .55s cubic-bezier(.2,.8,.2,1.1) both; animation-delay: calc(1.75s + var(--k) * .16s); }
 @keyframes ssPrevIn { from { opacity: 0; transform: translateY(90px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* Frame 2: one game preview at a time, big, in step order (Yael, 2026-12-09; replaces the row of 5). Each card slides in
+   from the right and the previous one slides out to the left; real in-game screens with the step number and name. */
+.ss-prev1 { position: absolute; left: 0; right: 0; top: 1610px; height: 1330px; }
+.ssv1 { position: absolute; left: 50%; top: 0; width: 790px; margin: 0 0 0 -395px; display: grid; gap: 26px; justify-items: center; opacity: 0; transform: translateX(260px) scale(.96); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+.ssv1 img { display: block; width: 100%; border-radius: 34px; border: 4px solid #E3E3E3; box-shadow: 0 26px 60px rgba(0,11,65,.14); background: #fff; }
+.ssv1 figcaption { font-family: "Inter", sans-serif; font-size: 64px; font-weight: 600; color: #151515; letter-spacing: -0.02em; white-space: nowrap; }
+.ssv1 figcaption b { color: var(--step-blue); margin-right: 10px; }
+.ssv1.in { opacity: 1; transform: none; }
+.ssv1.out { opacity: 0; transform: translateX(-260px) scale(.96); }
