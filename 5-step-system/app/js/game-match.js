@@ -71,9 +71,9 @@
       area.appendChild(c);
       // long words (DISCOLORATION) shrink until they fit the card width
       var t = c.querySelector(".mt-cn");
-      if (t) for (var fs = 54; fs > 30 && t.scrollWidth > t.clientWidth + 1; fs -= 2) t.style.fontSize = fs - 2 + "px";
+      if (t) for (var fs = 40; fs > 30 && t.scrollWidth > t.clientWidth + 1; fs -= 2) t.style.fontSize = fs - 2 + "px";
       var n = c.querySelector(".mt-pn");
-      if (n) for (var fp = 40; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
+      if (n) for (var fp = 38; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
     }
     // deal 4 pairs: concern k on top in colour k, the products below in a random order
     var first = queue.splice(0, 4), order = shuffle([0, 1, 2, 3]);

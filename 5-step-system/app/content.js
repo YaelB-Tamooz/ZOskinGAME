@@ -110,12 +110,12 @@ window.ZO_CONTENT = {
       // The 6 concerns and their products, as in Yael's list of 2026-12-01 (Oiliness and Retinol + Acne Complex removed; Acne -> Complexion Clarifying Serum).
       // Images are small for now; HD versions to come from Yael.
       pairs: [
-        { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/oiliness.png" },
-        { concern: "Sensitivity & Redness", product: "Rozatrol", img: "assets/game3/sensitivity.png" },
-        { concern: "Aging & Texture", product: "Growth Factor Serum", img: "assets/game3/aging-texture.png" },
-        { concern: "Skin Discoloration", product: "Brightalive Skin Brightener", img: "assets/game3/discoloration.png" },
-        { concern: "Severe Aging & Texture", product: "Complex A+", img: "assets/game3/severe-aging.png" },
-        { concern: "Severe Discoloration", product: "Pigment Control Cr\u00e8me", img: "assets/game3/severe-discoloration.png" }
+        { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png" },
+        { concern: "Sensitivity & Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" },
+        { concern: "Aging & Texture", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },
+        { concern: "Skin Discoloration", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" },
+        { concern: "Severe Aging & Texture", product: "Complex A+", img: "assets/game3/cut/severe-aging.png" },
+        { concern: "Severe Discoloration", product: "Pigment Control Cr\u00e8me", img: "assets/game3/cut/severe-discoloration.png" }
       ],
       reveal: [
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product

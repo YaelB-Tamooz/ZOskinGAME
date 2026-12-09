@@ -1426,8 +1426,8 @@ body {
 .gbox .mt-card.c .mt-cn { font-size: 46px; }
 
 /* Registered mark much smaller everywhere (Yael, 2026-12-09): ZO® EXPERTISE, ZO® PROTOCOL and GSR® in the step header */
-.ss .ss-t sup.rm { font-size: .25em; font-weight: 500; vertical-align: top; position: relative; top: .25em; margin-left: .04em; letter-spacing: 0; line-height: 1; }
-.sn .rmark { font-size: 36px; font-weight: 400; margin: 18px 0 0 6px; }
+.ss .ss-t sup.rm { font-size: .325em; font-weight: 500; vertical-align: top; position: relative; top: .25em; margin-left: .04em; letter-spacing: 0; line-height: 1; }
+.sn .rmark { font-size: 47px; font-weight: 400; margin: 18px 0 0 6px; }
 
 /* Game 3 colour pairs (Yael, 2026-12-09): a concern and its product share a card colour; concern text top-left
    over the Z watermark, product packshot on the left with its name on the right. */
@@ -1445,3 +1445,16 @@ body {
 .gbox .mt-card.p .mt-pk img { height: 100%; width: 100%; object-fit: contain; }
 .gbox .mt-card.p .mt-pn { font-size: 40px; flex: 1; min-width: 0; padding-left: 10px; overflow: hidden; }
 .gbox .mt-card.c .mt-cn { display: block; width: 100%; }
+
+/* Game 3 product cards, redesign (Yael, 2026-12-09): packshot on top, name below, full card width.
+   Packshots are cropped tight (assets/game3/cut) and shown at one height, all standing on the same line with a soft
+   floor shadow; the wide jar is capped in width so it carries the same visual weight as the bottles. */
+.gbox .mt-card.p:not(.mt-demo .mt-card), .gbox .mt-card.p { flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: center; padding: 46px 26px 0; overflow: hidden; }
+.gbox .mt-card.p .mt-pk { position: relative; inset: auto; top: auto; width: 100%; height: 290px; flex: none; display: flex; align-items: flex-end; justify-content: center; }
+.gbox .mt-card.p .mt-pk::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 150px; height: 22px; margin-left: -75px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.28), rgba(0,0,0,0)); z-index: 0; }
+.gbox .mt-card.tone1 .mt-pk::after, .gbox .mt-card.tone3 .mt-pk::after { background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+.gbox .mt-card.p .mt-pk img { position: relative; z-index: 1; height: 100%; width: auto; max-width: 150px; object-fit: contain; object-position: 50% 100%; filter: none; }
+.gbox .mt-card.p .mt-pn { flex: none; width: 100%; padding: 0; margin-top: 40px; font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -.005em; overflow: hidden; }
+.gbox .mt-card.c { padding: 56px 26px; }
+.gbox .mt-card.c .mt-cn { font-size: 40px; letter-spacing: .005em; } /* one size on every concern card (fits DISCOLORATION) */
