@@ -175,7 +175,10 @@
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
-      d: '<img class="ss-img" src="assets/attract/d-gel.png" alt="" style="left:0;top:1920px;width:2160px;height:1633px">' +
+      // Mini preview of the 5 games instead of the gel (Yael, 2026-12-09): real in-game screens, in step order, rising one by one.
+      d: '<div class="ss-prev">' + T.steps.map(function (st, k) {
+           return '<figure class="ssv" style="--k:' + k + '"><img src="assets/attract/preview-' + (k + 1) + '.png" alt=""><figcaption><b>' + (k + 1) + '</b> ' + esc(st.short) + "</figcaption></figure>";
+         }).join("") + "</div>" +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
       // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)

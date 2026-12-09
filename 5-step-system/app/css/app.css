@@ -1051,3 +1051,29 @@ body {
 .ss .frame.on.ssf-t .ss-t > span:not(.blue) .wi { animation-delay: calc(.1s + var(--d) * .15s); }
 .ss .frame.on.ssf-t .ss-t .blue { transform-origin: 50% 0; animation: ssZoomInTop .6s cubic-bezier(.12,.8,.2,1) .8s both; }
 .ss .frame.on.ssf-t .ss-t .blue .wi { animation: none; opacity: 1; }
+
+/* Screensaver layout from Yael's own adjustment of frame 1 (2026-12-09), measured on the 2160 x 3840 stage.
+   Shared by every frame: step circles 48 px higher; TAP TO PLAY 114 px lower with bigger text. */
+.ss .attdots { top: 481px; }
+.ss .attract-foot { margin-bottom: 476px; }
+.ss .attract-foot .cta { font-size: 151px; }
+/* Frame 1 only: "Test your" higher, ZO® EXPERTISE about 25% bigger and closer under it, the cream bigger and further left. */
+.ssf-a .ss-a-title { top: 914px; left: 0; width: 2160px; --key: 2.62em; } /* 15% bigger again (Yael, 2026-12-09); full width so the wide word stays centred */
+.ssf-a .ss-t .blue { margin-top: .2em; line-height: .78; }
+.ssf-a .ss-img { left: -212px !important; top: 1707px !important; width: 2192px !important; height: 1461px !important; }
+
+/* Frame 3 from Yael's adjustment (2026-12-09): the timer bar 300 px higher, closer to CLOCK, with a bigger number;
+   the Time's up stamp follows it. */
+.ssf-t .ss-gtimer { top: 1782px; }
+.ssf-t .ss-gtimer .tnum { font-size: 200px; }
+.ssf-t .ss-cd { top: 1601px; }
+
+/* Frame 2: mini preview of the 5 games (Yael, 2026-12-09), replacing the gel. 5 real game screens in step order,
+   each with its number and name; they rise in one by one after ZO® PROTOCOL has landed. */
+.ss-prev { position: absolute; left: 100px; right: 100px; top: 1945px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; }
+.ssv { margin: 0; display: grid; gap: 22px; justify-items: center; }
+.ssv img { display: block; width: 100%; border-radius: 26px; border: 3px solid #E3E3E3; box-shadow: 0 18px 40px rgba(0,11,65,.12); background: #fff; }
+.ssv figcaption { font-family: "Inter", sans-serif; font-size: 46px; font-weight: 500; color: #151515; letter-spacing: -0.01em; white-space: nowrap; }
+.ssv figcaption b { color: var(--step-blue); font-weight: 600; margin-right: 6px; }
+.ss .frame.on.ssf-d .ssv { animation: ssPrevIn .55s cubic-bezier(.2,.8,.2,1.1) both; animation-delay: calc(1.75s + var(--k) * .16s); }
+@keyframes ssPrevIn { from { opacity: 0; transform: translateY(90px) scale(.92); } to { opacity: 1; transform: none; } }
