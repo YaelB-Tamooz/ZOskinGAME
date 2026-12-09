@@ -1399,3 +1399,4 @@ body {
 .ssv2 video { position: absolute; inset: 0; transition: opacity .45s ease; }
 .ssv2 video.sb { opacity: 0; object-fit: contain; background: #fff; }
 .ss-prev2.setb .ssv2 video.sa { opacity: 0; } .ss-prev2.setb .ssv2 video.sb { opacity: 1; }
+.gift-out img { left: 120px; width: 640px; top: 1020px; }

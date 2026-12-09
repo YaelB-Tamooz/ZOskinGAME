@@ -201,7 +201,7 @@
       // The second blue jar on the left was removed (Yael: irrelevant).
       b: '<p class="ss-t ss-big" style="left:245px;top:1016px;width:1035px">{lines}</p>' +
          '<div class="gift"><div class="gift-glow"></div><div class="gift-rim"></div>' +
-         '<div class="gift-out"><img src="assets/attract/b-eye.png" alt=""></div>' +
+         '<div class="gift-out"><img src="assets/attract/b-peptide-eye.png" alt=""></div>' +
          '<div class="gift-body"><i class="rib"></i></div>' +
          '<div class="gift-lid"><i class="rib"></i><i class="tail l"></i><i class="tail r"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
          '<div class="ss-conf gift-conf">' + confetti(80) + "</div>",
