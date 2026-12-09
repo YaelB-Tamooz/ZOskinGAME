@@ -100,11 +100,10 @@
 
     var got = {}; // product names caught at least once
     // Catch celebration (Yael, 2026-12-09): the product keeps falling into the bag without a pause, the bag bounces,
-    // a ring and a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
+    // a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
     var CONF = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"];
     function burst(x, y, n, big) {
-      var ring = mk("ct-ring" + (big ? " big" : "")); ring.style.left = x + "px"; ring.style.top = y + "px"; area.appendChild(ring);
-      ctx.later(function () { ring.remove(); }, 700);
+      // no ring (removed by Yael, 2026-12-09): confetti and points only
       for (var k = 0; k < n; k++) {
         var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25, v = (big ? 700 : 520) + Math.random() * (big ? 600 : 420);
         var c = mk("ct-conf" + (Math.random() < 0.35 ? " dot" : ""));
