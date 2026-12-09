@@ -1407,3 +1407,9 @@ body {
 .sk-mini { width: 1716px; height: 930px; border-radius: 46px; }
 .sk-mini .sk-pct { left: 47px; right: auto; top: 57px; font-size: 56px; padding: 20px 42px; background: #fff; }
 .sk-cap { padding-left: 114px; font-size: 60px; }
+
+/* One size for every minigame instruction caption (Yael, 2026-12-09): 60px, regular, ZO Blue.
+   Game 1 keeps its arrows, scaled down with the text. */
+.ct-cap2, .sk-cap, .mt-cap, .rn-cap, .sh-cap { font-size: 60px; font-weight: 400; line-height: 1.25; color: var(--step-blue); }
+.ct-cap2 { gap: 56px; }
+.ct-cap2 .ct-ar { width: 64px; height: 48px; }
