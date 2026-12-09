@@ -68,13 +68,13 @@ window.ZO_CONTENT = {
       products: [
         [{ name: "Balancing Cleansing Emulsion", label: "Balancing\n**Cleansing**\nEmulsion", shape: "tall", img: "assets/game1/balancing-cleansing-emulsion.png", card: "assets/game1/cards/balancing-cleansing-emulsion.png", hit: 0.19 },
          { name: "Hydrating Cleanser", label: "Hydrating\n**Cleanser**", shape: "tall", img: "assets/game1/hydrating-cleanser.png", card: "assets/game1/cards/hydrating-cleanser.png", hit: 0.19 },
-         { name: "Gentle Cleanser", label: "Gentle\n**Cleanser**", shape: "tall", img: "assets/game1/gentle-cleanser.png" },
+         { name: "Gentle Cleanser", label: "Gentle\n**Cleanser**", shape: "tall", img: "assets/game1/gentle-cleanser.png", card: "assets/game1/cards/gentle-cleanser.png", hit: 0.19 },
          { name: "Exfoliating Cleanser", label: "Exfoliating\n**Cleanser**", shape: "tall", img: "assets/game1/exfoliating-cleanser.png", card: "assets/game1/cards/exfoliating-cleanser.png", hit: 0.19 }],
-        [{ name: "Dual Action Scrub", label: "Dual\nAction\n**Scrub**", shape: "tall", img: "assets/game1/dual-action-scrub.png" },
-         { name: "Exfoliating Polish", label: "**Exfoliating**\nPolish", shape: "wide", img: "assets/game1/exfoliating-polish.png" }],
+        [{ name: "Dual Action Scrub", label: "Dual\nAction\n**Scrub**", shape: "tall", img: "assets/game1/dual-action-scrub.png", card: "assets/game1/cards/dual-action-scrub.png", hit: 0.19 },
+         { name: "Exfoliating Polish", label: "**Exfoliating**\nPolish", shape: "wide", img: "assets/game1/exfoliating-polish.png", card: "assets/game1/cards/exfoliating-polish.png", hit: 0.5 }],
         [{ name: "Complexion Renewal Pads", label: "Complexion\nRenewal **Pads**", shape: "wide", img: "assets/game1/complexion-renewal-pads.png", card: "assets/game1/cards/complexion-renewal-pads.png", hit: 0.5 },
-         { name: "Oil Control Pads", label: "Oil Control\n**Pads**", shape: "wide", img: "assets/game1/oil-control-pads.png" },
-         { name: "Calming Toner", label: "Calming\n**Toner**", shape: "tall", img: "assets/game1/calming-toner.png" }]
+         { name: "Oil Control Pads", label: "Oil Control\n**Pads**", shape: "wide", img: "assets/game1/oil-control-pads.png", card: "assets/game1/cards/oil-control-pads.png", hit: 0.5 },
+         { name: "Calming Toner", label: "Calming\n**Toner**", shape: "tall", img: "assets/game1/calming-toner.png", card: "assets/game1/cards/calming-toner.png", hit: 0.19 }]
       ],
       // card: Yael's final falling design (packshot + name box, 2026-12-09); hit: where the packshot sits across the card (0-1).
       // Products without a card still use img + label until their design arrives.
