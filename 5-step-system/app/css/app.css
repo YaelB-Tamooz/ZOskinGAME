@@ -1345,3 +1345,14 @@ body {
   background: linear-gradient(90deg, #E3E3E3 0 48%, #FFFFFF 48%); }
 .gift-lid .knot { width: 130px; height: 90px; margin-left: -65px; top: -50px; border-radius: 30px;
   background: #FFFFFF; box-shadow: inset -30px 0 0 #E3E3E3; }
+.gift-lid .bow { width: 240px; height: 300px; top: -270px; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; }
+.gift-lid .bow.l { margin-left: -225px; transform: rotate(-26deg); } .gift-lid .bow.r { margin-left: -15px; transform: rotate(26deg); }
+/* bow + ribbon tinted so they read on the white screen */
+.gift .rib { background: linear-gradient(90deg, #DCE3FA 0 55%, #B9C6F0 55%); }
+.gift-lid .bow.l { background: linear-gradient(90deg, #DCE3FA 0 52%, #B9C6F0 52%); }
+.gift-lid .bow.r { background: linear-gradient(90deg, #B9C6F0 0 48%, #DCE3FA 48%); }
+.gift-lid .knot { background: #DCE3FA; box-shadow: inset -34px 0 0 #B9C6F0; }
+.gift-lid .bow { top: -296px; }
+.gift-lid .bow.l, .gift-lid .bow.r { left: 50%; right: auto; }
+.gift-lid .bow.l { margin-left: -232px; } .gift-lid .bow.r { margin-left: -8px; }
+.gift-lid .knot { top: -56px; }
