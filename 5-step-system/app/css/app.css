@@ -1036,3 +1036,6 @@ body {
 .ss .frame.on.ssf-d .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) 1.6s both; }
 /* TOP 3 ends 10% bigger (Yael, 2026-12-09; was 2.3em like CLOCK) */
 .ssf-r .ss-mid { --key: 2.53em; }
+/* Frame 1: "Test" then "your", clearly one by one after ZO® EXPERTISE has landed (Yael, 2026-12-09) */
+.ss .frame.on.zoomin.ssf-a .ss-t > span:not(.blue) .wi { animation-duration: .45s; animation-delay: calc(.65s + var(--d) * .25s); }
+.ss .frame.on.zoomin.ssf-a .ss-img { animation-delay: 1.3s; }
