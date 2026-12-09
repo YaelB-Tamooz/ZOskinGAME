@@ -70,6 +70,19 @@
     return w.length > 1 ? w[0] + " " + w[w.length - 1].charAt(0).toUpperCase() + "." : w[0] || "";
   }
 
+  // Podium from Yael's leaderboard design (2026-12-09): her white podium photo with today's top 3 names, points
+  // and the place numbers on top. Shared by the results screen and the "top 3" screensaver frame.
+  // top3 = board entries 0..2, meIdx = the player's index on the board (-1 when not shown).
+  function zoPodium(top3, meIdx) {
+    var h = '<div class="zpod"><img class="zpod-img" src="assets/results/podium.jpg" alt="">';
+    [2, 1, 0].forEach(function (k) { // revealed 3rd, 2nd, then 1st
+      var s = top3[k];
+      h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '"><b>' + (s ? esc(pubName(s.username)) : "&nbsp;") +
+        "</b><span>" + (s ? s.score + " " + esc(T.results.points) : "&nbsp;") + '</span></div><b class="zpod-n zn' + (k + 1) + '">' + (k + 1) + "</b>";
+    });
+    return h + "</div>";
+  }
+
   /* ---------- session state ---------- */
   var S = null; // { player, step, total, scores[], times[], startedAt, stepStart }
   var current = "";
@@ -185,7 +198,7 @@
       t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + '</div><div class="ss-cd" data-sscd></div>',
       // "Rank among today's top 3": today's real top 3 rising on a podium
       // confetti bursts over the podium once the bars are up (Yael, 2026-12-09)
-      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div><div class="ss-conf">' + confetti(70) + "</div>"
+      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod2">{pod}</div><div class="ss-conf">' + confetti(70) + "</div>"
     };
     function confetti(n) {
       var cols = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"], h = "";
@@ -198,10 +211,8 @@
       }
       return h;
     }
-    var top3 = board().slice(0, 3), podHtml = [1, 0, 2].map(function (k) {
-      var s = top3[k];
-      return '<div class="ssp ssp' + (k + 1) + '"><span class="ssp-n">' + (s ? esc(pubName(s.username)) : "") + '</span><span class="ssp-s">' + (s ? s.score + " pts" : "") + '</span><div class="ssp-b"><b>' + (k + 1) + "</b></div></div>";
-    }).join("");
+    // Same podium as the results screen (Yael, 2026-12-09)
+    var podHtml = zoPodium(board().slice(0, 3), -1);
     var framesHtml = (T.attract || []).map(function (f) {
       return '<div class="frame ssf-' + f.id + '">' + F[f.id].replace("{title}", esc(f.title || "").split("|").join("<br>")).replace("{sub}", esc(f.sub || "")).replace("{kicker}", esc(f.kicker || "")).replace("{lines}", f.lines ? txt(f.lines) : "").replace("{pod}", podHtml) + "</div>";
     }).join("");
@@ -709,40 +720,35 @@
     go("results", s);
   }
 
-  /* 8 · Results and leaderboard (one screen) */
+  /* 8 · Results and leaderboard (one screen), Yael's design (2026-12-09):
+     header band, 5 step circles, "Regime completed", score and rank pills, the podium photo with today's top 3,
+     then 5 rows around the player. Animation: the top 3 rise on the podium (3rd, 2nd, 1st), the rows come in
+     one by one, then the player's row lights up in ZO Blue. Tap anywhere or wait to go back to the screensaver. */
   screens.results = function (me) {
     var b = board(), key = me.email.toLowerCase();
     var idx = b.findIndex(function (s) { return s.email.toLowerCase() === key; });
-    var rank = idx + 1, bestScore = idx >= 0 ? b[idx].score : me.score;
-    function pod(i, cls) {
-      var s = b[i];
-      if (!s) return '<div class="pod ' + cls + ' empty"><div class="who">·</div><div class="pts">–</div><div class="blk">' + (i + 1) + "</div></div>";
-      return '<div class="pod ' + cls + (i === idx ? " me" : "") + '"><div class="who">' + esc(pubName(s.username)) + '</div><div class="pts num">' + s.score + ' pts</div><div class="blk">' + (i + 1) + "</div></div>";
+    var rank = idx + 1, R = T.results;
+    // 5 rows after the podium: 3 players above the player and 1 below (her design shows 04 to 08 with 07 highlighted)
+    var from = Math.max(3, Math.min(idx - 3, b.length - 5)), rows = "", n = 0, meRow = -1;
+    for (var i = from; i < Math.min(b.length, from + 5); i++, n++) {
+      if (i === idx) meRow = n;
+      rows += '<div class="zrow' + (i === idx ? " me" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
+        '</span><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.6 7.5-6.6s7.5 2.4 7.5 6.6z"/></svg></span>' +
+        '<span class="nm">' + esc(pubName(b[i].username)) + '</span><span class="pt">' + b[i].score + " " + esc(R.Points) + "</span>" + (i === idx ? '<span class="shine"></span>' : "") + "</div>";
     }
-    var from = rank <= 3 ? 3 : Math.max(3, rank - 3), rows = "";
-    for (var i = from; i < Math.min(b.length, from + 5); i++) {
-      rows += '<div class="lrow' + (i === idx ? " me" : "") + '" style="animation-delay:' + (0.8 + (i - from) * 0.1) + 's"><span class="rk">' + String(i + 1).padStart(2, "0") +
-        '</span><span class="av"></span><span class="nm">' + esc(pubName(b[i].username)) + '</span><span class="pt num">' + b[i].score + "</span></div>";
-    }
-    var R = T.results, circles = "";
-    for (var ci = 0; ci < 5; ci++) circles += '<span class="c done">' + (ci + 1) + "</span>";
-    // Same design language as the step screens (copy review 2026-11-29): band, blue card, bordered box, main button.
-    var scr = el('<div class="screen shell results2">' +
-      '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"><div class="bandr"><span class="meta">Total <b class="num">' + me.score + "</b></span></div></div>" +
-      '<div class="stepcard"><div><div class="sn">' + esc(R.title) + '</div><div class="sub">' + esc(R.done) + "</div></div>" +
-        '<div class="circles">' + circles + "</div></div>" +
-      '<div class="gbox" data-box>' + boxhead(esc(R.board), esc(R.ranked) + " <b>" + ordinal(rank) + "</b>") +
-        '<div class="results">' +
-          '<div class="earned num"><span data-count>0</span> points</div>' +
-          (bestScore > me.score ? '<span class="small">' + esc(R.best) + ": " + bestScore + "</span>" : "") +
-          '<div class="podium">' + pod(1, "p2") + pod(0, "p1") + pod(2, "p3") + "</div>" +
-          '<div class="rows">' + rows + "</div>" +
-          '<p class="body prize">' + esc(T.prizeReminder) + "</p>" +
-        "</div></div>" +
-      '<div class="foot"><button class="cta autobar" style="--d:' + C.resultsSeconds + 's">' + esc(R.again) + "</button></div></div>");
+    var circles = "";
+    for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '">' + (ci + 1) + "</span>";
+    var scr = el('<div class="screen results3' + (idx >= 0 && idx < 3 ? " ontop" : "") + '">' +
+      '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
+      '<div class="zcircles">' + circles + "</div>" +
+      '<h1 class="ztitle">' + esc(R.title) + "</h1>" +
+      '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
+      '<div class="zpill zp2"><span>' + esc(R.ranked) + " <b>" + ordinal(rank) + " " + esc(R.place) + "</b> " + esc(R.onBoard) + "</span></div>" +
+      zoPodium(b.slice(0, 3), idx) +
+      '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div></div>");
     stage.appendChild(scr);
-    var c = $("[data-count]", scr), t0 = performance.now();
-    function count(now) { var k = Math.min(1, (now - t0) / 1200); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
+    var c = $("[data-count]", scr), t0 = performance.now() + 500;
+    function count(now) { var k = Math.max(0, Math.min(1, (now - t0) / 1200)); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
     frame(count);
     // The Thank you screen was removed (copy review 2026-11-29): results go straight back to the screensaver.
     scr.addEventListener("click", function () { go("attract"); });

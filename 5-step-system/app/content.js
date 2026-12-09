@@ -181,8 +181,12 @@ window.ZO_CONTENT = {
   },
 
   results: {
-    title: "ZO\u00ae Protocol", // \u00ae added (Yael, 2026-12-09) // results card (copy review 2026-11-29; "5-Step" removed at the client's request, 2026-12-02)
+    title: "Regime completed", // Yael's leaderboard design (2026-12-09); was "ZO\u00ae Protocol" / "Completed"
     done: "Completed",
+    points: "points",            // "You scored 000 points!" and the podium
+    Points: "Points",            // the rows: "0000 Points"
+    place: "place",              // "You ranked 7th place on the leaderboard"
+    onBoard: "on the leaderboard",
     board: "Today's leaderboard",
     again: "Back to start",
     scored: "You scored",

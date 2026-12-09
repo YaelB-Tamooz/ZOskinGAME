@@ -1167,3 +1167,87 @@ body {
 /* Tighter lines (Yael, 2026-12-09): the big key words no longer push the lines apart. */
 .bigins.words:not(.docked) { line-height: 1.1; }
 .bigins.words:not(.docked) strong .gw { line-height: .95; padding: .02em .04em .16em; margin: -.06em 0 -.18em; vertical-align: baseline; } /* bottom padding keeps descenders (g, y) inside the gradient */
+
+/* ===== Results and leaderboard, Yael's design (2026-12-09). Measured from her 1125 x 2000 mock-up, x 1.92 ===== */
+.results3 { display: block; background: #fff; font-family: "Inter", system-ui, sans-serif; }
+.results3 .band { position: absolute; left: 0; right: 0; top: 0; }
+.zcircles { position: absolute; left: 0; right: 0; top: 405px; display: flex; justify-content: center; gap: 53px; }
+.zcircles::before { content: ""; position: absolute; left: 50%; width: 750px; margin-left: -375px; top: 66px; height: 3px; background: var(--blue); transform-origin: left; animation: zLine .7s ease-out .15s both; }
+.zcircles span { position: relative; width: 134px; height: 134px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 600; animation: zPop .45s cubic-bezier(.3,1.6,.5,1) calc(.1s + var(--k) * .08s) both; }
+.ztitle { position: absolute; left: 0; right: 0; top: 624px; margin: 0; text-align: center; font-size: 203px; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; color: #000; animation: zUp .6s cubic-bezier(.2,.8,.2,1) .4s both; }
+.zpill { position: absolute; height: 198px; border-radius: 99px; background: var(--silver); display: flex; align-items: center; justify-content: center; font-size: 69px; color: #000; white-space: nowrap; animation: zUp .5s cubic-bezier(.2,.8,.2,1) both; }
+.zpill b { font-weight: 600; }
+.zp1 { left: 572px; width: 991px; top: 950px; animation-delay: .6s; }
+.zp2 { left: 286px; width: 1588px; top: 1202px; height: 196px; animation-delay: .75s; }
+.zp1 [data-count] { font-variant-numeric: tabular-nums; }
+
+/* Podium: her photo with the numbers and names laid on top (positions are from the photo's top edge) */
+.zpod { position: absolute; left: 0; width: 2160px; height: 1021px; top: 1421px; }
+.zpod-img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
+.zpod-n { position: absolute; width: 400px; margin-left: -200px; text-align: center; line-height: 1; font-weight: 500; color: var(--blue); }
+.zn1 { left: 1066px; top: 338px; font-size: 198px; }
+.zn2 { left: 399px; top: 524px; font-size: 238px; }
+.zn3 { left: 1728px; top: 654px; font-size: 177px; }
+.zpod-l { position: absolute; width: 700px; margin-left: -350px; text-align: center; color: var(--blue); line-height: 71px; }
+.zpod-l b, .zpod-l span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zpod-l b { font-size: 61px; font-weight: 600; }
+.zpod-l span { font-size: 58px; font-weight: 400; }
+.zl1 { left: 1069px; top: 98px; } .zl2 { left: 355px; top: 298px; } .zl3 { left: 1741px; top: 413px; }
+
+/* Rows: 04 to 08, the player's row in ZO Blue and wider (31 to 1094 in the mock-up) */
+.zrows { position: absolute; left: 109px; width: 1940px; top: 2448px; }
+.zrow { position: relative; height: 215px; margin-bottom: 27px; display: flex; align-items: center; font-size: 61px; color: var(--blue); }
+.zrow::before { content: ""; position: absolute; inset: 0; background: #ECEDF8; z-index: -1; }
+.zrow .rk { position: absolute; left: 256px; width: 200px; margin-left: -100px; text-align: center; font-size: 92px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.zrow .av { position: absolute; left: 527px; width: 127px; height: 127px; border-radius: 50%; background: #D8D9EF; display: flex; align-items: center; justify-content: center; }
+.zrow .av svg { width: 82px; height: 82px; fill: none; stroke: var(--blue); stroke-width: 1.8; }
+.zrow .nm { position: absolute; left: 709px; width: 690px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zrow .pt { position: absolute; left: 1421px; font-weight: 400; white-space: nowrap; }
+.zrow.me::after { content: ""; position: absolute; inset: 0 -49px; background: var(--blue); z-index: -1; box-shadow: 0 0 0 rgba(0,44,142,0); }
+.zrow.me > * { z-index: 1; }
+
+/* Animation: the rows come in one by one, then the player's row lights up */
+.zpod-img { animation: zPodIn .8s cubic-bezier(.2,.8,.2,1) .9s both; }
+.results3 .zpod-n { animation: zNum .55s cubic-bezier(.3,1.5,.5,1) both; }
+.results3 .zpod-l { animation: zLab .5s cubic-bezier(.2,.8,.2,1) both; }
+.results3 .zn3, .results3 .zl3 { animation-delay: 1.35s; }
+.results3 .zn2, .results3 .zl2 { animation-delay: 1.65s; }
+.results3 .zn1, .results3 .zl1 { animation-delay: 1.95s; }
+.zrow { animation: zRowIn .55s cubic-bezier(.2,.8,.2,1) calc(2.45s + var(--k) * .22s) both; }
+.zrow.me { animation: zRowIn .55s cubic-bezier(.2,.8,.2,1) calc(2.45s + var(--k) * .22s) both, zMePop .7s cubic-bezier(.3,1.4,.5,1) 3.85s forwards; }
+.zrow.me::after { transform-origin: left; animation: zMeFill .55s cubic-bezier(.6,0,.2,1) 3.7s both, zMeGlow 1.8s ease-in-out 4.3s 2; }
+.zrow.me .rk, .zrow.me .nm, .zrow.me .pt { animation: zMeTxt .3s linear 3.95s both; }
+.zrow.me .av { animation: zMeAv .3s linear 3.95s both; }
+.zrow.me .av svg { animation: zMeIcon .3s linear 3.95s both; }
+.zrow.me .shine { position: absolute; inset: 0 -49px; overflow: hidden; z-index: 0; pointer-events: none; }
+.zrow.me .shine::before { content: ""; position: absolute; top: 0; bottom: 0; width: 360px; left: -400px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: zShine 1s ease-in-out 4.35s both; }
+/* the player in the top 3: their podium name lights up instead */
+.results3 .zpod-l.me b { animation: zMeLab .8s cubic-bezier(.3,1.5,.5,1) 3.7s both; }
+
+@keyframes zLine { from { transform: scaleX(0); } }
+@keyframes zPop { from { transform: scale(0); opacity: 0; } }
+@keyframes zUp { from { transform: translateY(60px); opacity: 0; } }
+@keyframes zPodIn { from { transform: translateY(120px); opacity: 0; } }
+@keyframes zNum { from { transform: scale(.2); opacity: 0; } }
+@keyframes zLab { from { transform: translateY(-60px); opacity: 0; } }
+@keyframes zRowIn { from { transform: translateX(380px); opacity: 0; } }
+@keyframes zMePop { 0% { transform: none; } 40% { transform: scale(1.05); } 100% { transform: none; } }
+@keyframes zMeFill { from { transform: scaleX(0); } }
+@keyframes zMeGlow { 50% { box-shadow: 0 0 110px rgba(0,44,142,.55); } }
+@keyframes zMeTxt { from { color: var(--blue); } to { color: #fff; } }
+@keyframes zMeAv { from { background: #D8D9EF; } to { background: #8C90D9; } }
+@keyframes zMeIcon { from { stroke: var(--blue); } to { stroke: #fff; } }
+@keyframes zShine { from { left: -400px; } to { left: 2200px; } }
+@keyframes zMeLab { 0% { transform: scale(1); } 45% { transform: scale(1.3); } 100% { transform: scale(1.12); text-shadow: 0 0 50px rgba(0,44,142,.35); } }
+
+/* Screensaver "top 3" frame: the same podium (Yael, 2026-12-09) */
+.ss-pod2 { position: absolute; z-index: 3; left: 0; top: 1890px; width: 2160px; height: 1021px; }
+.ss-pod2 .zpod { top: 0; }
+.ss .frame .ss-pod2 .zpod-img, .ss .frame .ss-pod2 .zpod-n, .ss .frame .ss-pod2 .zpod-l { animation: none; opacity: 0; }
+.ss .frame.on .ss-pod2 .zpod-img { opacity: 1; animation: zPodIn .8s cubic-bezier(.2,.8,.2,1) .9s both; }
+.ss .frame.on .ss-pod2 .zpod-n { opacity: 1; animation: zNum .55s cubic-bezier(.3,1.5,.5,1) both; }
+.ss .frame.on .ss-pod2 .zpod-l { opacity: 1; animation: zLab .5s cubic-bezier(.2,.8,.2,1) both; }
+.ss .frame.on .ss-pod2 .zn3, .ss .frame.on .ss-pod2 .zl3 { animation-delay: 1.3s; }
+.ss .frame.on .ss-pod2 .zn2, .ss .frame.on .ss-pod2 .zl2 { animation-delay: 1.45s; }
+.ss .frame.on .ss-pod2 .zn1, .ss .frame.on .ss-pod2 .zl1 { animation-delay: 1.6s; }
+.zpill > span { white-space: pre; }
