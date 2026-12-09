@@ -1512,3 +1512,12 @@ body {
 .rn-roadwrap path.d, .rn-road path.d { stroke: #9A9A9A; opacity: .6; }
 .rn-th { width: 286px; height: 286px; }
 .rn-th b { font-size: 66px; }
+
+/* Game 5 products (Yael, 2026-12-09): a positive ZO Blue halo glows and breathes behind each product image,
+   images 15% bigger (300 → 345 px). Threats stay black and dark. */
+.rn-prod img { height: 345px; }
+.rn-prod::before { content: ""; position: absolute; left: 50%; top: 110px; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(74,102,207,.55) 0, rgba(42,79,196,.38) 28%, rgba(0,44,142,.16) 50%, rgba(0,44,142,0) 70%);
+  animation: rnProdGlow 1.4s ease-in-out infinite alternate; }
+@keyframes rnProdGlow { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.08); opacity: 1; } }
+.rn-prod .rn-name { position: relative; z-index: 1; }

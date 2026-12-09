@@ -32,9 +32,10 @@
     }
     return d;
   }
+  // Threats only in black and dark colours (Yael, 2026-12-09): ZO Blue is kept for the products' positive glow.
   var TH_SVG = {
     "UVB": '<path class="rn-rays" d="' + rays(12, 78, 118, 14) + '" fill="#000B41"/><circle cx="120" cy="120" r="82" fill="#000B41"/>',
-    "UVA": '<path class="rn-rays" d="' + rays(16, 80, 120, 5) + '" fill="#002C8E"/><circle cx="120" cy="120" r="80" fill="#002C8E"/><circle cx="120" cy="120" r="66" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="4"/>',
+    "UVA": '<path class="rn-rays" d="' + rays(16, 80, 120, 5) + '" fill="#1A1A1A"/><circle cx="120" cy="120" r="80" fill="#1A1A1A"/><circle cx="120" cy="120" r="66" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="4"/>',
     "IR-A": '<circle cx="120" cy="120" r="100" fill="#2B2B2B"/><path d="M58 70 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 M58 176 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#E3E3E3" stroke-width="6" stroke-linecap="round"/>',
     "HEV": '<path d="M120 12 L213 66 L213 174 L120 228 L27 174 L27 66 Z" fill="#151515"/><rect x="62" y="52" width="116" height="80" rx="8" fill="none" stroke="#E3E3E3" stroke-opacity=".5" stroke-width="5"/>'
   };
