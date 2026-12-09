@@ -936,8 +936,10 @@ body {
 .ss-gtimer { position: absolute; left: 410px; width: 1340px; top: 2080px; height: 309px; }
 .ss-gtimer .tnum { width: 1340px; }
 .ss-gtimer .fill { transition: width .2s linear; }
-.ss-cd { position: absolute; left: 0; right: 0; top: 1520px; height: 480px; display: flex; align-items: center; justify-content: center; }
-.ss-cd .count { font-size: 380px; }
+/* the Time's up stamp lands on the timer and shakes (Yael, 2026-12-09) */
+.ss-cd { position: absolute; left: 0; right: 0; top: 1900px; height: 670px; display: flex; align-items: center; justify-content: center; z-index: 3; }
+.ss-stamp { font-size: 200px; animation: stamp .35s ease-out both, ssShake .5s ease-in-out .4s 3; }
+@keyframes ssShake { 0%, 100% { transform: rotate(-6deg) translateX(0); } 20% { transform: rotate(-9deg) translateX(-24px); } 40% { transform: rotate(-3deg) translateX(24px); } 60% { transform: rotate(-8deg) translateX(-16px); } 80% { transform: rotate(-4deg) translateX(16px); } }
 /* the podium ends above the screensaver button, which moved up on 2026-12-09 (was 1300 px high) */
 .ss-pod { height: 1120px; }
 .ssp1 .ssp-b { height: 760px; } .ssp2 .ssp-b { height: 550px; } .ssp3 .ssp-b { height: 380px; }

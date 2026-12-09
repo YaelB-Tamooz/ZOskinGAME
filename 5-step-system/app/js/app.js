@@ -178,8 +178,8 @@
       d: '<img class="ss-img" src="assets/attract/d-gel.png" alt="" style="left:0;top:1920px;width:2160px;height:1633px">' +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
-      // Yael, 2026-12-09: the game's own "3, 2, 1, GO!" and then the game's real timer bar running down from 20 s
-      t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-cd" data-sscd></div><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + "</div>",
+      // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)
+      t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + '</div><div class="ss-cd" data-sscd></div>',
       // "Rank among today's top 3": today's real top 3 rising on a podium
       r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod">{pod}</div>'
     };
@@ -235,20 +235,18 @@
         if (was && k !== i) { f.classList.add("out"); later(function () { f.classList.remove("out"); }, 800); } // words leave upwards
       });
     }
-    // Frame lengths: 4 s each; the timer frame is longer (8 s) so its countdown and timer play like in the game (2026-12-09).
+    // Frame lengths: 4 s each; the timer frame is longer (attractTimerFrameSeconds) so the timer and the Time's up stamp both show (2026-12-09).
     function frameMs(k) { return (/\bssf-t\b/.test(frames[k].className) ? (C.attractTimerFrameSeconds || 8) : C.attractFrameSeconds) * 1000; }
     function timerFrame(f) {
+      // Yael, 2026-12-09: no 3-2-1-GO here any more. The game's timer bar starts at 12 s and runs down fast to 0,
+      // then the game's "Time's up!" stamp lands on it and shakes.
       var cd = $("[data-sscd]", f); if (!cd) return;
-      setTimer(f, C.gameSeconds, 1, false); cd.innerHTML = "";
-      var seq = []; for (var n = C.countdownSeconds; n >= 1; n--) seq.push(String(n)); seq.push("GO!");
-      seq.forEach(function (txt, k) { later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="count">' + txt + "</div>"; }, 300 + k * 800); });
-      var t0 = 300 + seq.length * 800;
-      later(function () { if (f.classList.contains("on")) cd.innerHTML = ""; }, t0);
-      // demo pace (Yael, 2026-12-09): the 20 s run down in about 4 s, like time racing (attractTimerDemoSeconds)
-      var tick = (C.attractTimerDemoSeconds || 4) * 1000 / C.gameSeconds;
-      for (var sec = 1; sec <= C.gameSeconds; sec++) (function (sec) {
-        later(function () { if (f.classList.contains("on")) setTimer(f, C.gameSeconds - sec, (C.gameSeconds - sec) / C.gameSeconds, false); }, t0 + sec * tick);
+      var from = C.attractTimerStart || 12, tick = (C.attractTimerDemoSeconds || 4) * 1000 / from;
+      setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = "";
+      for (var sec = 1; sec <= from; sec++) (function (sec) {
+        later(function () { if (f.classList.contains("on")) setTimer(f, from - sec, (from - sec) / C.gameSeconds, false); }, 300 + sec * tick);
       })(sec);
+      later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; }, 300 + from * tick + 150);
     }
     function nextFrame() { show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();

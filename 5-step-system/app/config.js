@@ -12,8 +12,9 @@ window.ZO_CONFIG = {
   resultsSeconds: 10,           // results and leaderboard, then back to the screensaver (Thank you removed 2026-11-29)
   thankYouSeconds: 8,           // Thank you, then back to the screensaver
   attractFrameSeconds: 4,
-  attractTimerFrameSeconds: 8,
-  attractTimerDemoSeconds: 4,   // the screensaver timer runs its 20 s down in this time, as a fast demo (Yael, 2026-12-09)  // "Race against the clock" frame: 3-2-1-GO, then the real game timer (Yael, 2026-12-09)
+  attractTimerFrameSeconds: 7,  // "Race against the clock" frame: the real game timer from 12 s, then the Time's up stamp (Yael, 2026-12-09)
+  attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
+  attractTimerDemoSeconds: 4,   // and runs down to 0 in this time, as a fast demo
   attractStepperSeconds: 1.2,   // screensaver 1-5 circles: one step every 1.2 s, own loop, not tied to the frames (Yael, 2026-12-09; was 0.7 s, restarting with each frame)
   testMenu: false,               // TESTING ONLY: "Test a game" buttons 1 to 5 on the screensaver. Set to false for the event.       // 5 frames = 20 s loop
   leaderboardReset: "daily",    // "daily" or "congress" (open question with the client)
