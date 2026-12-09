@@ -11,12 +11,13 @@ window.ZO_CONFIG = {
   idleCountdownSeconds: 10,     // "Still there?" countdown (copy review 2026-11-29: 10 s)
   resultsSeconds: 10,           // results and leaderboard, then back to the screensaver (Thank you removed 2026-11-29)
   thankYouSeconds: 8,           // Thank you, then back to the screensaver
-  attractFrameSeconds: 3,       // every screensaver frame 3 s (Yael, 2026-12-09; was 4 s)
+  attractFrameSeconds: 4.5,     // every screensaver frame 4.5 s (Yael, 2026-12-09: slower text, longer frames; was 3 s)
+  attractTextSpeed: 0.667,      // playback rate of all screensaver text animations: 0.667 = 1.5x slower (Yael, 2026-12-09)
   attractZoomInFrames: ["a", "r"], // frames whose key word starts giant and shrinks into place, then the lead words pop in (Yael, 2026-12-09)
   attractZoomFrames: [],        // frames whose key word zooms out through the screen at the end (tried on frame 1, 2026-12-09; not used)
   attractPullOutFrames: [],     // frames that start close on the key word and pull back to the whole sentence (tried on frame 2, 2026-12-09; replaced by the slide-in)
   attractFrameSecondsById: {},  // a longer length for a single frame, for example { d: 3.5 }
-  attractTimerFrameSeconds: 3,  // "Race against the clock" frame, same 3 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
+  attractTimerFrameSeconds: 4.5, // "Race against the clock" frame, same 4.5 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
   attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
   attractTimerDemoSeconds: 2,   // and empties smoothly to 0 in this time, as a fast demo
   attractStepperSeconds: 1.2,   // screensaver 1-5 circles: one step every 1.2 s, own loop, not tied to the frames (Yael, 2026-12-09; was 0.7 s, restarting with each frame)

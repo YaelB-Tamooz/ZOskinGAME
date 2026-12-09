@@ -258,7 +258,7 @@
       // Yael, 2026-12-09: the game's timer bar starts at 12 s and empties smoothly (no steps) to 0 in about 2 s,
       // the number counting down with it, then the game's "Time's up!" stamp lands on it and shakes.
       var cd = $("[data-sscd]", f); if (!cd) return;
-      var from = C.attractTimerStart || 12, run = (C.attractTimerDemoSeconds || 2) * 1000, fill = $("[data-fill]", f);
+      var from = C.attractTimerStart || 12, k = 1 / (C.attractTextSpeed || 1), run = (C.attractTimerDemoSeconds || 2) * 1000 * k, fill = $("[data-fill]", f);
       fill.style.transition = "none"; setTimer(f, from, from / C.gameSeconds, false); cd.innerHTML = "";
       later(function () {
         if (!f.classList.contains("on")) return;
@@ -270,10 +270,17 @@
           $$("[data-tn]", f).forEach(function (e) { e.textContent = String(Math.ceil(left)).padStart(2, "0"); });
           if (left > 0) requestAnimationFrame(count);
         })();
-      }, 150);
-      later(function () { if (f.classList.contains("on")) cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; }, 150 + run + 100);
+      }, 150 * k);
+      later(function () {
+        if (!f.classList.contains("on")) return;
+        cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; slow(cd);
+      }, (150 + 100) * k + run);
     }
-    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
+    // All screensaver text animations run at attractTextSpeed (Yael, 2026-12-09: slower, 1.5x longer): every CSS animation
+    // in the frame that just came in gets this playback rate, durations and delays alike.
+    var RATE = C.attractTextSpeed || 1;
+    function slow(f) { if (RATE === 1 || !f.getAnimations) return; getComputedStyle(f).opacity; f.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = RATE; }); }
+    function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
     // The 1 to 5 circles run on their own, slower loop, detached from the frames (Yael, 2026-12-09; before, they
     // restarted with every frame). The current step is solid blue, the steps already passed turn light lilac,
