@@ -1424,3 +1424,7 @@ body {
 .gbox .mt-card.p .mt-pn { font-size: 40px; }
 .gbox .mt-card.c .mt-z { inset: 20px; }
 .gbox .mt-card.c .mt-cn { font-size: 46px; }
+
+/* Registered mark much smaller everywhere (Yael, 2026-12-09): ZO® EXPERTISE, ZO® PROTOCOL and GSR® in the step header */
+.ss .ss-t sup.rm { font-size: .25em; font-weight: 500; vertical-align: top; position: relative; top: .25em; margin-left: .04em; letter-spacing: 0; line-height: 1; }
+.sn .rmark { font-size: 36px; font-weight: 400; margin: 18px 0 0 6px; }

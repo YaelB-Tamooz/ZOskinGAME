@@ -268,7 +268,7 @@
               if (!w) return;
               if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
               var o = document.createElement("span"); o.className = "w";
-              var inner = document.createElement("span"); inner.className = "wi"; inner.style.setProperty("--d", n++); inner.textContent = w;
+              var inner = document.createElement("span"); inner.className = "wi"; inner.style.setProperty("--d", n++); inner.innerHTML = esc(w).replace("\u00ae", '<sup class="rm">\u00ae</sup>'); // small ® (Yael, 2026-12-09)
               o.appendChild(inner); frag.appendChild(o);
             });
             node.replaceChild(frag, c);
