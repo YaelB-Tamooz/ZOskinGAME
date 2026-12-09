@@ -1521,3 +1521,4 @@ body {
   animation: rnProdGlow 1.4s ease-in-out infinite alternate; }
 @keyframes rnProdGlow { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.08); opacity: 1; } }
 .rn-prod .rn-name { position: relative; z-index: 1; }
+.sh-poster.photo .sh-pw { position: absolute; } /* the photo, covering the full-width poster (2026-12-09) */

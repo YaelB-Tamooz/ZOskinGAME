@@ -61,21 +61,27 @@
 
     var ph = st.photo;
     if (ph) { TRAY_H = 440; PH = H - TOP - TRAY_H - 100; }
-    if (ph) { // fit the photo inside the poster box, centred
-      var bw = PW, bh = PW / ph.ratio; if (bh > PH) { bh = PH; bw = PH * ph.ratio; }
-      poster.style.cssText = "left:" + (PAD + (PW - bw) / 2) + "px;top:" + (TOP + (PH - bh) / 2) + "px;width:" + bw + "px;height:" + bh + "px";
+    // The photo poster fills the same margins as the tray (Yael, 2026-12-09): the box is full width and the photo
+    // covers it, enlarged and cropped evenly; the slots sit on the photo itself, so they stay on their shadows.
+    var pw = null;
+    if (ph) {
+      poster.style.cssText = "left:" + PAD + "px;top:" + TOP + "px;width:" + PW + "px;height:" + PH + "px";
+      var cw = Math.max(PW, PH * ph.ratio), ch = cw / ph.ratio;
+      pw = { l: (PW - cw) / 2, t: (PH - ch) / 2, w: cw, h: ch };
       poster.classList.add("photo");
     }
     var tray = mk(ph ? "sh-tray ph" : "sh-tray"); tray.style.cssText = "left:" + PAD + "px;top:" + (H - TRAY_H - 60) + "px;width:" + PW + "px;height:" + TRAY_H + "px";
     area.appendChild(tray);
     function nextPhoto() {
-      poster.innerHTML = '<img class="sh-bg" src="' + esc(ph.shadow) + '" alt=""><img class="sh-full" src="' + esc(ph.real) + '" alt="">';
+      poster.innerHTML = '<div class="sh-pw" style="left:' + pw.l + "px;top:" + pw.t + "px;width:" + pw.w + "px;height:" + pw.h + 'px">' +
+        '<img class="sh-bg" src="' + esc(ph.shadow) + '" alt=""><img class="sh-full" src="' + esc(ph.real) + '" alt=""></div>';
+      var pwEl = poster.firstChild;
       tray.innerHTML = ""; slots = []; cards = [];
       poster.classList.remove("done"); void poster.offsetWidth; poster.classList.add("enter");
       ph.slots.forEach(function (s) {
         var el = mk("sh-slot cut", '<img src="' + esc(s.cut) + '" alt="">');
         el.style.cssText = "left:" + (s.x * 100) + "%;top:" + (s.y * 100) + "%;width:" + (s.w * 100) + "%;height:" + (s.h * 100) + "%";
-        poster.appendChild(el); slots.push({ el: el, p: s.p, done: false });
+        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false });
       });
       left = ph.slots.length;
       var CW = Math.floor((PW - (left - 1) * GAP) / left);
