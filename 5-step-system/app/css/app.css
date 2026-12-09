@@ -1458,3 +1458,7 @@ body {
 .gbox .mt-card.p .mt-pn { flex: none; width: 100%; padding: 0; margin-top: 40px; font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -.005em; overflow: hidden; }
 .gbox .mt-card.c { padding: 56px 26px; }
 .gbox .mt-card.c .mt-cn { font-size: 40px; letter-spacing: .005em; } /* one size on every concern card (fits DISCOLORATION) */
+
+/* Prize box (Yael, 2026-12-09): no dark inner rim; the Peptide Eye jar 15% bigger (640 → 736 px) and further out of the box */
+.gift-rim { display: none; }
+.gift-out img { left: 72px; width: 736px; top: 925px; }
