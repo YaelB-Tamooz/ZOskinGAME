@@ -1326,3 +1326,22 @@ body {
 .gift-lid .tail.r { left: 50%; margin-left: 55px; transform: rotate(-18deg); transform-origin: 50% 0; }
 .gift-lid { isolation: isolate; }
 .gift .rib { width: 150px; margin-left: -75px; }
+
+/* Prize box restyle (Yael's reference, 2026-12-09): flat two-tone blue panels with a soft light top,
+   white ribbon, wider lid, two upright white loops shaded in Silver and a small knot. No tails. */
+.gift-body { border-radius: 0 0 30px 30px;
+  background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,0) 70%),
+              linear-gradient(90deg, #3D5DCB 0 50%, #1C3FB3 50% 78%, #002C8E 78% 100%); }
+.gift-lid { left: -490px; width: 980px; height: 200px; top: -160px; border-radius: 26px;
+  background: linear-gradient(rgba(255,255,255,.32), rgba(255,255,255,.08)),
+              linear-gradient(90deg, #3D5DCB 0 50%, #1C3FB3 50% 78%, #002C8E 78% 100%); }
+.gift .rib { width: 170px; margin-left: -85px; background: linear-gradient(90deg, #FFFFFF 0 55%, #E3E3E3 55%); }
+.gift-lid .tail, .gift-lid .bow::after { display: none; }
+.gift-lid .bow { width: 210px; height: 340px; top: -320px; left: 50%; right: auto; z-index: -1;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; }
+.gift-lid .bow.l { margin-left: -210px; transform-origin: 100% 100%; transform: rotate(-30deg);
+  background: linear-gradient(90deg, #FFFFFF 0 52%, #E3E3E3 52%); }
+.gift-lid .bow.r { margin-left: 0; transform-origin: 0 100%; transform: rotate(30deg);
+  background: linear-gradient(90deg, #E3E3E3 0 48%, #FFFFFF 48%); }
+.gift-lid .knot { width: 130px; height: 90px; margin-left: -65px; top: -50px; border-radius: 30px;
+  background: #FFFFFF; box-shadow: inset -30px 0 0 #E3E3E3; }

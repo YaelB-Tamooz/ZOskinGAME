@@ -4,21 +4,15 @@
    Update VERSION on each publish of the preview, and GAPS when a gap is closed. */
 (function () {
   "use strict";
-  var VERSION = "WIP \u00b7 Preview v1.51 \u00b7 9 Dec 2026";
+  var VERSION = "WIP \u00b7 Preview v1.52 \u00b7 9 Dec 2026";
   var A = window.ZO_APP;
   if (!A) return;
 
   // key: screen name, or "name:step". Short labels so the marks stay on one line at the bottom edge.
   // Full detail for each gap is in the status page and the Specs.
   var LOWRES = "HD packshots";
-  var GAPS = {
-    attract: ["Fonts (ZOSkinSans)", "prize copy"],
-    register: ["Consent wording, countries, disclaimers"],
-    "instruction:1": [LOWRES], "game:1": [LOWRES], "reveal:1": [LOWRES],
-    "game:3": [LOWRES], "reveal:3": [LOWRES],
-    "game:5": [LOWRES], "reveal:5": [LOWRES], // Protect is step 5 since 2026-12-02
-    results: ["Prize copy"]
-  };
+  // Placeholder tags removed at Yael's request (2026-12-09); open gaps are tracked in the Specs only.
+  var GAPS = {};
 
   var css = document.createElement("style");
   css.textContent =
