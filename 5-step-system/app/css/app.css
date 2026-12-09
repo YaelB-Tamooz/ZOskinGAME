@@ -1416,3 +1416,11 @@ body {
 /* Game 2 caption centred on the page (Yael, 2026-12-09); the frame stays centred too */
 .sk-hint { align-items: center; padding-left: 0; }
 .sk-cap { padding-left: 0; text-align: center; }
+
+/* Game 3 easier board (Yael, 2026-12-09): concern cards short (240px), product cards 410px with the
+   packshot inside the card (no overhang, the rows are close together) */
+.mt-card.p:not(.mt-demo .mt-card) { padding: 0 24px 26px; }
+.gbox .mt-card.p .mt-pk { top: 22px; height: 64%; }
+.gbox .mt-card.p .mt-pn { font-size: 40px; }
+.gbox .mt-card.c .mt-z { inset: 20px; }
+.gbox .mt-card.c .mt-cn { font-size: 46px; }

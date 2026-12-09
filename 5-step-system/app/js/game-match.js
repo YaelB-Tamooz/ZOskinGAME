@@ -1,10 +1,10 @@
-/* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26).
-   4 concern cards and 4 product cards, face up and shuffled in a 2 × 4 grid. The player taps a concern and the
-   product that treats it (either order). Each tapped card flies into the match bar (2 slots).
-   After the first tap, all cards of the same kind turn inactive (dimmed), so a pair is always a concern + a product.
-   Correct pair: the two cards merge, glow and fly to the pairs counter, and a NEW concern and its product take the
-   two free places, until the 6 concerns are used. Wrong pair: both cards shake and fly back.
-   Scoring: correct +10, wrong −5 (never below 0); all 7 matched ends the game early with +3 per second left. */
+/* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
+   All 6 concern cards on top (2 rows of 3) and all 6 product cards below (2 rows of 3), each half shuffled.
+   The player taps a concern and the product that treats it (either order). Each tapped card flies into the
+   match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
+   Correct pair: the two cards merge, glow and fly to the pairs counter; their places stay empty.
+   Wrong pair: both cards shake and fly back. 25 s (gameSecondsById.correct).
+   Scoring: correct +10, wrong −5 (never below 0); all 6 matched ends the game early with +3 per second left. */
 (function () {
   "use strict";
   window.ZO_GAMES = window.ZO_GAMES || {};
@@ -37,9 +37,12 @@
     var area = ctx.area, pairs = shuffle(ctx.step.pairs), total = pairs.length;
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 350, SLOT_W = 400, SLOT_H = 290;
-    var GRID_T = BAR_T + SLOT_H + 110, CW = Math.floor((W - 2 * PAD - 3 * GAP) / 4);
-    var CH = Math.min(600, Math.floor((H - 90 - GRID_T - GAP) / 2));
-    var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - GAP - 2 * CH) / 2));
+    // Easier board (Yael, 2026-12-09): all 6 concerns on top (2 rows of 3), all 6 products below (2 rows of 3),
+    // each half shuffled. A matched pair leaves its two places empty; nothing new is dealt.
+    var GRID_T = BAR_T + SLOT_H + 110, COLS = 3, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS);
+    var RG = 36, SEC = 80, CHC = 240, CHP = 410;
+    var gridH = 2 * CHC + 2 * CHP + 2 * RG + SEC;
+    var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - gridH) / 2));
     var score = 0, matched = 0, next = 0, alive = true, busy = false, bonus = 0;
     var sel = []; // up to 2 cells
 
@@ -51,30 +54,26 @@
     area.appendChild(bar);
     var slots = bar.querySelectorAll(".mt-slot"), countEl = bar.querySelector("[data-m]"), countBox = bar.querySelector(".mt-count");
 
-    // grid: 8 cells, each holds one card
+    // 12 places: 0-5 concerns (top half), 6-11 products (bottom half)
     var cells = [];
-    for (var i = 0; i < 8; i++) {
-      var col = i % 4, row = Math.floor(i / 4);
-      cells.push({ x: PAD + col * (CW + GAP), y: gridTop + row * (CH + GAP), el: null, kind: null, pair: null });
+    for (var i = 0; i < 12; i++) {
+      var prod = i >= 6, j = i % 6, col = j % COLS, row = Math.floor(j / COLS), h = prod ? CHP : CHC;
+      var y = gridTop + (prod ? 2 * (CHC + RG) - RG + SEC : 0) + row * (h + RG);
+      cells.push({ x: PAD + col * (CW + GAP), y: y, w: CW, h: h, el: null, kind: null, pair: null });
     }
     function place(cell, kind, pair, delay) {
       var c = mk("mt-card " + kind + " in", cardHtml(kind, pair));
-      c.style.left = cell.x + "px"; c.style.top = cell.y + "px"; c.style.width = CW + "px"; c.style.height = CH + "px";
+      c.style.left = cell.x + "px"; c.style.top = cell.y + "px"; c.style.width = cell.w + "px"; c.style.height = cell.h + "px";
       c.style.animationDelay = (delay || 0) + "ms";
       cell.el = c; cell.kind = kind; cell.pair = pair;
       c.addEventListener("pointerdown", function (e) { e.stopPropagation(); tap(cell); });
       area.appendChild(c);
     }
-    function dealPair(freeCells, delay) {
-      if (next >= total) { freeCells.forEach(function (c) { c.el = null; c.pair = null; }); return; }
-      var p = pairs[next++], f = shuffle(freeCells);
-      place(f[0], "c", p, delay); place(f[1], "p", p, delay + 120);
-    }
-    // first deal: 4 pairs, shuffled over the 8 cells
-    var order = shuffle(cells);
-    for (var k = 0; k < 4 && next < total; k++) {
-      var p = pairs[next++];
-      place(order[2 * k], "c", p, k * 90); place(order[2 * k + 1], "p", p, k * 90 + 45);
+    // deal: every concern on top, every product below, each half in its own random order
+    var oc = shuffle(pairs), op = shuffle(pairs);
+    for (var k = 0; k < 6 && k < total; k++) {
+      place(cells[k], "c", oc[k], k * 70);
+      place(cells[6 + k], "p", op[k], 300 + k * 70);
     }
 
     function slotRect(n) {
@@ -88,8 +87,8 @@
       ghost.style.left = cell.x + "px"; ghost.style.top = cell.y + "px";
       area.appendChild(ghost);
       void ghost.offsetWidth;
-      var sc = Math.min(r.w / CW, r.h / CH);
-      ghost.style.transform = "translate(" + (r.x + (r.w - CW * sc) / 2 - cell.x) + "px," + (r.y + (r.h - CH * sc) / 2 - cell.y) + "px) scale(" + sc + ")";
+      var sc = Math.min(r.w / cell.w, r.h / cell.h);
+      ghost.style.transform = "translate(" + (r.x + (r.w - cell.w * sc) / 2 - cell.x) + "px," + (r.y + (r.h - cell.h * sc) / 2 - cell.y) + "px) scale(" + sc + ")";
       cell.ghost = ghost;
       ghost.addEventListener("pointerdown", function (e) { e.stopPropagation(); tap(cell); });
     }
@@ -129,7 +128,6 @@
             c.el.remove(); c.el = null; c.ghost = null;
           });
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
-          dealPair([a, b], 250);
           busy = false;
         }, 520);
       } else {
