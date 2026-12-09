@@ -40,7 +40,7 @@
       return '<div class="sh-hint"><div class="sh-demo photo"><div class="sh-dposter ph"><div class="sh-dwin">' +
         '<img class="sh-dbg" src="' + esc(st.photo.shadow) + '" alt="">' +
         '<img class="sh-dcut" src="' + esc(ps.cut) + '" alt="" style="left:' + pct(ps.x) + ";top:" + pct(ps.y) + ";width:" + pct(ps.w) + ";height:" + pct(ps.h) + '">' +
-        '</div></div><div class="sh-dcard">' + pack(a) + '</div><div class="sh-dfinger"></div></div>' +
+        '</div></div><div class="sh-dcard">' + pack(a) + '</div><div class="sh-dprod">' + pack(a) + '</div><div class="sh-dfinger"></div></div>' +
         '<p class="sh-cap">' + esc(st.hint) + "</p></div>";
     }
     return '<div class="sh-hint"><div class="sh-demo">' +

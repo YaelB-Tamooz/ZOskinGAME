@@ -1498,3 +1498,10 @@ body {
 .rn-roadwrap path.g, .rn-road path.g { stroke: #4A66CF; stroke-width: 40; opacity: .1; stroke-dasharray: none; animation: none; }
 .rn-roadwrap path.e, .rn-road path.e { stroke: var(--step-blue); stroke-width: 10; opacity: .75; stroke-linecap: round; }
 .rn-roadwrap path.d, .rn-road path.d { stroke: var(--step-blue); stroke-width: 12; opacity: .45; stroke-linecap: round; }
+
+/* Game 4 demo (Yael, 2026-12-09): the card stays in the tray; only the product lifts off it and flies to its shadow */
+.sh-demo.photo .sh-dcard { animation: none; }
+.sh-demo.photo .sh-dcard img { animation: shDemoLeft 4s infinite; }
+@keyframes shDemoLeft { 0%, 15% { opacity: 1; } 17%, 96% { opacity: 0; } 100% { opacity: 1; } }
+.sh-dprod { position: absolute; left: 470px; top: 760px; width: 360px; height: 360px; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; animation: shDemoCardP 4s infinite; }
+.sh-dprod img { height: 280px; width: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.25)); }
