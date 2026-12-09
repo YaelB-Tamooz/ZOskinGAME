@@ -1462,3 +1462,13 @@ body {
 /* Prize box (Yael, 2026-12-09): no dark inner rim; the Peptide Eye jar 15% bigger (640 → 736 px) and further out of the box */
 .gift-rim { display: none; }
 .gift-out img { left: 72px; width: 736px; top: 925px; }
+
+/* Game 3 concern cards from Yael's SVGs (2026-12-09): the card art (colour + Z watermark) is her file; the concern
+   name sits on top. The first colour is now her light blue #C3D5FF (was lavender), also on its product card. */
+.mt-card.tone0 { background: #C3D5FF; }
+.mt-card.c.tone0, .mt-card.c.tone1, .mt-card.c.tone2, .mt-card.c.tone3 { background-size: 100% 100%; background-repeat: no-repeat; background-color: transparent; }
+.mt-card.c.tone0 { background-image: url("../assets/game3/concern/light-blue.svg"); }
+.mt-card.c.tone1 { background-image: url("../assets/game3/concern/zo-blue.svg"); }
+.mt-card.c.tone2 { background-image: url("../assets/game3/concern/silver.svg"); }
+.mt-card.c.tone3 { background-image: url("../assets/game3/concern/navy.svg"); }
+.mt-card.c .mt-z { display: none; }
