@@ -1080,8 +1080,8 @@ body {
 
 /* Frame 2 (Yael's mock-up, 2026-12-09): two cards side by side playing clips of game 1 and game 5, replacing the
    one-at-a-time screens. Rounded white cards with a soft blue glow; the clip fills the card. */
-.ss-prev2 { position: absolute; left: 258px; top: 1800px; width: 1603px; height: 909px; display: grid; grid-template-columns: 1fr 1fr; gap: 155px; }
-.ssv2 { margin: 0; overflow: hidden; border-radius: 80px; background: #fff; box-shadow: 0 0 120px rgba(0,44,142,.16), 0 30px 70px rgba(0,44,142,.10); }
+.ss-prev2 { position: absolute; left: 50%; margin-left: -880px; top: 1830px; width: 1760px; display: grid; grid-template-columns: 1fr 1fr; gap: 130px; }
+.ssv2 { margin: 0; aspect-ratio: 904 / 914; overflow: hidden; /* the clips' own shape, so nothing is cropped at the sides (Yael, 2026-12-09) */ border-radius: 80px; background: #fff; box-shadow: 0 0 120px rgba(0,44,142,.16), 0 30px 70px rgba(0,44,142,.10); }
 .ssv2 video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ss .frame.on .ssv2 { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) both 1.6s; }
 .ss .frame.on .ssv2 + .ssv2 { animation-delay: 1.75s; }
@@ -1107,3 +1107,8 @@ body {
 .ct-ring.big { border-color: #002C8E; animation-duration: .7s; }
 @keyframes ctRing { from { transform: scale(.25); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
 .ct-ring.big { width: 700px; height: 700px; margin: -350px 0 0 -350px; }
+
+/* Game 1 falling products from Yael's final designs (2026-12-09): one image per product (packshot + name box),
+   bottom-centred in the 600 × 540 item box, shown 1:1 on the 4K stage. */
+.ct-real.ct-cardp .ct-row { justify-content: center; align-items: flex-end; }
+.ct-real .ct-card { display: block; flex: none; width: auto; height: auto; }

@@ -74,17 +74,20 @@
       // with the jar overlapping the top of the box. The category keyword (Cleanser, Scrub, Toner...) is in bold.
       var lab = esc(pr.label || pr.name).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
       var inner = '<img class="ct-img" src="' + esc(pr.img) + '" alt=""><div class="ct-name">' + lab + "</div>";
-      var node = mk("ct-prod ct-real " + (pr.shape === "wide" ? "wide" : "tall"), '<div class="ct-row">' + inner + "</div>");
+      // Yael's final design (2026-12-09): one image per product with the packshot and its name box, used as is
+      if (pr.card) inner = '<img class="ct-card" src="' + esc(pr.card) + '" alt="">';
+      var node = mk("ct-prod ct-real " + (pr.card ? "ct-cardp" : pr.shape === "wide" ? "wide" : "tall"), '<div class="ct-row">' + inner + "</div>");
       field.appendChild(node);
       var x = IW / 2 + 60 + lane * ((W - IW - 120) / (lanes - 1));
-      var shot = node.querySelector(".ct-row .ct-img");
-      items.push({ nm: pr.name, el: node, shot: shot, lane: lane, x: x, y: Y0, vy: speed(ph), vx: 0, state: "fall", rot: 0 }); // falls at the current pace, so it lands exactly in the phase it belongs to
+      var shot = node.querySelector(".ct-row .ct-img, .ct-row .ct-card");
+      items.push({ nm: pr.name, el: node, shot: shot, hitf: pr.card ? (pr.hit != null ? pr.hit : 0.5) : null, lane: lane, x: x, y: Y0, vy: speed(ph), vx: 0, state: "fall", rot: 0 }); // falls at the current pace, so it lands exactly in the phase it belongs to
       place(items[items.length - 1]);
     }
 
     // centre of the packshot on screen (the name tag on its right does not count for catching)
     function shotX(it) {
       if (!it.shot) return it.x;
+      if (it.sx == null && it.hitf != null && it.shot.offsetWidth) it.sx = (IW - it.shot.offsetWidth) / 2 + it.hitf * it.shot.offsetWidth;
       if (it.sx == null) it.sx = it.shot.offsetLeft + (it.shot.offsetParent && it.shot.offsetParent !== it.el ? it.shot.offsetParent.offsetLeft : 0) + it.shot.offsetWidth / 2;
       return it.x - IW / 2 + it.sx;
     }
@@ -146,6 +149,7 @@
           var before = it.y + IH; it.y += it.vy * dt; var after = it.y + IH;
           if (before < PY + 40 && after >= PY + 40) {
             var half = (it.shot ? it.shot.offsetWidth : 200) / 2;
+            if (it.hitf != null) half = it.hitf < 0.4 ? 90 : half; // a card: only the packshot catches, not the name box
             if (Math.abs(shotX(it) - px) < PW / 2 - 20 + half) catchItem(it); else miss(it);
             if (it.state === "gone") { items.splice(i, 1); continue; }
             if (it.state === "in") { place(it); continue; }
