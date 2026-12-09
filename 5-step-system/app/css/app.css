@@ -967,3 +967,17 @@ body {
 /* quick 0.2 s crossfade so the old headline is gone before the new words pop in (was 0.7 s; 2026-12-09) */
 .ss .frame { transition: opacity .2s ease; }
 .ss .frame.out { opacity: 0; transition: opacity .2s ease; }
+
+/* Screensaver kinetic type, styled after Yael's reference video (2026-12-09): lead words small, bold and tight;
+   the key words big, in capitals, with a ZO Blue gradient (Dark Blue 2, ZO Blue, a light ZO Blue tint: no orange,
+   no pink); their letters come in spread out and pull together. Sizes per frame below (stage px). */
+.ss .ss-t { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -0.035em; color: #151515; }
+.ss .ss-t .blue { display: block; text-transform: uppercase; font-weight: 600; letter-spacing: -0.03em; line-height: .92; margin-top: .12em; font-size: var(--key, 1.5em); color: var(--step-blue); }
+.ss .ss-t .blue .wi { background: linear-gradient(100deg, #000B41 0%, #002C8E 45%, #4A66CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
+.ss .frame.on .blue .wi { animation: ssKinKey .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.12s + var(--d) * .12s); }
+@keyframes ssKinKey { 0% { opacity: 0; letter-spacing: .55em; } 30% { opacity: 1; } 100% { opacity: 1; letter-spacing: -0.03em; } }
+.ssf-a .ss-a-title { top: 1080px; font-size: 150px; line-height: 1.05; --key: 1.6em; }
+.ssf-d .ss-d { top: 930px !important; font-size: 130px; line-height: 1.08; --key: 1.65em; }
+.ss .ss-mid { top: 1000px; font-size: 150px; line-height: 1.05; --key: 2.3em; }
+.ssf-b .ss-big { font-size: 150px; line-height: 1.05; --key: 1.3em; }
+.ssf-b .ss-big .s { font-size: 1em; }

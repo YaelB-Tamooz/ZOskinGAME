@@ -15,10 +15,11 @@ window.ZO_CONTENT = {
   // Text: [text, style] pieces; "|" = line break. Images live in assets/attract/.
   // Copy review (2026-11-29): 5 frames. "|" = line break. Frames t (timer) and r (top 3) have their own visuals.
   attract: [
-    { id: "a", sub: "", title: "Test Your|ZO\u00ae Expertise" },
-    { id: "d", kicker: "", lines: [["Complete all|challenges in the|", ""], ["ZO Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
-    { id: "t", lines: [["Race against|the ", ""], ["clock", "blue"]] },
-    { id: "r", lines: [["Rank among|today\u2019s ", ""], ["top 3", "blue"]] },
+    // Kinetic type (Yael, 2026-12-09): lead words small and bold, the "blue" key words big, in capitals, with a ZO Blue gradient
+    { id: "a", sub: "", lines: [["Test your", ""], ["ZO\u00ae|Expertise", "blue"]] },
+    { id: "d", kicker: "", lines: [["Complete all|challenges in the", ""], ["ZO Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
+    { id: "t", lines: [["Race against the", ""], ["clock", "blue"]] },
+    { id: "r", lines: [["Rank among today\u2019s", ""], ["top 3", "blue"]] },
     { id: "b", lines: [["and win a", "s"], ["special|prize!", "blue"]] }
   ],
 

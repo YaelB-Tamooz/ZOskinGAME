@@ -168,7 +168,7 @@
       return lines.map(function (p) { return '<span class="' + p[1] + '">' + esc(p[0]).split("|").join("<br>") + "</span>"; }).join("");
     }
     var F = {
-      a: '<p class="ss-t ss-a-title">{title}</p><img class="ss-img" src="assets/attract/a-cream.png" alt="" style="left:0;top:1802px;width:2160px;height:1439px"><p class="ss-t ss-a-sub">{sub}</p>',
+      a: '<p class="ss-t ss-a-title">{lines}</p><img class="ss-img" src="assets/attract/a-cream.png" alt="" style="left:0;top:1802px;width:2160px;height:1439px"><p class="ss-t ss-a-sub">{sub}</p>',
       b: '<p class="ss-t ss-big" style="left:245px;top:1016px;width:1035px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/b-jar.png" alt="" style="left:0;top:1885px;width:608px;height:1334px">' +
          '<img class="ss-img" src="assets/attract/b-eye.png" alt="" style="left:1104px;top:931px;width:1056px;height:2288px">',
