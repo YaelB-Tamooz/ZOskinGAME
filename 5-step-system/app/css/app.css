@@ -1025,3 +1025,14 @@ body {
 .ss .frame.on.ssf-r .ssp2 .ssp-n, .ss .frame.on.ssf-r .ssp2 .ssp-s { animation-delay: 1.7s; }
 .ss .frame.on.ssf-r .ssp1 .ssp-n, .ss .frame.on.ssf-r .ssp1 .ssp-s { animation-delay: 1.85s; }
 @keyframes ssNameIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+/* Frame 2 (Yael, 2026-12-09): "Complete all challenges in the" word by word; when it is complete, ZO® slides in from
+   the left and PROTOCOL from the right, meeting in the middle; then the gel slides up. */
+.ss .frame.on.ssf-d .ss-t > span:not(.blue) .wi { animation-delay: calc(.1s + var(--d) * .15s); }
+.ss .frame.on.ssf-d .ss-t .blue .w:first-of-type .wi { animation: ssSlideL .65s cubic-bezier(.16,.85,.25,1) 1.05s both; }
+.ss .frame.on.ssf-d .ss-t .blue .w:last-of-type .wi { animation: ssSlideR .65s cubic-bezier(.16,.85,.25,1) 1.05s both; }
+@keyframes ssSlideL { from { opacity: 0; transform: translateX(-1400px); } to { opacity: 1; transform: none; } }
+@keyframes ssSlideR { from { opacity: 0; transform: translateX(1400px); } to { opacity: 1; transform: none; } }
+.ss .frame.on.ssf-d .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) 1.6s both; }
+/* TOP 3 ends 10% bigger (Yael, 2026-12-09; was 2.3em like CLOCK) */
+.ssf-r .ss-mid { --key: 2.53em; }

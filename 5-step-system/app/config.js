@@ -14,8 +14,8 @@ window.ZO_CONFIG = {
   attractFrameSeconds: 3,       // every screensaver frame 3 s (Yael, 2026-12-09; was 4 s)
   attractZoomInFrames: ["a", "r"], // frames whose key word starts giant and shrinks into place, then the lead words pop in (Yael, 2026-12-09)
   attractZoomFrames: [],        // frames whose key word zooms out through the screen at the end (tried on frame 1, 2026-12-09; not used)
-  attractPullOutFrames: ["d"],  // frames that start close on the key word and pull back to the whole sentence (Yael, 2026-12-09)
-  attractFrameSecondsById: { d: 3.5 }, // frame "Complete all challenges in the ZO PROTOCOL" a little longer for the pull-out
+  attractPullOutFrames: [],     // frames that start close on the key word and pull back to the whole sentence (tried on frame 2, 2026-12-09; replaced by the slide-in)
+  attractFrameSecondsById: {},  // a longer length for a single frame, for example { d: 3.5 }
   attractTimerFrameSeconds: 3,  // "Race against the clock" frame, same 3 s: the timer empties from 12 s, then the Time's up stamp (Yael, 2026-12-09)
   attractTimerStart: 12,        // the screensaver timer starts at 12 s (Yael, 2026-12-09)
   attractTimerDemoSeconds: 2,   // and empties smoothly to 0 in this time, as a fast demo
