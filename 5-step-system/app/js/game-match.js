@@ -42,7 +42,7 @@
     // Each concern and its product share a card colour (lavender, ZO Blue, silver, navy), so the match is easier.
     // A matched pair leaves two places; the next pair is dealt there in the same colour until all 6 are matched.
     var COLS = 4, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS), RG = 60;
-    var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(720, Math.floor((H - 90 - GRID_T - RG) / 2));
+    var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(540, Math.floor((H - 90 - GRID_T - RG) / 2));
     var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - (2 * CH + RG)) / 2));
     var score = 0, matched = 0, alive = true, busy = false, bonus = 0;
     var sel = []; // up to 2 cells
