@@ -775,8 +775,7 @@
       '<stop offset="0" stop-color="#000B41"/><stop offset=".55" stop-color="#002C8E"/><stop offset="1" stop-color="#4A66CF"/></linearGradient></defs>' +
       '<circle class="bw-track" cx="240" cy="240" r="' + R + '"/><circle class="bw-arc" cx="240" cy="240" r="' + R + '" style="--c:' + CIRC.toFixed(1) + ";--f:" + (CIRC * (1 - frac)).toFixed(1) + '"/>' +
       '<circle class="bw-dot" cx="240" cy="40" r="22"/></svg><div class="bw-in"><b class="num" data-pts>+0</b><span>' + esc(T.results.points || "points") + "</span></div></div>";
-    var tags = '<div class="btags"><span class="btag" style="--d:' + (t0 + 0.5) + 's"><b>' + nGot + " of " + all.length + "</b> products caught</span>" +
-      '<span class="btag" style="--d:' + (t0 + 0.7) + 's">Step <b>' + (S.step + 1) + "</b> of 5</span></div>";
+    var tags = '<div class="btags"><span class="btag" style="--d:' + (t0 + 0.5) + 's"><b>' + nGot + " of " + all.length + "</b> products caught</span></div>"; // the "Step 1 of 5" tag was removed (Yael, 2026-12-10)
     var scr = el(shell({ total: before,
       box: '<div class="reveal rbadges"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
       foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
