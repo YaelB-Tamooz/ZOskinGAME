@@ -1938,4 +1938,8 @@ body {
 .results3 .zcircles { scale: 1.2; }
 .results3 .zpill { scale: .85; }
 .rn-av.block .rn-face { animation: rnFaceHit2 .5s; }
+/* v2.33 (Yael 2026-12-10): the two pills closer together (gap 84 -> 30 px), podium and rows raised 70 px */
+.results3 .zp2 { top: 1148px; }
+.results3 .zpod { top: 1351px; }
+.results3 .zrows { top: 2378px; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
