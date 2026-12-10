@@ -652,7 +652,7 @@
   screens.game = function () {
     var st = T.steps[S.step], dur = gameSeconds() * 1000, left = dur, score = 0, last = performance.now(), spawnAcc = 0;
     var G = (window.ZO_GAMES || {})[st.id], mod = null;
-    S.got = null; // names the player caught or matched, for the summary highlight (Yael 2026-12-01)
+    S.got = null; S.stats = null; // names the player caught or matched, for the summary highlight (Yael 2026-12-01)
     var scr = el(shell({ exit: true,
       box: boxhead(goalPlain(st.line || st.goal), '<b data-ss>0</b> pts') + (G ? "" : '<span class="badge boxbadge">Game ' + (S.step + 1) + " · " + esc(st.game) + " · placeholder: tap blue +10, grey −5</span>"),
       foot: timerBar(gameSeconds(), 1) }));
@@ -687,12 +687,12 @@
         left -= dt;
         if (mod) {
           mod.tick(dt, dur - left);
-          if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; $("[data-ss]", scr).textContent = score; return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }
+          if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = score; return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }
           if (mod.score() !== score) { score = mod.score(); $("[data-ss]", scr).textContent = score; }
         }
         else { spawnAcc += dt; if (spawnAcc > 650) { spawnAcc = 0; spawn(); } }
         setTimer(scr, Math.max(0, Math.ceil(left / 1000)), left / dur, left <= 5000);
-        if (left <= 0) { if (mod) { mod.end(); score = mod.score(); S.got = mod.got ? mod.got() : null; $("[data-ss]", scr).textContent = score; } return timesUp(score); }
+        if (left <= 0) { if (mod) { mod.end(); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = score; } return timesUp(score); }
       }
       frame(tick);
     }
@@ -729,6 +729,13 @@
     // Step 1 summary, Yael's pick of idea A (2026-12-10): points wheel on the left, two tags stacked on its right,
     // then each category's products as badges that land one by one (caught first, then the missed ones dimmed). No journey strip.
     if (S.step === 0 && got && Object.keys(shots).length) return revealBadges(st, score, before, label, last, shots, got, gotFirst);
+    // Step 2 summary in the same design (Yael, 2026-12-10): the wheel fills to the coverage reached, the tags give the
+    // coverage and the time bonus, and the badges are the products applied (first), then any not used (dimmed).
+    if (S.step === 1 && got && Object.keys(shots).length) {
+      var cv = S.stats || { pct: 0, bonus: 0 };
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { frac: cv.pct / 100,
+        tags: ["<b>" + cv.pct + "%</b> skin covered"].concat(cv.bonus ? ["<b>+" + cv.bonus + "</b> time bonus"] : []) });
+    }
     var cats = st.reveal.map(function (c, ci) {
       if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + gotFirst(st.pairs || [], function (p) { return p.product; }).map(function (p, k) {
         return '<div class="prow' + hl(p.product) + '" style="animation-delay:' + (0.6 + k * 0.08) + 's"><span class="pc">' + esc(p.concern.toUpperCase()) + '</span><span class="pa">\u2192</span>' +
@@ -754,9 +761,10 @@
 
   // Step summary as badges (idea A, Yael 2026-12-10). Timeline: the wheel fills and the points count up together,
   // the two tags slide in, then the caught products land as badges one by one, then the missed ones fade in dimmed.
-  function revealBadges(st, score, before, label, last, shots, got, gotFirst) {
+  function revealBadges(st, score, before, label, last, shots, got, gotFirst, opt) {
+    opt = opt || {};
     var all = [].concat.apply([], st.reveal.map(function (c) { return c.items || []; }));
-    var nGot = all.filter(function (n) { return got.indexOf(n) >= 0; }).length, frac = all.length ? nGot / all.length : 0;
+    var nGot = all.filter(function (n) { return got.indexOf(n) >= 0; }).length, frac = opt.frac != null ? opt.frac : (all.length ? nGot / all.length : 0);
     var R = 200, CIRC = 2 * Math.PI * R, t0 = 0.35, ringDur = 1.4, gotAt = t0 + ringDur + 0.35, step = 0.32, k = 0, missAt;
     var order = [];
     st.reveal.forEach(function (c, ci) { gotFirst(c.items || [], function (n) { return n; }).forEach(function (n) { order.push({ c: ci, n: n, g: got.indexOf(n) >= 0 }); }); });
@@ -775,7 +783,9 @@
       '<stop offset="0" stop-color="#000B41"/><stop offset=".55" stop-color="#002C8E"/><stop offset="1" stop-color="#4A66CF"/></linearGradient></defs>' +
       '<circle class="bw-track" cx="240" cy="240" r="' + R + '"/><circle class="bw-arc" cx="240" cy="240" r="' + R + '" style="--c:' + CIRC.toFixed(1) + ";--f:" + (CIRC * (1 - frac)).toFixed(1) + '"/>' +
       '<circle class="bw-dot" cx="240" cy="40" r="22"/></svg><div class="bw-in"><b class="num" data-pts>+0</b><span>' + esc(T.results.points || "points") + "</span></div></div>";
-    var tags = '<div class="btags"><span class="btag" style="--d:' + (t0 + 0.5) + 's"><b>' + nGot + " of " + all.length + "</b> products caught</span></div>"; // the "Step 1 of 5" tag was removed (Yael, 2026-12-10)
+    var tags = '<div class="btags">' + (opt.tags || ["<b>" + nGot + " of " + all.length + "</b> products caught"]).map(function (t, j) {
+      return '<span class="btag" style="--d:' + (t0 + 0.5 + j * 0.25) + 's">' + t + "</span>";
+    }).join("") + "</div>"; // the "Step 1 of 5" tag was removed (Yael, 2026-12-10)
     var scr = el(shell({ total: before,
       box: '<div class="reveal rbadges"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
       foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
@@ -797,8 +807,9 @@
   // Preview menu only (2026-12-10): a sample of caught products so a summary opened from the menu shows caught and missed,
   // like after a real game (every 4th product of a group missed, so step 1 matches idea A: 7 of 9).
   function sampleGot(i) {
-    if ([0, 2, 4].indexOf(i) < 0) return null; // only games 1, 3 and 5 report what was caught or matched
     var st = T.steps[i], names = [];
+    if (i === 1) { S.stats = { pct: 100, bonus: 12 }; return (st.products || []).map(function (p) { return p.name; }); } // game 2: both products applied, full cover
+    if ([0, 2, 4].indexOf(i) < 0) return null; // games 1, 3 and 5 report what was caught or matched
     if (st.pairs && st.pairs.length) return st.pairs.filter(function (p, k) { return k % 3 !== 2; }).map(function (p) { return p.product; });
     (st.reveal || []).forEach(function (c) { (c.items || []).forEach(function (n, k) { if ((k + 1) % 4 !== 0 && !(c.items.length === 3 && k === 1)) names.push(n); }); });
     return st.products && st.products.length ? names : null;
@@ -991,7 +1002,7 @@
       closeOverlays();
       var tester = { username: "reviewer", email: "reviewer@test", country: "Other", test: true };
       if (m[2]) S = { player: tester, step: Math.max(0, Math.min(4, +m[2] - 1)), total: o.total || 0, scores: [], times: [], startedAt: Date.now() };
-      if (name === "reveal") { if (S) S.got = o.got || sampleGot(S.step); go("reveal", o.score != null ? o.score : 60); return true; }
+      if (name === "reveal") { if (S) { S.stats = o.stats || null; S.got = o.got || sampleGot(S.step); } go("reveal", o.score != null ? o.score : 60); return true; }
       if (name === "results" || name === "thanks") {
         S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
         var me = o.me || { username: "reviewer", score: 290, email: "reviewer@test", test: true };

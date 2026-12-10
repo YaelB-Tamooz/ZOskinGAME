@@ -209,7 +209,7 @@
     var W = area.clientWidth, H = area.clientHeight, HEAD = 270, CARD_H = 430;
     var SZ = Math.min(W - 210, H - 230 - HEAD - 50), X0 = (W - SZ) / 2, Y0 = H - 230 - SZ;
     var N = Math.round(SZ * RES), R = 210; // brush radius in stage px (bigger finger, Yael 2026-11-25)
-    var picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false;
+    var picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false, used = {};
     var grid = new Uint8Array(GRID * GRID), covered = 0;
 
     // layers: after (bottom), before (erased by the cream), cream sheen (fades), then the UI
@@ -232,7 +232,7 @@
       var c = mk("sk-card", '<div class="sk-pack">' + pack(p, i, "c" + i) + "</div><span>" + esc(pname(p)) + "</span>");
       c.addEventListener("pointerdown", function (e) {
         e.stopPropagation(); if (!alive || ctx.isPaused()) return;
-        pick(i); painting = true; last = null; placeTool(local(e)); tool.classList.add("on"); // the product is now in the finger
+        pick(i); used[pname(p)] = 1; painting = true; last = null; placeTool(local(e)); tool.classList.add("on"); // the product is now in the finger
       });
       cards.appendChild(c);
     });
@@ -313,6 +313,8 @@
       }
     }
 
-    return { tick: tick, end: end, score: function () { return pct + bonus; }, finished: function () { return full; } };
+    // got: the products the player applied; stats: coverage and time bonus, for the step 2 summary (Yael, 2026-12-10)
+    return { tick: tick, end: end, score: function () { return pct + bonus; }, finished: function () { return full; },
+      got: function () { return Object.keys(used); }, stats: function () { return { pct: full ? 100 : pct, bonus: bonus }; } };
   };
 })();
