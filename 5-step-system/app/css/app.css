@@ -1959,4 +1959,7 @@ body {
   border: 8px solid rgba(74,102,207,.55); box-shadow: 0 0 30px rgba(74,102,207,.45); animation: rnProdRing 1.6s ease-out infinite; }
 @keyframes rnProdRing { 0% { transform: scale(.35); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
 .rn-prod.in::after { display: none; }
+/* v2.41 (Yael 2026-12-10): game 5 threats 10% bigger (286 -> 315 px, label 66 -> 73 px) */
+.rn-th { width: 315px; height: 315px; }
+.rn-th b { font-size: 73px; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
