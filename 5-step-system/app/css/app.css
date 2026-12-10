@@ -1607,3 +1607,32 @@ body {
 .ssf-t .ss-stamp { font-size: 265px; animation: tagPopTilt .45s cubic-bezier(.2,1.5,.4,1) both, tagShakeTilt .5s ease-in-out .45s infinite; }
 @keyframes tagPopTilt { 0% { transform: rotate(-6deg) scale(2.2); opacity: 0; } 55% { transform: rotate(-6deg) scale(.9); opacity: 1; } 78% { transform: rotate(-6deg) scale(1.06); } 100% { transform: rotate(-6deg) scale(1); } }
 @keyframes tagShakeTilt { 0%, 100% { transform: rotate(-6deg) translateX(0); } 25% { transform: rotate(-8.5deg) translateX(-20px); } 75% { transform: rotate(-3.5deg) translateX(20px); } }
+
+/* Prize frame from Yael's Figma file (2026-12-10): bigger title further up and left, wider and shorter box,
+   the lid flies off to the LEFT and flips (bows hanging down), the jar comes out tilted 14.8 deg.
+   End positions match her SVG exactly; the confetti is unchanged. */
+.ssf-b .ss-big { left: 188px !important; top: 860px !important; --key: 1.905em; letter-spacing: 0; }
+.ssf-b .ss-big .blue, .ssf-b .ss-big .wi { letter-spacing: 0; }
+.ss .gift { left: 1499px; top: 2314px; }
+.ss .gift .gift-body { left: -470px; width: 940px; height: 467px; border-radius: 0 0 44px 44px / 0 0 33px 33px; }
+.ss .gift .gift-body::after { height: 33.36px; }
+.ss .gift .gift-body .rib { width: 207.7px; margin-left: -103.85px;
+  background: linear-gradient(90deg, #C3D5FF 0 24.05px, #3A55D6 24.05px 37.16px, #C3D5FF 37.16px 170.52px, #3A55D6 170.52px 183.63px, #C3D5FF 183.63px); }
+/* lid: 900 x 220 box shown at 980 wide when closed (scale), centred on the box top */
+.ss .gift .gift-lid { left: -450px; top: -219.8px; transform-origin: 50% 50%; scale: 1.0889; }
+.ss .gift .gift-out { left: -1000px; top: -1800px; width: 2000px; height: 2100px; }
+.ss .gift .gift-out img { left: 735.54px; top: 1017.73px; width: 795.74px; height: auto; transform-origin: 0 0; transform: rotate(14.8233deg); }
+.ss .frame.on .gift-lid { animation: giftDrop .7s cubic-bezier(.3,1.35,.5,1) .3s both, giftShake .9s ease-in-out 1s both, giftLidL .8s cubic-bezier(.15,.75,.3,1) 1.95s forwards, giftFloatLidL 3s ease-in-out 2.75s infinite; }
+.ss .frame.on .gift-out img { animation: giftRiseT .85s cubic-bezier(.25,1.4,.45,1) 2.05s both, giftFloatT 3s ease-in-out 2.9s infinite; }
+@keyframes giftLidL { from { transform: none; } to { transform: translate(-834.7px, -79px) rotate(-144.08deg) scale(.7237); } }
+@keyframes giftFloatLidL { 0%, 100% { transform: translate(-834.7px, -79px) rotate(-144.08deg) scale(.7237); } 50% { transform: translate(-834.7px, -114px) rotate(-140deg) scale(.7237); } }
+@keyframes giftRiseT { from { transform: translate(-80px, 800px) rotate(0deg); opacity: 0; } 12% { opacity: 1; } to { transform: rotate(14.8233deg); } }
+@keyframes giftFloatT { 0%, 100% { transform: rotate(14.8233deg); } 50% { transform: translateY(-36px) rotate(14.8233deg); } }
+.ssf-b .ss-big .s .wi { letter-spacing: .005em; }
+.ssf-b .ss-big .blue { margin-left: -33px; line-height: .906; margin-top: calc(.12em + 9px); }
+.ssf-b .ss-big .blue .wi { --trk: .0089em; }
+.ss .frame.on.ssf-b .ss-t .blue .wi { animation-name: ssKinKeyB; }
+@keyframes ssKinKeyB { 0% { opacity: 0; letter-spacing: .55em; } 30% { opacity: 1; } 100% { opacity: 1; letter-spacing: var(--trk, .0036em); } }
+/* Screensaver TIME'S UP tag: 20% smaller (212px) and lower, overlapping only the bottom 15% of the timer bar (Yael, 2026-12-10) */
+.ssf-t .ss-stamp { font-size: 212px; }
+.ssf-t .ss-cd { top: 1861px !important; }
