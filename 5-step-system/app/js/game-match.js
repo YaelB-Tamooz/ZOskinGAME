@@ -37,13 +37,13 @@
   window.ZO_GAMES.correct = function (ctx) {
     var area = ctx.area, pairs = shuffle(ctx.step.pairs), total = pairs.length;
     var W = area.clientWidth, H = area.clientHeight;
-    var PAD = 105, GAP = 50, BAR_T = 350, SLOT_W = 400, SLOT_H = 290;
+    var PAD = 105, GAP = 50, BAR_T = 424, SLOT_W = 292, SLOT_H = 426; // match places as portrait cards (Yael's Figma, 2026-12-10)
     // Colour pairs (Yael, 2026-12-09): always 4 concerns in one row on top and 4 products in one row below.
     // Each concern and its product share a card colour (lavender, ZO Blue, silver, navy), so the match is easier.
     // A matched pair leaves two places; the next pair is dealt there in the same colour until all 6 are matched.
     var COLS = 4, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS), RG = 60;
     var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(540, Math.floor((H - 90 - GRID_T - RG) / 2));
-    var gridTop = GRID_T + Math.max(0, Math.floor((H - 90 - GRID_T - (2 * CH + RG)) / 2));
+    var gridTop = BAR_T + SLOT_H + 179; // Yael's Figma (2026-12-10): concern row top 179 px under the match places
     var score = 0, matched = 0, alive = true, busy = false, bonus = 0;
     var sel = []; // up to 2 cells
     var queue = pairs.slice();

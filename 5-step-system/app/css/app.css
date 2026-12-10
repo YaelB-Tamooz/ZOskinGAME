@@ -1703,3 +1703,16 @@ body {
 /* v2.01 minigame 3: no shadow under or around the products (Yael, 2026-12-10) */
 .gbox .mt-card.p .mt-pk::after, .mt-card .mt-pk::after { display: none !important; }
 .mt-pk img, .mt-pk svg { filter: none !important; }
+/* v2.02 minigame 3 from Yael's Figma (2026-12-10): the two match places are portrait cards (292 x 426), a solid ZO Blue
+   cross between them, the Matches counter without its blue box (ZO Blue text with a soft blue glow), cards 103 px lower */
+.gbox .mt-bar { gap: 0; }
+.gbox .mt-slot { width: 292px; flex: none; border: 4px dashed rgba(0,44,142,.35); border-radius: 30px; }
+.gbox .mt-plus { flex: none; position: relative; width: 41px; height: 41px; margin: 24px 28px 0 37px; font-size: 0; opacity: 1; }
+.gbox .mt-plus::before, .gbox .mt-plus::after { content: ""; position: absolute; background: #002C8E; }
+.gbox .mt-plus::before { left: 17px; top: 0; width: 7px; height: 41px; }
+.gbox .mt-plus::after { left: 0; top: 17px; width: 41px; height: 7px; }
+.gbox .mt-count { margin-left: 154px; width: auto; height: auto; align-items: flex-start; background: none; color: #002C8E; border-radius: 0;
+  text-shadow: 0 4px 39px rgba(10,15,158,.2); }
+.gbox .mt-count .k { opacity: .8; }
+.gbox .mt-count .k { transform: translate(-4px, 9px); }
+.gbox .mt-count b { font-size: 130px; transform: translateY(37px); }
