@@ -886,9 +886,11 @@
       b.splice(idx, 0, me);
     }
     var rank = idx + 1, R = T.results;
-    b = padBoard(b, Math.max(8, idx + 2)); // placeholders fill the podium and the 5 rows (Yael, 2026-12-09)
-    // 5 rows after the podium: 3 players above the player and 1 below (her design shows 04 to 08 with 07 highlighted)
-    var from = Math.max(3, Math.min(idx - 3, b.length - 5)), rows = "", n = 0, meRow = -1;
+    b = padBoard(b, 5); // placeholders fill the podium and the rows when the board is still short (Yael, 2026-12-09)
+    // 5 rows centred on the player (Yael, 2026-12-10): 2 above, the player highlighted, 2 below (67th: 65 66 [67] 68 69).
+    // At the top or bottom of the board the window shifts so it still shows 5 rows with the player in it; a player in
+    // the top 3 is highlighted in these rows (01, 02 or 03), never on the podium.
+    var from = Math.max(0, Math.min(idx - 2, b.length - 5)), rows = "", n = 0, meRow = -1;
     for (var i = from; i < Math.min(b.length, from + 5); i++, n++) {
       if (i === idx) meRow = n;
       rows += '<div class="zrow' + (i === idx ? " me" : "") + (b[i].ph ? " ph" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
@@ -903,17 +905,17 @@
     var tl = 0, titleHtml = esc(R.title).split(" ").map(function (w) {
       return '<span class="zw">' + w.split("").map(function (ch) { return '<i style="--j:' + (tl++) + '">' + ch + "</i>"; }).join("") + "</span>";
     }).join(" ");
-    var scr = el('<div class="screen results3' + (idx >= 0 && idx < 3 ? " ontop" : "") + '">' +
+    var scr = el('<div class="screen results3' + "" + '">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<div class="zcircles">' + circles + "</div>" +
       '<h1 class="ztitle zt2" aria-label="' + esc(R.title) + '">' + titleHtml + "</h1>" +
       '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
       '<div class="zpill zp2"><span>' + esc(R.ranked) + " <b>" + ordinal(rank) + " " + esc(R.place) + "</b> " + esc(R.onBoard) + "</span></div>" +
-      zoPodium(b.slice(0, 3), idx) +
+      zoPodium(b.slice(0, 3), -1) /* podium names never highlighted (Yael, 2026-12-10) */ +
       '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div></div>");
     stage.appendChild(scr);
-    var c = $("[data-count]", scr), t0 = performance.now() + 1700; // counts once its pill is in (v2.17)
-    function count(now) { var k = Math.max(0, Math.min(1, (now - t0) / 1200)); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
+    var c = $("[data-count]", scr), t0 = performance.now() + 3200; // counts once its pill is in (v2.17; slower timeline v2.19)
+    function count(now) { var k = Math.max(0, Math.min(1, (now - t0) / 1800)); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
     frame(count);
     // The Thank you screen was removed (copy review 2026-11-29): results go straight back to the screensaver.
     scr.addEventListener("click", function () { go("attract"); });
