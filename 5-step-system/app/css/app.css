@@ -1942,4 +1942,7 @@ body {
 .results3 .zp2 { top: 1148px; }
 .results3 .zpod { top: 1351px; }
 .results3 .zrows { top: 2378px; }
+/* v2.34 (Yael 2026-12-10): the game 5 catch glow on the road is much softer: peak 30% instead of 100%, gentle ease in and out */
+.rn-roadwrap.flash path.fb { animation: rnRoadFlashSoft 1.2s ease-in-out; }
+@keyframes rnRoadFlashSoft { 0% { opacity: 0; } 30% { opacity: .3; } 100% { opacity: 0; } }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
