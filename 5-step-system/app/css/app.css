@@ -1774,3 +1774,6 @@ body {
 .mt-demo2 { width: 830px; }
 .mt-d2in { width: 1258px; }
 .mt-d2in .mt-bar { width: 1258px; }
+/* v2.08 (Yael, 2026-12-10): instruction 3 demo with its 3 cards in one line */
+.mt-demo2 { height: 756px; }
+.mt-d2in { height: 1145px; }

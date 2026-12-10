@@ -42,16 +42,16 @@
   }
 
   // Instruction screen (Yael, 2026-12-10): a scaled copy of the real game board (match places, cross, Matches counter,
-  // since v2.07 only 3 cards: 1 concern over 2 products). A large finger taps a concern, it flies
+  // since v2.08 only 3 cards in one line: the concern and 2 products). A large finger taps a concern, it flies
   // into the first place, then taps its product, which flies into the second; they merge with the same confetti as
   // the game, the counter goes to 1/6, the pair flies to the counter, and the loop starts again.
   var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.66 };
   window.ZO_HINTS.correct = function (st) {
-    // 3 cards in total (Yael, 2026-12-10): 1 concern centred on top, its product and 1 other product below
-    var ps = st.pairs || [], IW = 1258, L2 = (IW - 2 * D.cw - D.gap) / 2, yP = D.top + D.ch + D.rg;
-    var cards = '<div class="mt-card c tone0" data-c="0" style="left:' + (IW - D.cw) / 2 + "px;top:" + D.top + 'px">' + cardHtml("c", ps[0]) + "</div>" +
-      '<div class="mt-card p tone1" style="left:' + L2 + "px;top:" + yP + 'px">' + cardHtml("p", ps[1]) + "</div>" +
-      '<div class="mt-card p tone0" data-p="0" style="left:' + (L2 + D.cw + D.gap) + "px;top:" + yP + 'px">' + cardHtml("p", ps[0]) + "</div>";
+    // 3 cards in one line (Yael, 2026-12-10): the concern, another product, then its own product
+    var ps = st.pairs || [], cx = function (k) { return k * (D.cw + D.gap); };
+    var cards = '<div class="mt-card c tone0" data-c="0" style="left:' + cx(0) + "px;top:" + D.top + 'px">' + cardHtml("c", ps[0]) + "</div>" +
+      '<div class="mt-card p tone1" style="left:' + cx(1) + "px;top:" + D.top + 'px">' + cardHtml("p", ps[1]) + "</div>" +
+      '<div class="mt-card p tone0" data-p="0" style="left:' + cx(2) + "px;top:" + D.top + 'px">' + cardHtml("p", ps[0]) + "</div>";
     setTimeout(startMtDemo, 0);
     return '<div class="mt-hint"><div class="mt-demo2" data-mtdemo><div class="mt-d2in">' +
       '<div class="mt-bar"><div class="mt-slot"></div><span class="mt-plus">+</span><div class="mt-slot"></div>' +
