@@ -170,6 +170,13 @@
       ctx.later(function () { it.el.remove(); }, 400);
     }
 
+    // No empty start (Yael 2026-12-10): 2 threats are already on the road when the game starts, in the side lanes
+    // (the player starts in the middle), one about halfway down and one just past the horizon.
+    [[0.42, 0], [0.18, 2]].forEach(function (s, n) {
+      var ln = Math.random() < 0.5 ? s[1] : 2 - s[1]; if (n === 1) ln = 2 - lastLane;
+      spawn(0, ln); lastLane = ln; var it = items[items.length - 1]; it.z = s[0]; place(it);
+    });
+
     function tick(dt, elapsed) {
       if (!alive) return;
       spawnAcc += dt;
