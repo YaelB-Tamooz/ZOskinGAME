@@ -6,7 +6,7 @@
    - Protect products (packshots): catch them, +10, and the glow grows one size (up to the full 3).
    - Solar threats (navy circles UVB, UVA, IR-A, HEV): while the skin glows, the glow takes the hit and shrinks one
      size and the skin shakes (no word, no points lost; the "Blocked!" text was removed, Yael 2026-12-10); with no glow left, the skin flashes red, −5 (never below 0).
-   Since v2.40 (Yael 2026-12-10) about 1 spawn in 3 is a full row: 2 threats and 1 product across all 3 lanes.
+   Since v2.40 (Yael 2026-12-10) about 1 spawn in 3 fills all 3 lanes: 2 threats and 1 product, entering at random moments (never in a perfect line).
    When time runs out, +10 for each glow size left. */
 (function () {
   "use strict";
@@ -191,8 +191,15 @@
         // second threat in another lane more often (40%, was 30%) after the first quarter
         if (elapsed > 2000 && products.length && Math.random() < 0.35) {
           var ls = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
-          spawn(elapsed, ls[0], true); spawn(elapsed, ls[1]); spawn(elapsed, ls[2]); lastLane = ls[0]; lastKind = ("p" + lastKind).slice(0, 4);
-          spawnAcc = -250; // a little more room after a full row
+          // staggered at random (Yael 2026-12-10: never 3 in a perfect line): the 3 objects enter in a random order,
+          // each 0.2 to 0.6 s after the previous one, so every lane is busy but they arrive at different moments
+          var kinds = [true, false, false].sort(function () { return Math.random() - 0.5; }), wait = 0;
+          ls.forEach(function (ln, k) {
+            var go = function () { if (alive) spawn(elapsed, ln, kinds[k]); };
+            if (k === 0) go(); else { wait += 200 + Math.random() * 400; ctx.later(go, wait); }
+          });
+          lastLane = ls[2]; lastKind = ("p" + lastKind).slice(0, 4);
+          spawnAcc = -500; // more room after a busy row
         } else {
           spawn(elapsed);
           if (elapsed > dur / 4 && Math.random() < 0.4) spawn(elapsed, (lastLane + 1 + Math.floor(Math.random() * 2)) % 3);
