@@ -316,13 +316,13 @@
         (function count() {
           if (!f.classList.contains("on")) return;
           var left = Math.max(0, from * (1 - (performance.now() - t0) / run));
-          $$("[data-tn]", f).forEach(function (e) { e.textContent = String(Math.ceil(left)).padStart(2, "0"); });
+          tickNum(f, String(Math.ceil(left)).padStart(2, "0"));
           if (left > 0) requestAnimationFrame(count); else f.classList.add("tzero"); // ends on a blue 00 (Yael, 2026-12-09)
         })();
       }, 150 * k);
       later(function () {
         if (!f.classList.contains("on")) return;
-        cd.innerHTML = '<div class="stamp ss-stamp">' + esc(T.game.timesUp) + "</div>"; slow(cd);
+        cd.innerHTML = '<div class="stamp ss-stamp" data-t="' + esc(T.game.timesUp) + '">' + esc(T.game.timesUp) + "</div>"; slow(cd);
       }, (150 + 100) * k + run);
     }
     // All screensaver text animations run at attractTextSpeed (Yael, 2026-12-09: slower, 1.5x longer): every CSS animation
@@ -590,9 +590,18 @@
     var n = String(secs).padStart(2, "0");
     return '<div class="timer" data-timer><span class="tnum" data-tn>' + n + '</span><div class="fill" data-fill style="width:' + (frac * 100) + '%"><span class="tnum" data-tn>' + n + "</span></div></div>";
   }
+  // Timer number: on 3, 2 and 1 it beats (grows and shrinks) to add intensity as time runs out (Yael, 2026-12-10)
+  function tickNum(scope, n) {
+    $$("[data-tn]", scope).forEach(function (e) {
+      if (e.textContent === n) return;
+      e.textContent = n;
+      e.classList.remove("beat");
+      if (n === "03" || n === "02" || n === "01") { void e.offsetWidth; e.classList.add("beat"); }
+    });
+  }
   function setTimer(scr, secs, frac, warn) {
     var n = String(secs).padStart(2, "0");
-    $$("[data-tn]", scr).forEach(function (e) { e.textContent = n; });
+    tickNum(scr, n);
     $("[data-fill]", scr).style.width = Math.max(0, frac * 100) + "%";
     $("[data-timer]", scr).classList.toggle("warn", warn);
   }
@@ -693,7 +702,7 @@
   function timesUp(score, msg) {
     current = "timesup"; clearTimers();
     $$(".target").forEach(function (t) { t.style.pointerEvents = "none"; });
-    var o = el('<div class="overlay"><div class="stamp">' + esc(msg || T.game.timesUp) + "</div></div>");
+    var o = el('<div class="overlay"><div class="stamp" data-t="' + esc(msg || T.game.timesUp) + '">' + esc(msg || T.game.timesUp) + "</div></div>"); // data-t feeds the outline layers of the game tag (2026-12-10)
     $("[data-box]").appendChild(o);
     S.scores.push(score); S.times.push(Date.now() - S.stepStart);
     later(function () { go("reveal", score); }, C.timesUpMs);
