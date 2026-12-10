@@ -1698,3 +1698,5 @@ body {
 /* Points wheel: ring 20% thinner again (Yael, 2026-12-10; was 26), dot scaled to match */
 .bwheel .bw-track, .bwheel .bw-arc { stroke-width: 21; }
 .bwheel .bw-dot { r: 12px; stroke-width: 5; }
+/* v1.97 instruction 2 demo: cream layer of soft overlapping dabs (Yael's reference, 2026-12-10) */
+.sk-mini .sk-c2 { pointer-events: none; }

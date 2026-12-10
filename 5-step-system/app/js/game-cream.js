@@ -98,15 +98,15 @@
   window.ZO_HINTS.strength = function (st) {
     setTimeout(startDemo, 0); // the hint HTML is in the page on the next tick
     return '<div class="sk-hint"><div class="sk-mini" data-skdemo>' +
-      '<canvas class="sk-c0"></canvas><canvas class="sk-c1"></canvas>' +
+      '<canvas class="sk-c0"></canvas><canvas class="sk-c1"></canvas><canvas class="sk-c2"></canvas>' +
       '<div class="sk-demo">' + pack((st.products || [])[0], 0, "h0") + '</div><div class="sk-finger"></div><span class="sk-pct">Coverage: 0%</span></div>' +
       '<p class="sk-cap">' + esc(st.hint) + "</p></div>";
   };
   function startDemo() {
     var box = document.querySelector("[data-skdemo]"); if (!box) return;
     var cs = box.querySelectorAll("canvas"), W = DEMO.w, H = DEMO.h, R = DEMO.r;
-    cs[0].width = cs[1].width = W; cs[0].height = cs[1].height = H;
-    var ga = cs[0].getContext("2d"), gb = cs[1].getContext("2d");
+    cs[0].width = cs[1].width = cs[2].width = W; cs[0].height = cs[1].height = cs[2].height = H;
+    var ga = cs[0].getContext("2d"), gb = cs[1].getContext("2d"), gc = cs[2].getContext("2d");
     var finger = box.querySelector(".sk-finger"), prod = box.querySelector(".sk-demo"), pill = box.querySelector(".sk-pct");
     function img(k, rough) { return ready(PRE[k]) ? PRE[k] : placeholder(600, rough); }
     function cover(g, im) { // draw like background-size: cover
@@ -148,13 +148,24 @@
     var G = 20, grid, covered, i, t0, PAUSE = 2200, SPEED = 0.62; // path points per 16 ms: about 30% slower than before (Yael, 2026-12-10)
     function reset() {
       ga.globalCompositeOperation = gb.globalCompositeOperation = "source-over";
-      ga.clearRect(0, 0, W, H); gb.clearRect(0, 0, W, H);
+      ga.clearRect(0, 0, W, H); gb.clearRect(0, 0, W, H); gc.clearRect(0, 0, W, H); travel = 1e9;
       cover(ga, img("after", false)); cover(gb, img("before", true));
       grid = new Uint8Array(G * G); covered = 0; i = 0; t0 = 0; pill.textContent = "Coverage: 0%";
       finger.classList.remove("on"); prod.classList.remove("on");
       cs[1].style.transition = "none"; cs[1].style.opacity = "1";
     }
+    // cream (Yael's reference, 2026-12-10): soft, translucent round dabs that overlap and build up a pale layer,
+    // each with a slightly brighter rim, laid every DAB px along the stroke
+    var travel = 1e9, lx = 0, ly = 0, DAB = R * 0.42;
+    function dab(x, y) {
+      var rr = R * (1.02 + Math.random() * 0.12), gr = gc.createRadialGradient(x, y, rr * 0.2, x, y, rr);
+      gr.addColorStop(0, "rgba(255,247,242,.16)"); gr.addColorStop(0.82, "rgba(255,244,238,.2)");
+      gr.addColorStop(0.95, "rgba(255,250,247,.28)"); gr.addColorStop(1, "rgba(255,250,247,0)");
+      gc.fillStyle = gr; gc.beginPath(); gc.arc(x, y, rr, 0, Math.PI * 2); gc.fill();
+    }
     function stamp(x, y) {
+      travel += Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)); lx = x; ly = y;
+      if (travel >= DAB) { travel = 0; dab(x, y); }
       gb.globalCompositeOperation = "destination-out"; gb.fillStyle = "#000";
       gb.beginPath(); gb.arc(x, y, R, 0, Math.PI * 2); gb.fill();
       var cw = W / G, ch = H / G;
