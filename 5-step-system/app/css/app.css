@@ -1851,4 +1851,8 @@ body {
 .zt2 i { font-style: normal; display: inline-block; animation: zLetter .45s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--j) * .08s) both; }
 @keyframes zLetter { from { transform: translateY(70px); opacity: 0; filter: blur(6px); } to { transform: none; opacity: 1; filter: none; } }
 .results3 .zp1 { animation-delay: 1.6s; } .results3 .zp2 { animation-delay: 1.75s; }
+/* v2.18 (Yael, 2026-12-10): the step 4 demo finger looks like the step 5 one: a white touch dot with a soft outer
+   disc, a ZO Blue ring and a drop shadow (was a flat circle with a blue border). Same size and path as before. */
+.sh-dfinger { border: none; background: radial-gradient(circle, rgba(255,255,255,.75) 0 38%, rgba(255,255,255,.25) 39% 100%);
+  box-shadow: 0 0 0 6px rgba(0,44,142,.55), 0 8px 24px rgba(0,0,0,.25); z-index: 30; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
