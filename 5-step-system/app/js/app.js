@@ -41,9 +41,15 @@
   function clearTimers() { timers.forEach(function (id) { clearTimeout(id); clearInterval(id); }); rafs.forEach(cancelAnimationFrame); timers = []; rafs = []; }
 
   /* ---------- storage (local only, survives restarts) ---------- */
+  // v2.16 (2026-12-10): a copy in memory as well, so when the browser blocks or loses storage (shared preview pages,
+  // private windows, a full disk) the session still counts and the player still finds themself on the leaderboard.
+  var mem = {};
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem("zo5." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem("zo5." + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
+    get: function (k, d) {
+      if (Object.prototype.hasOwnProperty.call(mem, k)) return JSON.parse(mem[k]);
+      try { var v = localStorage.getItem("zo5." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+    },
+    set: function (k, v) { mem[k] = JSON.stringify(v); try { localStorage.setItem("zo5." + k, mem[k]); } catch (e) { /* storage full or blocked: memory copy kept */ } }
   };
   function fast() { return store.get("fast", false); }
 
@@ -874,6 +880,11 @@
     // Review only (Yael, 2026-12-09): opened from the preview test menu, the tester is not on the board, so put a demo
     // player at rank 07 so the position animation plays as in her design (rows 04 to 08, row 07 lights up in ZO Blue).
     if (idx < 0 && me.test) { b = padBoard(b, 6).slice(0, 6); b.push({ ph: true, email: key, username: "Example Name", score: me.score }); idx = 6; }
+    // The player is always on their own results (v2.16): if their session is missing from the board, put it in by score.
+    if (idx < 0) {
+      idx = b.filter(function (s) { return s.score >= me.score; }).length;
+      b.splice(idx, 0, me);
+    }
     var rank = idx + 1, R = T.results;
     b = padBoard(b, Math.max(8, idx + 2)); // placeholders fill the podium and the 5 rows (Yael, 2026-12-09)
     // 5 rows after the podium: 3 players above the player and 1 below (her design shows 04 to 08 with 07 highlighted)
@@ -1008,7 +1019,7 @@
       if (a === "reset" || a === "wipe") {
         if (armed !== a) { armed = a; msg.textContent = "Tap the same button again to confirm."; return; }
         if (a === "reset") { store.set("resetAt", Date.now()); msg.textContent = "Leaderboard reset. Player data is kept."; }
-        else { ["sessions", "leads", "resetAt"].forEach(function (k) { try { localStorage.removeItem("zo5." + k); } catch (x) { /* ignore */ } }); sessions = []; leads = {}; msg.textContent = "All data deleted."; }
+        else { ["sessions", "leads", "resetAt"].forEach(function (k) { delete mem[k]; try { localStorage.removeItem("zo5." + k); } catch (x) { /* ignore */ } }); sessions = []; leads = {}; msg.textContent = "All data deleted."; }
       }
       armed = "";
     });
