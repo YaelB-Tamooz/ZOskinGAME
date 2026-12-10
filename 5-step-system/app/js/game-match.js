@@ -24,15 +24,76 @@
     return '<div class="mt-pk">' + (p.img ? '<img src="' + p.img + '" alt="">' : PH) + '</div><span class="mt-pn">' + esc(p.product) + "</span>";
   }
 
-  // Instruction screen: a finger taps a concern, then its product; both fly up and merge with a check.
+  // Match celebration (Yael, 2026-12-10): about 30 small pieces in ZO colours burst from (cx, cy) in parent,
+  // drift out, fall a little and fade in about 1.2 s; a few four-point sparkles twinkle around. Used by the game and its demo.
+  var CONF = ["#002C8E", "#000B41", "#C3D5FF", "#E3E3E3", "#4A66CF"];
+  function burstAt(parent, cx, cy, later) {
+    var box = document.createElement("div"); box.className = "mt-burst"; box.style.left = cx + "px"; box.style.top = cy + "px";
+    for (var i = 0; i < 30; i++) {
+      var a = Math.random() * Math.PI * 2, d = 280 + Math.random() * 340, sp = i < 8;
+      var el = document.createElement("i"); el.className = sp ? "sp" : "cf";
+      el.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(0) + "px;--dy:" + (Math.sin(a) * d * 0.8 - 60).toFixed(0) + "px;--r:" +
+        (Math.random() * 720 - 360).toFixed(0) + "deg;--d:" + (Math.random() * 0.12).toFixed(2) + "s;--s:" + (0.7 + Math.random() * 0.6).toFixed(2) +
+        (sp ? "" : ";background:" + CONF[i % CONF.length]);
+      box.appendChild(el);
+    }
+    parent.appendChild(box);
+    (later || setTimeout)(function () { box.remove(); }, 1500);
+  }
+
+  // Instruction screen (Yael, 2026-12-10): a scaled copy of the real game board (match places, cross, Matches counter,
+  // 4 concern cards over 4 products, never a product under its own concern). A large finger taps a concern, it flies
+  // into the first place, then taps its product, which flies into the second; they merge with the same confetti as
+  // the game, the counter goes to 1/6, the pair flies to the counter, and the loop starts again.
+  var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.66 };
   window.ZO_HINTS.correct = function (st) {
-    var p = st.pairs[0];
-    return '<div class="mt-hint"><div class="mt-demo"><div class="mt-dslot" style="left:430px"></div><div class="mt-dslot" style="left:780px"></div>' +
-      '<div class="mt-card c tone1 d1">' + cardHtml("c", p) + "</div>" +
-      '<div class="mt-card p tone1 d2">' + cardHtml("p", p) + "</div>" +
-      '<div class="mt-ok">✓</div><div class="mt-finger"></div></div>' +
+    var ps = (st.pairs || []).slice(0, 4), prodCol = [2, 0, 3, 1]; // product of concern k sits in column prodCol[k]
+    var cards = ps.map(function (p, k) {
+      return '<div class="mt-card c tone' + k + '" data-c="' + k + '" style="left:' + k * (D.cw + D.gap) + "px;top:" + D.top + 'px">' + cardHtml("c", p) + "</div>" +
+        '<div class="mt-card p tone' + k + '" data-p="' + k + '" style="left:' + prodCol[k] * (D.cw + D.gap) + "px;top:" + (D.top + D.ch + D.rg) + 'px">' + cardHtml("p", p) + "</div>";
+    }).join("");
+    setTimeout(startMtDemo, 0);
+    return '<div class="mt-hint"><div class="mt-demo2" data-mtdemo><div class="mt-d2in">' +
+      '<div class="mt-bar"><div class="mt-slot"></div><span class="mt-plus">+</span><div class="mt-slot"></div>' +
+      '<div class="mt-count"><span class="k">Matches</span><b class="num"><i data-dm>0</i>/' + (st.pairs || []).length + "</b></div></div>" +
+      cards + '<div class="mt-dfinger"></div></div></div>' +
       '<p class="mt-cap">' + esc(st.hint) + "</p></div>";
   };
+  function startMtDemo() {
+    var box = document.querySelector("[data-mtdemo]"); if (!box) return;
+    var lay = box.firstChild, fin = lay.querySelector(".mt-dfinger"), cnt = lay.querySelector("[data-dm]"), cbox = lay.querySelector(".mt-count");
+    var c = lay.querySelector('[data-c="0"]'), p = lay.querySelector('[data-p="0"]'), ghosts = [], timers = [];
+    function at(ms, f) { timers.push(setTimeout(function () { if (box.isConnected) f(); }, ms)); }
+    function centre(el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight * 0.45 }; }
+    function point(el, show) { var q = centre(el); fin.style.left = q.x + "px"; fin.style.top = q.y + "px"; if (show != null) fin.classList.toggle("on", show); }
+    function tap() { fin.classList.remove("tap"); void fin.offsetWidth; fin.classList.add("tap"); }
+    function fly(card, slotX) {
+      var g = card.cloneNode(true); g.removeAttribute("data-c"); g.removeAttribute("data-p"); g.classList.add("ghost");
+      lay.appendChild(g); void g.offsetWidth; card.classList.add("sel");
+      var sc = Math.min(D.sw / D.cw, D.sh / D.ch);
+      g.style.transform = "translate(" + (slotX + (D.sw - D.cw * sc) / 2 - card.offsetLeft) + "px," + ((D.sh - D.ch * sc) / 2 - card.offsetTop) + "px) scale(" + sc + ")";
+      ghosts.push(g);
+    }
+    function run() {
+      ghosts.forEach(function (g) { g.remove(); }); ghosts = []; c.classList.remove("sel"); p.classList.remove("sel"); cnt.textContent = "0";
+      fin.style.transition = "none"; point(c, false); void fin.offsetWidth; fin.style.transition = "";
+      at(300, function () { fin.classList.add("on"); });
+      at(900, function () { tap(); fly(c, 0); });
+      at(1500, function () { point(p); });
+      at(2300, function () { tap(); fly(p, D.s2); });
+      at(2750, function () {
+        ghosts.forEach(function (g) { g.classList.add("merge"); });
+        burstAt(lay, (D.s2 + D.sw) / 2, D.sh / 2);
+        fin.classList.remove("on");
+      });
+      at(3350, function () {
+        cnt.textContent = "1"; cbox.classList.remove("bump"); void cbox.offsetWidth; cbox.classList.add("bump");
+        ghosts.forEach(function (g) { g.classList.add("gone"); g.style.transform = "translate(" + (cbox.offsetLeft + 40 - g.offsetLeft) + "px," + (cbox.offsetTop + 60 - g.offsetTop) + "px) scale(.12)"; });
+      });
+      at(4900, run);
+    }
+    run();
+  }
 
   window.ZO_GAMES.correct = function (ctx) {
     var area = ctx.area, pairs = shuffle(ctx.step.pairs), total = pairs.length;
@@ -169,22 +230,9 @@
       }
     }
 
-    // Match celebration (Yael, 2026-12-10): about 30 small pieces in ZO colours burst from between the two places,
-    // drift out, fall a little and fade in about 1.2 s; a few four-point sparkles twinkle around the pair.
-    var CONF = ["#002C8E", "#000B41", "#C3D5FF", "#E3E3E3", "#4A66CF"];
-    function sparkle() {
-      var r0 = slotRect(0), r1 = slotRect(1), cx = (r0.x + r1.x + r1.w) / 2, cy = r0.y + r0.h / 2;
-      var box = mk("mt-burst"); box.style.left = cx + "px"; box.style.top = cy + "px";
-      for (var i = 0; i < 30; i++) {
-        var a = Math.random() * Math.PI * 2, d = 280 + Math.random() * 340, sp = i < 8;
-        var el = document.createElement("i"); el.className = sp ? "sp" : "cf";
-        el.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(0) + "px;--dy:" + (Math.sin(a) * d * 0.8 - 60).toFixed(0) + "px;--r:" +
-          (Math.random() * 720 - 360).toFixed(0) + "deg;--d:" + (Math.random() * 0.12).toFixed(2) + "s;--s:" + (0.7 + Math.random() * 0.6).toFixed(2) +
-          (sp ? "" : ";background:" + CONF[i % CONF.length]);
-        box.appendChild(el);
-      }
-      area.appendChild(box);
-      ctx.later(function () { box.remove(); }, 1500);
+    function sparkle() { // the match celebration, from between the two places
+      var r0 = slotRect(0), r1 = slotRect(1);
+      burstAt(area, (r0.x + r1.x + r1.w) / 2, r0.y + r0.h / 2, ctx.later);
     }
 
     function tick() {}

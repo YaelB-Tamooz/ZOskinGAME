@@ -1740,3 +1740,17 @@ body {
 .rbadges.bpairs .badge2 { height: 440px; }
 .badge2 .bsub { font-style: normal; font-family: var(--mono); font-size: 28px; letter-spacing: .02em; text-transform: uppercase; color: #4A66CF; text-align: center; line-height: 1.2; margin-bottom: 4px; }
 .badge2.miss .bsub { color: #B5B5B5; }
+/* v2.05 instruction 3 demo = a scaled copy of the real board (Yael, 2026-12-10): 1694 x 1745 layout at 66% */
+.mt-demo2 { position: relative; width: 1118px; height: 1152px; }
+.mt-d2in { position: absolute; left: 0; top: 0; width: 1694px; height: 1745px; transform: scale(.66); transform-origin: 0 0; }
+.mt-d2in .mt-bar { left: 0; top: 0; width: 1694px; height: 426px; }
+.mt-d2in .mt-card { width: 386px; height: 540px; cursor: default; }
+.mt-d2in .mt-card.c { border-radius: 40px; align-items: flex-start; justify-content: flex-start; text-align: left; padding: 56px 26px; }
+.mt-d2in .mt-card.c .mt-cn { display: block; width: 100%; font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: .005em; }
+.mt-d2in .mt-card.p { border-radius: 40px; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: center; padding: 46px 26px 0; overflow: hidden; }
+.mt-dfinger { position: absolute; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; z-index: 8; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.85) 0 38%, rgba(255,255,255,.3) 39% 100%); box-shadow: 0 0 0 9px rgba(0,44,142,.55), 0 12px 36px rgba(0,0,0,.25);
+  opacity: 0; transition: left .55s cubic-bezier(.4,0,.2,1), top .55s cubic-bezier(.4,0,.2,1), opacity .25s; }
+.mt-dfinger.on { opacity: 1; }
+.mt-dfinger.tap { animation: mtTap .35s ease-out; }
+@keyframes mtTap { 40% { transform: scale(.78); } }
