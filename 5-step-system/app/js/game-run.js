@@ -67,8 +67,14 @@
       '<div class="rn-threat rn-dt">' + threatHtml("UVA") + "</div>" +
       (p ? '<div class="rn-prod rn-dp"><img src="' + p.img + '" alt="">' + rnName(p.name) + '</div>' : "") +
       '<div class="rn-av rn-dav">' + avatarHtml() + "</div>" +
+      // catch feedback (Yael, 2026-12-10): a ring bursts from the avatar and "+10" rises when the product is caught
+      '<div class="rn-dring"></div><div class="rn-dplus num">+10</div>' +
       '<div class="rn-swipe"></div></div>' +
-      '<p class="rn-cap">' + esc(st.hint) + "</p></div>";
+      // left and right arrows round the caption, as in the step 1 instruction (Yael, 2026-12-10)
+      '<p class="rn-cap rn-cap2">' + arrow("M76 30 H6 M30 6 L6 30 L30 54") + "<span>" + esc(st.hint) + "</span>" + arrow("M4 30 H74 M50 6 L74 30 L50 54") + "</p></div>";
+  };
+  function arrow(d) {
+    return '<svg class="ct-ar" viewBox="0 0 80 60" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   };
 
   window.ZO_GAMES.protect = function (ctx) {

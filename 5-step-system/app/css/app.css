@@ -1801,4 +1801,14 @@ body {
 .errmsg:not(:empty)::before { content: "!"; flex: none; width: 54px; height: 54px; border-radius: 50%; background: #002C8E; color: #fff;
   font-size: 38px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .errmsg.shake, .field.err.shake { animation: formShake .5s cubic-bezier(.36,.07,.19,.97); }
+/* v2.13 (Yael, 2026-12-10): step 5 instruction: arrows round the caption like step 1, and a clear catch moment
+   (at 86% of the 4 s loop, when the product reaches the avatar): a ZO Blue ring bursts, "+10" rises, the avatar pops. */
+.rn-cap2 { display: flex; align-items: center; gap: 50px; }
+.rn-cap2 .ct-ar { width: 64px; height: 48px; }
+.rn-demo .rn-dring { position: absolute; left: 430px; top: 600px; width: 300px; height: 300px; border-radius: 50%; border: 10px solid #002C8E; box-sizing: border-box; opacity: 0; pointer-events: none; z-index: 3; animation: rnDRing 4s ease-out infinite; }
+@keyframes rnDRing { 0%, 85% { transform: scale(.7); opacity: 0; } 86% { transform: scale(.75); opacity: .9; } 97% { transform: scale(1.6); opacity: 0; } 100% { opacity: 0; } }
+.rn-demo .rn-dplus { position: absolute; left: 580px; top: 560px; transform: translate(-50%, 0); font-size: 110px; font-weight: 600; color: #002C8E; opacity: 0; pointer-events: none; z-index: 4; animation: rnDPlus 4s ease-out infinite; }
+@keyframes rnDPlus { 0%, 85% { transform: translate(-50%, 40px) scale(.6); opacity: 0; } 88% { transform: translate(-50%, 0) scale(1.1); opacity: 1; } 96% { transform: translate(-50%, -90px) scale(1); opacity: 1; } 100% { transform: translate(-50%, -130px); opacity: 0; } }
+.rn-demo .rn-av .rn-face { animation: rnDPop 4s ease-out infinite; }
+@keyframes rnDPop { 0%, 85% { transform: none; } 89% { transform: scale(1.14); } 94%, 100% { transform: none; } }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
