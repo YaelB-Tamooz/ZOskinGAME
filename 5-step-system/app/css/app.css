@@ -1695,3 +1695,6 @@ body {
 /* Points wheel: ring 35% thinner (Yael, 2026-12-10; was 40), the dot at its tip scaled to match */
 .bwheel .bw-track, .bwheel .bw-arc { stroke-width: 26; }
 .bwheel .bw-dot { r: 15px; stroke-width: 6.5; }
+/* Points wheel: ring 20% thinner again (Yael, 2026-12-10; was 26), dot scaled to match */
+.bwheel .bw-track, .bwheel .bw-arc { stroke-width: 21; }
+.bwheel .bw-dot { r: 12px; stroke-width: 5; }
