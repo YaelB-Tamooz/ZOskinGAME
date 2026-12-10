@@ -35,7 +35,7 @@
     var PW = 600, PH = 320, PY = H - PH - 90, IW = 600, IH = 540, TOP = 300, PS = 0.9; // PS: falling products 10% smaller (Yael, 2026-12-10), scaled from the bottom centre // packshot + name box (Yael's design, 2026-11-29)
     var SPEED = [0.85, 0.96, 1.05]; // Yael 2026-12-10: 5% faster again (was 0.81, 0.91, 1.00); before that faster, about 10% faster than 0.74, 0.83, 0.91 (v1.88 had slowed them to 0.66, 0.74, 0.81). stage px per ms, per phase, a little faster each phase (Yael 2026-12-09: 25% faster, then 20% more, then 15% more with the game at 15 s, then 20% more; was 0.62, 0.69, 0.76; was 0.36, 0.40, 0.44, then 0.45, 0.50, 0.55, then 0.54, 0.60, 0.66)
     var px = W / 2, target = W / 2, score = 0, streak = 0, ph = 0, counts = phases.map(function () { return 0; });
-    var items = [], lastLane = -1, alive = true, now = 0, sinceSpawn = 1e9, MAX_FALLING = 2;
+    var items = [], lastLane = -1, alive = true, now = 0, sinceSpawn = 1e9, MAX_FALLING = 3, GAP = [0.4, 0.4], gapK = 0.4; // two and a half on screen on average (Yael, 2026-12-10): a new product every 0.4 of a fall, so 2 and 3 alternate (was half a fall, 2 at most)
     // Products enter from the instruction line at the top of the box, cut off at first, then fully (Yael, 2026-11-29)
     var hd = area.parentNode && area.parentNode.querySelector(".boxhead"), LINE = TOP;
     if (hd) { var ar = area.getBoundingClientRect(), hr = hd.getBoundingClientRect(), sc = ar.height / H || 1; LINE = Math.round((hr.bottom - ar.top) / sc); }
@@ -172,7 +172,9 @@
       }
       // the same time gap between products: half the fall time, so 2 at most on screen (Yael, 2026-11-29)
       sinceSpawn += dt;
-      if (sinceSpawn >= fallMs(ph) / 2 && falling < MAX_FALLING) { sinceSpawn = 0; spawn(); }
+      // two and a half at once (Yael, 2026-12-10): a new product every 0.4 of the fall time (GAP), so the screen
+      // alternates between 2 and 3 products, 2.5 on average
+      if (sinceSpawn >= fallMs(ph) * gapK && falling < MAX_FALLING) { sinceSpawn = 0; gapK = GAP[0] + Math.random() * (GAP[1] - GAP[0]); spawn(); }
     }
 
     function place(it) { it.el.style.transform = "translate(" + (it.x - IW / 2) + "px," + (it.y - LINE) + "px) rotate(" + it.rot + "deg) scale(" + (it.sc || 1) * PS + ")"; }
