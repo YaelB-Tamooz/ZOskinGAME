@@ -1754,3 +1754,23 @@ body {
 .mt-dfinger.on { opacity: 1; }
 .mt-dfinger.tap { animation: mtTap .35s ease-out; }
 @keyframes mtTap { 40% { transform: scale(.78); } }
+/* v2.06 step 3 summary, idea C (Yael, 2026-12-10): one tile per pair, concern card art on the left, product on the right, 2 columns */
+.rbadges.bpairs .brow { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+.bduo { position: relative; display: flex; height: 330px; border-radius: 40px; overflow: hidden; background: #F4F5F9; }
+.bduo-c { width: 44%; flex: none; padding: 40px 30px; font-weight: 700; font-size: 36px; line-height: 1.12; text-transform: uppercase; background-size: cover; background-position: 50% 80%; }
+.bduo-c.tone0 { background-image: url("../assets/game3/concern/light-blue.svg"); color: #002C8E; }
+.bduo-c.tone1 { background-image: url("../assets/game3/concern/zo-blue.svg"); color: #fff; }
+.bduo-c.tone2 { background-image: url("../assets/game3/concern/silver.svg"); color: #002C8E; }
+.bduo-c.tone3 { background-image: url("../assets/game3/concern/navy.svg"); color: #fff; }
+.bduo-p { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 24px; text-align: center; font-size: 34px; line-height: 1.15; color: #000B41; }
+.bduo-p img { height: 190px; width: auto; }
+.bduo .bchk { position: absolute; right: 24px; top: 24px; width: 64px; height: 64px; border-radius: 50%; background: #002C8E; box-shadow: 0 0 0 7px #fff; animation: chkIn .4s cubic-bezier(.2,1.8,.4,1) calc(var(--d) + .3s) both; }
+.bduo .bchk::after { content: ""; position: absolute; left: 21px; top: 12px; width: 15px; height: 30px; border: solid #fff; border-width: 0 7px 7px 0; transform: rotate(45deg); }
+.bduo.got { animation: badgeIn .6s cubic-bezier(.2,1.5,.4,1) var(--d) both; }
+.bduo.miss { background: #fff; outline: 4px dashed #CFCFCF; outline-offset: -4px; animation: badgeMiss .5s ease-out var(--d) both; }
+.bduo.miss .bduo-c, .bduo.miss .bduo-p img { opacity: .28; filter: grayscale(.7); }
+.bduo.miss .bduo-p { color: #A5A5A5; }
+/* v2.06 instruction 3 demo with 3 cards per row (Yael, 2026-12-10) */
+.mt-demo2 { width: 830px; }
+.mt-d2in { width: 1258px; }
+.mt-d2in .mt-bar { width: 1258px; }

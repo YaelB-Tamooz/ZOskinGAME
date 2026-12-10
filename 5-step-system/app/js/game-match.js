@@ -47,7 +47,7 @@
   // the game, the counter goes to 1/6, the pair flies to the counter, and the loop starts again.
   var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.66 };
   window.ZO_HINTS.correct = function (st) {
-    var ps = (st.pairs || []).slice(0, 4), prodCol = [2, 0, 3, 1]; // product of concern k sits in column prodCol[k]
+    var ps = (st.pairs || []).slice(0, 3), prodCol = [2, 0, 1]; // 3 cards per row (Yael, 2026-12-10); product of concern k sits in column prodCol[k]
     var cards = ps.map(function (p, k) {
       return '<div class="mt-card c tone' + k + '" data-c="' + k + '" style="left:' + k * (D.cw + D.gap) + "px;top:" + D.top + 'px">' + cardHtml("c", p) + "</div>" +
         '<div class="mt-card p tone' + k + '" data-p="' + k + '" style="left:' + prodCol[k] * (D.cw + D.gap) + "px;top:" + (D.top + D.ch + D.rg) + 'px">' + cardHtml("p", p) + "</div>";

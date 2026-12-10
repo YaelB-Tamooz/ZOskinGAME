@@ -742,7 +742,7 @@
       var mb = (S.stats && S.stats.bonus) || 0, prs = st.pairs, nm = prs.filter(function (q) { return got.indexOf(q.product) >= 0; }).length;
       var sub = {}; prs.forEach(function (q) { sub[q.product] = q.concern; });
       return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: prs.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
-        { frac: nm / prs.length, sub: sub, cls: "bpairs",
+        { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
     var cats = st.reveal.map(function (c, ci) {
@@ -784,6 +784,10 @@
       var items = order.filter(function (o) { return o.c === ci; }), g = items.filter(function (o) { return o.g; }).length;
       return '<div class="bshelf"><div class="blab"><span>' + esc(c.title) + "</span><em>" + g + " / " + items.length + '</em></div><div class="brow">' +
         items.map(function (o) {
+          // Step 3 (idea C, Yael 2026-12-10): each pair is one tile, the concern card art on the left, the product on the right
+          if (opt.duo) { var tk = opt.duo.indexOf(o.n) % 4;
+            return '<div class="bduo ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><div class="bduo-c tone' + tk + '">' + esc(opt.sub[o.n] || "") + '</div>' +
+              '<div class="bduo-p"><img src="' + esc(shots[o.n]) + '" alt=""><span>' + esc(o.n) + "</span></div>" + (o.g ? '<i class="bchk"></i>' : "") + "</div>"; }
           return '<div class="badge2 ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><img src="' + esc(shots[o.n]) + '" alt="">' +
             (opt.sub && opt.sub[o.n] ? '<em class="bsub">' + esc(opt.sub[o.n]) + "</em>" : "") + "<span>" + esc(o.n) + "</span>" +
             (o.g ? '<i class="bchk"></i>' : "") + "</div>";
