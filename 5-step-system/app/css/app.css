@@ -1948,4 +1948,6 @@ body {
 /* v2.35 (Yael 2026-12-10): game 5 road edge lines softer and dark grey: half as thick (10 -> 5), dark grey #4D4D4D at 55%; their soft halo lighter */
 .rn-roadwrap path.e, .rn-road path.e { stroke: #4D4D4D; stroke-width: 5; opacity: .55; }
 .rn-roadwrap path.g, .rn-road path.g { opacity: .06; }
+/* v2.37 (Yael 2026-12-10): the dashed lane lines match the edges: dark grey #4D4D4D at 55%, half as thick (12 -> 6) */
+.rn-roadwrap path.d, .rn-road path.d { stroke: #4D4D4D; stroke-width: 6; opacity: .55; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
