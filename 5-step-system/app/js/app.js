@@ -480,7 +480,12 @@
       if (e.target.closest("[data-consent]")) { f.consent = !f.consent; return render(); }
       if (e.target.closest("[data-start]")) {
         tried = true;
-        if (Object.keys(errors()).length) return render();
+        if (Object.keys(errors()).length) {
+          render();
+          // Wrong fields (Yael, 2026-12-10): the field outline and its message turn ZO Blue and shake, on every tap of Start
+          $$(".field.err, .errmsg:not(:empty)", scr).forEach(function (x) { x.classList.remove("shake"); void x.offsetWidth; x.classList.add("shake"); });
+          return;
+        }
         var p = { username: f.username.trim(), email: f.email.trim(), country: f.country, consent: true };
         saveLead(p);
         S = { player: p, step: 0, total: 0, scores: [], times: [], startedAt: Date.now() };

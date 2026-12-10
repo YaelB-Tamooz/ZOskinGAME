@@ -1794,3 +1794,11 @@ body {
 @keyframes shDemoFingerR { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-297px, -430px); opacity: 1; } 58%, 92% { transform: translate(-297px, -430px); opacity: 0; } 100% { transform: none; opacity: 0; } }
 /* v2.11 (Yael, 2026-12-10): steps 4 and 5 summaries in the badge design; step 5's 5 products wrap 3 + 2 */
 .rbadges.bwrap .brow { flex-wrap: wrap; row-gap: 30px; width: 1245px; }
+/* v2.12 (Yael, 2026-12-10): a more visible form error in ZO Blue: the wrong field gets a ZO Blue outline, and a short
+   message with an alert icon sits right below it; both shake each time Start is tapped with something wrong. */
+.field.err, .field.rf.err { border-color: #002C8E; }
+.errmsg { color: #002C8E; font-size: 44px; font-weight: 600; display: flex; align-items: center; gap: 18px; }
+.errmsg:not(:empty)::before { content: "!"; flex: none; width: 54px; height: 54px; border-radius: 50%; background: #002C8E; color: #fff;
+  font-size: 38px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.errmsg.shake, .field.err.shake { animation: formShake .5s cubic-bezier(.36,.07,.19,.97); }
+@keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
