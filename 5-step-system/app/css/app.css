@@ -1888,4 +1888,14 @@ body {
 .results3 .ztitle.zt3 { animation: none; font-weight: 600; text-transform: uppercase; letter-spacing: -.03em; font-size: 150px; line-height: 1.1; top: 640px; }
 .zt3 .zg { display: inline-block; background: linear-gradient(100deg, #000B41 0%, #002C8E 45%, #4A66CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em;
   transform-origin: 50% 50%; animation: ssZoomInTop 1.4s cubic-bezier(.12,.8,.2,1) .9s both; } /* slower: 1.4 s, was .6 s (Yael 2026-12-10) */
+/* v2.25 (Yael, 2026-12-10): step 4 demo photo as wide as the text column: it starts where the headline starts (247 px)
+   and ends at the same margin on the right (1666 px wide, was 1300). The photo window scales by 1.2815 with zoom, the tray card,
+   flying product and finger move down/centre with it, and the fly-to-shadow move is rescaled to land on the same jar. */
+.sh-demo.photo { width: 1666px; height: 1330px; }
+.sh-demo.photo .sh-dposter { right: auto; width: 1300px; zoom: 1.2815; }
+.sh-demo.photo .sh-dcard.tray, .sh-demo.photo .sh-dprod { left: 643px; top: 870px; }
+.sh-demo.photo .sh-dfinger { left: 763px; top: 950px; animation-name: shDemoFingerW; }
+.sh-demo.photo .sh-dprod { animation-name: shDemoCardW; }
+@keyframes shDemoCardW { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-381px, -495px) scale(1.6); opacity: 1; } 56%, 90% { transform: translate(-381px, -495px) scale(1.6); opacity: 0; } 100% { transform: none; opacity: 0; } }
+@keyframes shDemoFingerW { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-381px, -495px); opacity: 1; } 58%, 92% { transform: translate(-381px, -495px); opacity: 0; } 100% { transform: none; opacity: 0; } }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
