@@ -1533,3 +1533,11 @@ body {
 .rn-prod::before { top: 105px; } /* centred on the 456 px image */
 /* v1.77 (Yael, 2026-12-10): ZO® on the attract screen, ® 30% bigger and its top aligned with the top of the O. */
 .ss .ss-t sup.rm { font-size: .4225em; top: -.09em; }
+
+/* Prize box bow as hollow ribbon loops that touch in the middle, like a lace (Yael, 2026-12-10) */
+.gift-lid .bow.l, .gift-lid .bow.r { background: transparent; border: 48px solid #FFFFFF; box-sizing: border-box;
+  box-shadow: inset 0 0 0 10px #E3E3E3, 0 6px 14px rgba(0,11,65,.08); }
+.gift-lid .bow.l { margin-left: -176px; transform: rotate(-34deg); }
+.gift-lid .bow.r { margin-left: -24px; transform: rotate(34deg); }
+.gift-lid .bow.l { margin-left: -150px; transform: rotate(-38deg); }
+.gift-lid .bow.r { margin-left: -50px; transform: rotate(38deg); }
