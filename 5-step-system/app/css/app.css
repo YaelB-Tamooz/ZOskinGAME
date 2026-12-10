@@ -1883,4 +1883,9 @@ body {
 .results3 .zrow.me .av { animation: zMeAv .35s linear 8.9s both; }
 .results3 .zrow.me .av svg { animation: zMeIcon .35s linear 8.9s both; }
 .results3 .zrow.me .shine::before { animation: zShine 1.2s ease-in-out 9.35s both; }
+/* v2.23 (Yael, 2026-12-10): "Regime completed" in bold capitals with the screensaver gradient, zooming in from 3.2x like
+   the ZO(R) EXPERTISE key word on screensaver frame 1 (same keyframes and easing), at 0.9 s while the steps complete. */
+.results3 .ztitle.zt3 { animation: none; font-weight: 600; text-transform: uppercase; letter-spacing: -.03em; font-size: 150px; line-height: 1.1; top: 640px; }
+.zt3 .zg { display: inline-block; background: linear-gradient(100deg, #000B41 0%, #002C8E 45%, #4A66CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em;
+  transform-origin: 50% 50%; animation: ssZoomInTop .6s cubic-bezier(.12,.8,.2,1) .9s both; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }

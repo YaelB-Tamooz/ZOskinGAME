@@ -902,13 +902,11 @@
     // while "Regime completed" writes itself in letter by letter over the same time.
     var CHK = '<svg class="zck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '"><em>' + (ci + 1) + "</em>" + CHK + "</span>";
-    var tl = 0, titleHtml = esc(R.title).split(" ").map(function (w) {
-      return '<span class="zw">' + w.split("").map(function (ch) { return '<i style="--j:' + (tl++) + '">' + ch + "</i>"; }).join("") + "</span>";
-    }).join(" ");
     var scr = el('<div class="screen results3' + "" + '">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<div class="zcircles">' + circles + "</div>" +
-      '<h1 class="ztitle zt2" aria-label="' + esc(R.title) + '">' + titleHtml + "</h1>" +
+      // v2.23 (Yael, 2026-12-10): bold capitals in the screensaver gradient, zooming in like screensaver frame 1 (was letter by letter)
+      '<h1 class="ztitle zt3" aria-label="' + esc(R.title) + '"><span class="zg">' + esc(R.title) + "</span></h1>" +
       '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
       '<div class="zpill zp2"><span>' + esc(R.ranked) + " <b>" + ordinal(rank) + " " + esc(R.place) + "</b> " + esc(R.onBoard) + "</span></div>" +
       zoPodium(b.slice(0, 3), -1) /* podium names never highlighted (Yael, 2026-12-10) */ +
