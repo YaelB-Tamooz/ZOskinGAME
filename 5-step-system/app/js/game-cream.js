@@ -113,16 +113,39 @@
       var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.max(W / iw, H / ih);
       g.drawImage(im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
     }
-    // path: 5 zigzag strokes from top to bottom, like a player painting
-    var pts = [], rows = 5;
-    for (var r = 0; r < rows; r++) {
-      var y = H * (0.07 + 0.86 * r / (rows - 1)); // strokes reach the top and bottom edges (Yael, 2026-12-10: no bare gaps)
-      for (var k = 0; k <= 24; k++) {
-        var t = k / 24, x = r % 2 ? W * (0.97 - 0.94 * t) : W * (0.03 + 0.94 * t); // and the left and right edges
-        pts.push([x, y + Math.sin(t * Math.PI * 2 + r) * 26]);
+    // path (Yael, 2026-12-10): diagonal strokes back and forth, like a human finger. Each stroke bows a little and
+    // wobbles, slows down at its ends (ease in and out) and turns in a short curve into the next one; the strokes
+    // overlap so they reach every edge. Points are spaced along the path, so SPEED is a steady pace.
+    var pts = [], ANG = -32 * Math.PI / 180, dx = Math.cos(ANG), dy = Math.sin(ANG), nx = -dy, ny = dx;
+    var proj = [0, W * nx, H * ny, W * nx + H * ny], nMin = Math.min.apply(0, proj), nMax = Math.max.apply(0, proj);
+    var GAPN = R * 1.45, IN = R * 0.25, strokes = [], o, sIdx = 0;
+    for (o = nMin + R * 0.55; o <= nMax - R * 0.4 + 1; o += GAPN) {
+      // the part of this diagonal line inside the frame (kept IN px from the edges)
+      var tLo = -1e9, tHi = 1e9, px0 = o * nx, py0 = o * ny;
+      [[px0, dx, IN, W - IN], [py0, dy, IN, H - IN]].forEach(function (c) {
+        if (Math.abs(c[1]) < 1e-6) return;
+        var t1 = (c[2] - c[0]) / c[1], t2 = (c[3] - c[0]) / c[1];
+        tLo = Math.max(tLo, Math.min(t1, t2)); tHi = Math.min(tHi, Math.max(t1, t2));
+      });
+      if (tHi - tLo < R * 0.5) { var tm = (tLo + tHi) / 2; tLo = tm - R * 0.25; tHi = tm + R * 0.25; }
+      var rev = sIdx % 2 === 1, len = tHi - tLo, n = Math.max(8, Math.round(len / 22)), seg = [];
+      for (var k = 0; k <= n; k++) {
+        var u = k / n, e = u * u * (3 - 2 * u); // ease in and out along the stroke
+        var t = rev ? tHi - e * len : tLo + e * len;
+        var off = Math.sin(e * Math.PI) * 34 * (rev ? -1 : 1) + Math.sin(e * Math.PI * 3 + sIdx) * 10; // bow + wobble
+        seg.push([px0 + t * dx + off * nx, py0 + t * dy + off * ny]);
       }
+      strokes.push(seg); sIdx++;
     }
-    var G = 20, grid, covered, i, t0, PAUSE = 2200, SPEED = 0.33; // path points per 16 ms: about 7 s to paint, then a pause (slowed down, Yael 2026-11-26)
+    strokes.forEach(function (seg, si) {
+      if (si > 0) { // short curved turn from the previous stroke's end into this one
+        var p0 = pts[pts.length - 1], p1 = seg[0], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+        var side = si % 2 ? 1 : -1, cx = mx + dx * 60 * side, cy = my + dy * 60 * side;
+        for (var q = 1; q < 6; q++) { var v = q / 6; pts.push([(1 - v) * (1 - v) * p0[0] + 2 * (1 - v) * v * cx + v * v * p1[0], (1 - v) * (1 - v) * p0[1] + 2 * (1 - v) * v * cy + v * v * p1[1]]); }
+      }
+      seg.forEach(function (pt) { pts.push(pt); });
+    });
+    var G = 20, grid, covered, i, t0, PAUSE = 2200, SPEED = 0.62; // path points per 16 ms: about 30% slower than before (Yael, 2026-12-10)
     function reset() {
       ga.globalCompositeOperation = gb.globalCompositeOperation = "source-over";
       ga.clearRect(0, 0, W, H); gb.clearRect(0, 0, W, H);
