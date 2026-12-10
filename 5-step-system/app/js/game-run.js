@@ -6,6 +6,7 @@
    - Protect products (packshots): catch them, +10, and the glow grows one size (up to the full 3).
    - Solar threats (navy circles UVB, UVA, IR-A, HEV): while the skin glows, the glow takes the hit and shrinks one
      size and the skin shakes (no word, no points lost; the "Blocked!" text was removed, Yael 2026-12-10); with no glow left, the skin flashes red, −5 (never below 0).
+   Since v2.40 (Yael 2026-12-10) about 1 spawn in 3 is a full row: 2 threats and 1 product across all 3 lanes.
    When time runs out, +10 for each glow size left. */
 (function () {
   "use strict";
@@ -128,12 +129,12 @@
     });
 
     var lastThreat = "";
-    function spawn(elapsed, extraLane) {
+    function spawn(elapsed, extraLane, forceProd) {
       var l;
       if (extraLane != null) l = extraLane;
       else { do { l = Math.floor(Math.random() * 3); } while (l === lastLane && Math.random() < 0.7); lastLane = l; }
       // mostly threats (about 8 in 10, more since Yael 2026-11-29); never 2 products in a row, never more than 4 threats in a row
-      var threat = extraLane != null || products.length === 0 || lastKind.charAt(0) === "p" || (lastKind !== "tttt" && Math.random() < 0.8);
+      var threat = forceProd ? false : extraLane != null || products.length === 0 || lastKind.charAt(0) === "p" || (lastKind !== "tttt" && Math.random() < 0.8);
       if (extraLane == null) lastKind = ((threat ? "t" : "p") + lastKind).slice(0, 4);
       var node;
       if (threat) {
@@ -184,8 +185,18 @@
       // first quarter sometimes a second threat in another lane at the same moment (one lane always stays free)
       var every = 1250 - 300 * Math.min(1, elapsed / dur); // 1.25 s, then 0.95 s
       if (spawnAcc >= every && elapsed < dur - 1800) {
-        spawnAcc = 0; spawn(elapsed);
-        if (elapsed > dur / 4 && Math.random() < 0.3) spawn(elapsed, (lastLane + 1 + Math.floor(Math.random() * 2)) % 3);
+        spawnAcc = 0;
+        // harder (Yael 2026-12-10): from 2 s on, about 1 spawn in 3 fills all 3 lanes at once: 2 threats and 1 product,
+        // so the player has to move into the product lane (there is always one good lane); otherwise as before, with a
+        // second threat in another lane more often (40%, was 30%) after the first quarter
+        if (elapsed > 2000 && products.length && Math.random() < 0.35) {
+          var ls = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
+          spawn(elapsed, ls[0], true); spawn(elapsed, ls[1]); spawn(elapsed, ls[2]); lastLane = ls[0]; lastKind = ("p" + lastKind).slice(0, 4);
+          spawnAcc = -250; // a little more room after a full row
+        } else {
+          spawn(elapsed);
+          if (elapsed > dur / 4 && Math.random() < 0.4) spawn(elapsed, (lastLane + 1 + Math.floor(Math.random() * 2)) % 3);
+        }
       }
       for (var i = items.length - 1; i >= 0; i--) {
         var it = items[i];
