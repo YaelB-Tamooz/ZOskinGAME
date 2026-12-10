@@ -1541,3 +1541,29 @@ body {
 .gift-lid .bow.r { margin-left: -24px; transform: rotate(34deg); }
 .gift-lid .bow.l { margin-left: -150px; transform: rotate(-38deg); }
 .gift-lid .bow.r { margin-left: -50px; transform: rotate(38deg); }
+/* v1.79 (Yael, 2026-12-10): ZO® on screensavers 1 and 2 in the exact proportion of her reference:
+   ® height = 0.446 × cap height, its top level with the top of the O, gap about 0.1 × cap height.
+   Aligned from the baseline so both frames (different line heights) match. */
+.ss .ss-t sup.rm { font-size: .589em; vertical-align: baseline; top: -.70em; }
+.ss .ss-t sup.rm { color: #2A4BB4; -webkit-text-fill-color: #2A4BB4; } /* own fill: the gradient text clip cut off the raised ® */
+.ss .ss-t sup.rm { font-size: .571em; top: -.555em; margin-left: .025em; }
+
+/* Prize box rebuilt from Yael's reference (2026-12-10): flat blue box, lid barely wider than the body,
+   dark band under the lid, ribbon with two thin lines, bow of two hollow outlined loops meeting in the middle.
+   Ribbon in ZO light blue, not orange (no orange on ZO content). */
+.ss .gift .gift-rim, .ss .gift .gift-lid .tail, .ss .gift .gift-lid .knot, .ss .gift .gift-glow { display: none; }
+.ss .gift .gift-body { left: -430px; width: 860px; height: 560px; top: 0; border-radius: 0 0 40px 40px; background: #3A55D6; box-shadow: none; overflow: hidden; }
+.ss .gift .gift-body::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: rgba(0,11,65,.28); z-index: 2; }
+.ss .gift .gift-lid { left: -450px; width: 900px; height: 220px; top: -210px; border-radius: 36px 36px 10px 10px; background: #3A55D6; box-shadow: none; }
+.ss .gift .rib { display: block; position: absolute; left: 50%; top: 0; bottom: 0; width: 190px; margin-left: -95px; z-index: 1; border-radius: 0;
+  background: linear-gradient(90deg, #C3D5FF 0 22px, #3A55D6 22px 34px, #C3D5FF 34px 156px, #3A55D6 156px 168px, #C3D5FF 168px); }
+.ss .gift .gift-lid .bow.l, .ss .gift .gift-lid .bow.r { display: block; position: absolute; left: 50%; right: auto; top: -238px; width: 300px; height: 250px;
+  margin: 0; z-index: -1; box-sizing: border-box; background: transparent; border: 34px solid #C3D5FF;
+  box-shadow: inset 0 0 0 10px #3A55D6, inset 0 0 0 22px #C3D5FF; }
+.ss .gift .gift-lid .bow::after { display: none; }
+.ss .gift .gift-lid .bow.l { margin-left: -282px; border-radius: 60% 55% 12% 60% / 66% 55% 14% 52%; transform: rotate(-12deg); transform-origin: 100% 100%; }
+.ss .gift .gift-lid .bow.r { margin-left: -18px; border-radius: 55% 60% 60% 12% / 55% 66% 52% 14%; transform: rotate(12deg); transform-origin: 0 100%; }
+.ss .gift { filter: none; }
+.ss .gift .gift-lid .bow.l, .ss .gift .gift-lid .bow.r { top: -282px; width: 270px; height: 300px; border-width: 30px; box-shadow: inset 0 0 0 9px #3A55D6, inset 0 0 0 19px #C3D5FF; }
+.ss .gift .gift-lid .bow.l { margin-left: -258px; border-radius: 62% 58% 10% 58% / 60% 52% 12% 52%; transform: rotate(-22deg); }
+.ss .gift .gift-lid .bow.r { margin-left: -12px; border-radius: 58% 62% 58% 10% / 52% 60% 52% 12%; transform: rotate(22deg); }
