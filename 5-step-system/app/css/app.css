@@ -1690,3 +1690,4 @@ body {
 .bwheel .bw-in span { font-size: 36px; }
 .badge2 { height: 400px; }
 .badge2 img { height: 225px; }
+.rbadges .blab em { display: none; } /* category counts removed (Yael, 2026-12-10) */
