@@ -76,15 +76,32 @@
       if (n) for (var fp = 38; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
     }
     // deal 4 pairs: concern k on top in colour k, the products below in a random order
-    var first = queue.splice(0, 4), order = shuffle([0, 1, 2, 3]);
+    // never a product right under its own concern (Yael, 2026-12-10): the order has no product in its concern's column
+    var first = queue.splice(0, 4), order;
+    do { order = shuffle([0, 1, 2, 3]); } while (order.some(function (o, k) { return o === k; }));
     first.forEach(function (pr, k) {
       place(cells[k], "c", pr, k, k * 80);
       place(cells[4 + order[k]], "p", pr, k, 350 + order[k] * 80);
     });
     // a matched pair's two places get the next pair, in the same colour
+    // Never right under its concern (Yael, 2026-12-10): if the freed product place is in the concern's column, the new
+    // product goes to another empty place in the bottom row, or swaps places with a product that is not being tapped.
     function deal(top, bottom, tone) {
       var pr = queue.shift(); if (!pr) return;
-      place(top, "c", pr, tone, 0); place(bottom, "p", pr, tone, 120);
+      place(top, "c", pr, tone, 0);
+      var colTop = cells.indexOf(top), spot = bottom;
+      if (cells.indexOf(bottom) - 4 === colTop) {
+        var free = cells.slice(4).filter(function (c, j) { return !c.el && j !== colTop; });
+        if (free.length) spot = free[0];
+        else {
+          var other = cells.slice(4).filter(function (c, j) { return c.el && j !== colTop && sel.indexOf(c) < 0 && !c.ghost; })[0];
+          if (other) { // that product moves into the freed place (its own concern is elsewhere: this column now holds the new one)
+            var op = other.pair, ot = other.tone; other.el.remove(); other.el = null;
+            place(bottom, "p", op, ot, 0); spot = other;
+          }
+        }
+      }
+      place(spot, "p", pr, tone, 120);
     }
 
     function slotRect(n) {
