@@ -736,6 +736,15 @@
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, { frac: cv.pct / 100,
         tags: ["<b>" + cv.pct + "%</b> skin covered"].concat(cv.bonus ? ["<b>+" + cv.bonus + "</b> time bonus"] : []) });
     }
+    // Step 3 summary in the same design (Yael, 2026-12-10): the wheel fills to the pairs matched, the tags give the pairs
+    // and the time bonus, and each product is a badge with its concern above its name (matched first, then missed).
+    if (S.step === 2 && got && (st.pairs || []).length) {
+      var mb = (S.stats && S.stats.bonus) || 0, prs = st.pairs, nm = prs.filter(function (q) { return got.indexOf(q.product) >= 0; }).length;
+      var sub = {}; prs.forEach(function (q) { sub[q.product] = q.concern; });
+      return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: prs.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
+        { frac: nm / prs.length, sub: sub, cls: "bpairs",
+          tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
+    }
     var cats = st.reveal.map(function (c, ci) {
       if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + gotFirst(st.pairs || [], function (p) { return p.product; }).map(function (p, k) {
         return '<div class="prow' + hl(p.product) + '" style="animation-delay:' + (0.6 + k * 0.08) + 's"><span class="pc">' + esc(p.concern.toUpperCase()) + '</span><span class="pa">\u2192</span>' +
@@ -775,7 +784,8 @@
       var items = order.filter(function (o) { return o.c === ci; }), g = items.filter(function (o) { return o.g; }).length;
       return '<div class="bshelf"><div class="blab"><span>' + esc(c.title) + "</span><em>" + g + " / " + items.length + '</em></div><div class="brow">' +
         items.map(function (o) {
-          return '<div class="badge2 ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><img src="' + esc(shots[o.n]) + '" alt=""><span>' + esc(o.n) + "</span>" +
+          return '<div class="badge2 ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><img src="' + esc(shots[o.n]) + '" alt="">' +
+            (opt.sub && opt.sub[o.n] ? '<em class="bsub">' + esc(opt.sub[o.n]) + "</em>" : "") + "<span>" + esc(o.n) + "</span>" +
             (o.g ? '<i class="bchk"></i>' : "") + "</div>";
         }).join("") + "</div></div>";
     }).join("");
@@ -787,7 +797,7 @@
       return '<span class="btag" style="--d:' + (t0 + 0.5 + j * 0.25) + 's">' + t + "</span>";
     }).join("") + "</div>"; // the "Step 1 of 5" tag was removed (Yael, 2026-12-10)
     var scr = el(shell({ total: before,
-      box: '<div class="reveal rbadges"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
+      box: '<div class="reveal rbadges' + (opt.cls ? " " + opt.cls : "") + '"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
       foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
     stage.appendChild(scr);
     var tEl = $("[data-total]", scr), pEl = $("[data-pts]", scr), dot = $(".bw-dot", scr), start = performance.now();
@@ -808,6 +818,7 @@
   // like after a real game (every 4th product of a group missed, so step 1 matches idea A: 7 of 9).
   function sampleGot(i) {
     var st = T.steps[i], names = [];
+    if (i === 2) S.stats = { bonus: 0 };
     if (i === 1) { S.stats = { pct: 100, bonus: 12 }; return (st.products || []).map(function (p) { return p.name; }); } // game 2: both products applied, full cover
     if ([0, 2, 4].indexOf(i) < 0) return null; // games 1, 3 and 5 report what was caught or matched
     if (st.pairs && st.pairs.length) return st.pairs.filter(function (p, k) { return k % 3 !== 2; }).map(function (p) { return p.product; });

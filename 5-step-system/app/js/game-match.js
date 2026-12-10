@@ -193,6 +193,7 @@
       if (matched >= total) bonus = POINTS.bonusPerSec * Math.max(0, Math.ceil((leftMs || 0) / 1000));
     }
     return { tick: tick, end: end, score: function () { return score + bonus; }, got: function () { return got.slice(); },
+      stats: function () { return { matched: matched, bonus: bonus }; }, // for the step 3 summary (Yael, 2026-12-10)
       finished: function () { return matched >= total && !busy; }, doneText: function () { return "All matched!"; } };
   };
 })();

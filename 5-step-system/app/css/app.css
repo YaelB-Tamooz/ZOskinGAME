@@ -1735,3 +1735,8 @@ body {
   80% { opacity: 1; transform: translate(calc(var(--dx) * .72), calc(var(--dy) * .72)) scale(var(--s)) rotate(120deg); }
   100% { opacity: 0; transform: translate(calc(var(--dx) * .75), calc(var(--dy) * .75)) scale(.2) rotate(180deg); }
 }
+/* v2.04 step 3 summary in the badge design: 6 product badges in 2 rows of 3, each with its concern above the name */
+.rbadges.bpairs .brow { flex-wrap: wrap; row-gap: 30px; width: 1245px; }
+.rbadges.bpairs .badge2 { height: 440px; }
+.badge2 .bsub { font-style: normal; font-family: var(--mono); font-size: 28px; letter-spacing: .02em; text-transform: uppercase; color: #4A66CF; text-align: center; line-height: 1.2; margin-bottom: 4px; }
+.badge2.miss .bsub { color: #B5B5B5; }
