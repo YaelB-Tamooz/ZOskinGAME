@@ -1531,3 +1531,5 @@ body {
 /* the 300 px item box was squeezing the image (flex shrink), so size changes never showed: keep its real size */
 .rn-prod img, .rn-prod .rn-name { flex: none; }
 .rn-prod::before { top: 105px; } /* centred on the 456 px image */
+/* v1.77 (Yael, 2026-12-10): ZO® on the attract screen, ® 30% bigger and its top aligned with the top of the O. */
+.ss .ss-t sup.rm { font-size: .4225em; top: -.09em; }
