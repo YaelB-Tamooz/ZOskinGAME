@@ -147,6 +147,7 @@
         score += POINTS.hit; matched += 1; got.push(a.pair.product || a.pair);
         ctx.float(W / 2, BAR_T - 40, "+" + POINTS.hit);
         [a, b].forEach(function (c) { c.ghost.classList.add("merge"); });
+        sparkle(); // a light burst of confetti and sparkles over the matched pair (Yael, 2026-12-10)
         ctx.later(function () {
           var cr = countBox.getBoundingClientRect(), r0 = area.getBoundingClientRect(), k = area.offsetWidth / r0.width;
           [a, b].forEach(function (c) {
@@ -166,6 +167,24 @@
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () { back(a); back(b); busy = false; }, 520);
       }
+    }
+
+    // Match celebration (Yael, 2026-12-10): about 30 small pieces in ZO colours burst from between the two places,
+    // drift out, fall a little and fade in about 1.2 s; a few four-point sparkles twinkle around the pair.
+    var CONF = ["#002C8E", "#000B41", "#C3D5FF", "#E3E3E3", "#4A66CF"];
+    function sparkle() {
+      var r0 = slotRect(0), r1 = slotRect(1), cx = (r0.x + r1.x + r1.w) / 2, cy = r0.y + r0.h / 2;
+      var box = mk("mt-burst"); box.style.left = cx + "px"; box.style.top = cy + "px";
+      for (var i = 0; i < 30; i++) {
+        var a = Math.random() * Math.PI * 2, d = 280 + Math.random() * 340, sp = i < 8;
+        var el = document.createElement("i"); el.className = sp ? "sp" : "cf";
+        el.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(0) + "px;--dy:" + (Math.sin(a) * d * 0.8 - 60).toFixed(0) + "px;--r:" +
+          (Math.random() * 720 - 360).toFixed(0) + "deg;--d:" + (Math.random() * 0.12).toFixed(2) + "s;--s:" + (0.7 + Math.random() * 0.6).toFixed(2) +
+          (sp ? "" : ";background:" + CONF[i % CONF.length]);
+        box.appendChild(el);
+      }
+      area.appendChild(box);
+      ctx.later(function () { box.remove(); }, 1500);
     }
 
     function tick() {}

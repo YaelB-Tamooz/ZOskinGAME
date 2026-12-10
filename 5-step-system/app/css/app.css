@@ -1716,3 +1716,22 @@ body {
 .gbox .mt-count .k { opacity: .8; }
 .gbox .mt-count .k { transform: translate(-4px, 9px); }
 .gbox .mt-count b { font-size: 130px; transform: translateY(37px); }
+/* v2.03 minigame 3: confetti and sparkles when a pair is matched (Yael, 2026-12-10) */
+.mt-burst { position: absolute; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.mt-burst i { position: absolute; left: 0; top: 0; opacity: 0; animation: mtBurst 1.2s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }
+.mt-burst .cf { width: 16px; height: 30px; margin: -15px 0 0 -8px; border-radius: 3px; }
+.mt-burst .sp { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: #4A66CF;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation-name: mtTwinkle; animation-duration: 1.1s; }
+@keyframes mtBurst {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(var(--s)); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)) scale(var(--s)); }
+}
+@keyframes mtTwinkle {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); }
+  25% { opacity: 1; transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .6)) scale(var(--s)) rotate(45deg); }
+  60% { opacity: 1; transform: translate(calc(var(--dx) * .7), calc(var(--dy) * .7)) scale(calc(var(--s) * .5)) rotate(90deg); }
+  80% { opacity: 1; transform: translate(calc(var(--dx) * .72), calc(var(--dy) * .72)) scale(var(--s)) rotate(120deg); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * .75), calc(var(--dy) * .75)) scale(.2) rotate(180deg); }
+}
