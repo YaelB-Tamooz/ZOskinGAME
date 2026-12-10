@@ -104,7 +104,7 @@ window.ZO_CONTENT = {
     },
     {
       id: "correct", short: "Correct", name: "Correct", tagline: "Targeted repair and restoration",
-      game: "Find the match", goal: "**Match** each\n**concern** to its\nideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted (Yael 2026-12-10)
+      game: "Find the match", goal: "**Match** each **concern**\nto its ideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted; 2 lines (Yael 2026-12-10)
       line: "Complete as many matches as you can", // Yael, 2026-12-01
       hint: "Tap a concern, then tap its product", // Yael, 2026-12-01
       // The 6 concerns and their products, as in Yael's list of 2026-12-01 (Oiliness and Retinol + Acne Complex removed; Acne -> Complexion Clarifying Serum).
