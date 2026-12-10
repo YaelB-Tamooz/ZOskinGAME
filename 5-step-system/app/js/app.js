@@ -720,13 +720,22 @@
     // Games GSR, Correct and Protect (steps 1, 3 and 5 since 2026-12-02; Yael 2026-12-01): every product is listed, the ones caught or matched are highlighted, the rest dimmed.
     var got = Array.isArray(S.got) ? S.got : null;
     function hl(name) { return got ? (got.indexOf(name) >= 0 ? " got" : " miss") : ""; }
+    // All summaries (Yael, 2026-12-10): the products caught or matched come first, then the ones missed (stable order otherwise).
+    function gotFirst(list, nameOf) {
+      if (!got) return list;
+      return list.map(function (x, i) { return { x: x, i: i, m: got.indexOf(nameOf(x)) >= 0 ? 0 : 1 }; })
+        .sort(function (a, b) { return a.m - b.m || a.i - b.i; }).map(function (o) { return o.x; });
+    }
+    // Step 1 summary, Yael's pick of idea A (2026-12-10): points wheel on the left, two tags stacked on its right,
+    // then each category's products as badges that land one by one (caught first, then the missed ones dimmed). No journey strip.
+    if (S.step === 0 && got && Object.keys(shots).length) return revealBadges(st, score, before, label, last, shots, got, gotFirst);
     var cats = st.reveal.map(function (c, ci) {
-      if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + (st.pairs || []).map(function (p, k) {
+      if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + gotFirst(st.pairs || [], function (p) { return p.product; }).map(function (p, k) {
         return '<div class="prow' + hl(p.product) + '" style="animation-delay:' + (0.6 + k * 0.08) + 's"><span class="pc">' + esc(p.concern.toUpperCase()) + '</span><span class="pa">\u2192</span>' +
           (p.img ? '<img class="chipimg" src="' + esc(p.img) + '" alt="">' : "") + '<span class="pp">' + esc(p.product) + "</span></div>";
       }).join("") + "</div></div>";
       return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="chips">' +
-        c.items.map(function (it, k) {
+        gotFirst(c.items, function (it) { return it; }).map(function (it, k) {
           var pic = shots[it] ? '<img class="chipimg" src="' + esc(shots[it]) + '" alt="">' : (Object.keys(shots).length ? "" : "<i></i>"); // no grey box next to the solar threats
           return '<div class="chip' + (shots[it] ? " withimg" : "") + hl(it) + '" style="animation-delay:' + (0.6 + ci * 0.3 + k * 0.08) + 's">' + pic + esc(it) + "</div>";
         }).join("") + "</div></div>";
@@ -742,6 +751,49 @@
     $("[data-next]", scr).addEventListener("click", next);
     later(next, C.stepRevealSeconds * 1000);
   };
+
+  // Step summary as badges (idea A, Yael 2026-12-10). Timeline: the wheel fills and the points count up together,
+  // the two tags slide in, then the caught products land as badges one by one, then the missed ones fade in dimmed.
+  function revealBadges(st, score, before, label, last, shots, got, gotFirst) {
+    var all = [].concat.apply([], st.reveal.map(function (c) { return c.items || []; }));
+    var nGot = all.filter(function (n) { return got.indexOf(n) >= 0; }).length, frac = all.length ? nGot / all.length : 0;
+    var R = 200, CIRC = 2 * Math.PI * R, t0 = 0.35, ringDur = 1.4, gotAt = t0 + ringDur + 0.35, step = 0.32, k = 0, missAt;
+    var order = [];
+    st.reveal.forEach(function (c, ci) { gotFirst(c.items || [], function (n) { return n; }).forEach(function (n) { order.push({ c: ci, n: n, g: got.indexOf(n) >= 0 }); }); });
+    order.filter(function (o) { return o.g; }).forEach(function (o) { o.d = gotAt + (k++) * step; });
+    missAt = gotAt + k * step + 0.1; k = 0;
+    order.filter(function (o) { return !o.g; }).forEach(function (o) { o.d = missAt + (k++) * 0.12; });
+    var shelves = st.reveal.map(function (c, ci) {
+      var items = order.filter(function (o) { return o.c === ci; }), g = items.filter(function (o) { return o.g; }).length;
+      return '<div class="bshelf"><div class="blab"><span>' + esc(c.title) + "</span><em>" + g + " / " + items.length + '</em></div><div class="brow">' +
+        items.map(function (o) {
+          return '<div class="badge2 ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><img src="' + esc(shots[o.n]) + '" alt=""><span>' + esc(o.n) + "</span>" +
+            (o.g ? '<i class="bchk"></i>' : "") + "</div>";
+        }).join("") + "</div></div>";
+    }).join("");
+    var ring = '<div class="bwheel" style="--t0:' + t0 + "s;--rd:" + ringDur + 's"><svg viewBox="0 0 480 480"><defs><linearGradient id="bwg" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#000B41"/><stop offset=".55" stop-color="#002C8E"/><stop offset="1" stop-color="#4A66CF"/></linearGradient></defs>' +
+      '<circle class="bw-track" cx="240" cy="240" r="' + R + '"/><circle class="bw-arc" cx="240" cy="240" r="' + R + '" style="--c:' + CIRC.toFixed(1) + ";--f:" + (CIRC * (1 - frac)).toFixed(1) + '"/>' +
+      '<circle class="bw-dot" cx="240" cy="40" r="22"/></svg><div class="bw-in"><b class="num" data-pts>+0</b><span>' + esc(T.results.points || "points") + "</span></div></div>";
+    var tags = '<div class="btags"><span class="btag" style="--d:' + (t0 + 0.5) + 's"><b>' + nGot + " of " + all.length + "</b> products caught</span>" +
+      '<span class="btag" style="--d:' + (t0 + 0.7) + 's">Step <b>' + (S.step + 1) + "</b> of 5</span></div>";
+    var scr = el(shell({ total: before,
+      box: '<div class="reveal rbadges"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
+      foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
+    stage.appendChild(scr);
+    var tEl = $("[data-total]", scr), pEl = $("[data-pts]", scr), dot = $(".bw-dot", scr), start = performance.now();
+    function ease(x) { return 1 - Math.pow(1 - x, 3); }
+    function count(now) {
+      var x = Math.max(0, Math.min(1, (now - start - t0 * 1000) / (ringDur * 1000))), e = ease(x);
+      pEl.textContent = "+" + Math.round(score * e); tEl.textContent = Math.round(before + score * e);
+      dot.setAttribute("transform", "rotate(" + (360 * frac * e) + " 240 240)"); // the bright dot rides the end of the arc
+      if (x < 1) frame(count); else scr.querySelector(".bwheel").classList.add("done");
+    }
+    frame(count);
+    function next() { if (last) { finish(); } else { go("nextstep"); } }
+    $("[data-next]", scr).addEventListener("click", next);
+    later(next, C.stepRevealSeconds * 1000);
+  }
 
   /* 7 · Next step transition: the next circle fills, the next step name sweeps in */
   screens.nextstep = function () {
