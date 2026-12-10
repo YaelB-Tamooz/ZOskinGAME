@@ -154,14 +154,17 @@
       finger.classList.remove("on"); prod.classList.remove("on");
       cs[1].style.transition = "none"; cs[1].style.opacity = "1";
     }
-    // cream (Yael's reference, 2026-12-10): soft, translucent round dabs that overlap and build up a pale layer,
-    // each with a slightly brighter rim, laid every DAB px along the stroke
-    var travel = 1e9, lx = 0, ly = 0, DAB = R * 0.42;
+    // cream exactly as in the minigame (Yael, 2026-12-10): the new skin shows with a clear edge, and a pale cream sheen
+    // is laid every R/3 px (the game's brush step) and melts away in about 0.5 s behind the product
+    var travel = 1e9, lx = 0, ly = 0, DAB = R / 3, fadeAcc = 0;
     function dab(x, y) {
-      var rr = R * (1.02 + Math.random() * 0.12), gr = gc.createRadialGradient(x, y, rr * 0.2, x, y, rr);
-      gr.addColorStop(0, "rgba(255,247,242,.16)"); gr.addColorStop(0.82, "rgba(255,244,238,.2)");
-      gr.addColorStop(0.95, "rgba(255,250,247,.28)"); gr.addColorStop(1, "rgba(255,250,247,0)");
-      gc.fillStyle = gr; gc.beginPath(); gc.arc(x, y, rr, 0, Math.PI * 2); gc.fill();
+      gc.globalCompositeOperation = "source-over"; gc.fillStyle = "rgba(255,246,240,.32)";
+      gc.beginPath(); gc.arc(x, y, R, 0, Math.PI * 2); gc.fill();
+    }
+    function melt(dt) { // same fade as the game's tick
+      fadeAcc += dt; if (fadeAcc <= 32) return;
+      gc.globalCompositeOperation = "destination-out"; gc.fillStyle = "rgba(0,0,0," + Math.min(1, fadeAcc / 260) + ")";
+      gc.fillRect(0, 0, W, H); gc.globalCompositeOperation = "source-over"; fadeAcc = 0;
     }
     function stamp(x, y) {
       travel += Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)); lx = x; ly = y;
@@ -183,7 +186,7 @@
     var last = 0, acc = 0;
     function loop(now) {
       if (!box.isConnected) return; // the screen changed: stop the demo
-      var dt = last ? Math.min(50, now - last) : 16; last = now;
+      var dt = last ? Math.min(50, now - last) : 16; last = now; melt(dt);
       if (t0 > 0) { t0 -= dt; if (t0 <= 0) reset(); }
       else if (i === 0 && acc === 0) { acc = 1; place(pts[0][0], pts[0][1]); finger.classList.add("on", "down"); prod.classList.add("on"); }
       else if (i < pts.length - 1) {
