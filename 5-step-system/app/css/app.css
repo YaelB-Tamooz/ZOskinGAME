@@ -1638,3 +1638,5 @@ body {
 .ssf-t .ss-cd { top: 1861px !important; }
 /* "Race against the CLOCK": CLOCK zooms in right after the black line (Yael, 2026-12-10; was .8 s delay) */
 .ss .frame.on.ssf-t .ss-t .blue { animation-delay: .55s; }
+/* "ZO® PROTOCOL" frame: both game videos come in together with ZO® PROTOCOL (Yael, 2026-12-10; were 1.75 s + stagger) */
+.ss .frame.on.ssf-d .ssv2, .ss .frame.on.ssf-d .ssv2 + .ssv2 { animation-delay: 1.05s; }
