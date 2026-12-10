@@ -1906,4 +1906,6 @@ body {
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: zNumShine 3.2s ease-in-out infinite; }
 .zn2 i { animation-delay: .5s; } .zn3 i { animation-delay: 1s; }
 @keyframes zNumShine { 0%, 35% { background-position: 130% 0, 0 0; } 75%, 100% { background-position: -30% 0, 0 0; } }
+/* v2.27 (Yael, 2026-12-10): step 4 demo block (photo, card, caption) moved up 15% of its area (about 227 px) to leave a margin at the bottom */
+.sh-hint:has(.sh-demo.photo) { transform: translateY(-15%); }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
