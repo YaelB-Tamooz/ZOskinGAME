@@ -93,8 +93,10 @@
     var m1b = CX - 0.5 * LANE_W, m2b = CX + 0.5 * LANE_W, m1t = CX - 0.5 * LANE_W * PERS, m2t = CX + 0.5 * LANE_W * PERS;
     // Road v2 (Yael, 2026-12-09): a tinted surface that gets stronger towards the player, ZO Blue edges with a glow
     road.innerHTML = '<svg width="' + W + '" height="' + FH + '" viewBox="0 0 ' + W + " " + FH + '">' +
-      '<defs><linearGradient id="rnRoadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6D6D6" stop-opacity="0"/><stop offset=".55" stop-color="#D6D6D6" stop-opacity=".35"/><stop offset="1" stop-color="#D6D6D6" stop-opacity=".7"/></linearGradient></defs>' +
+      '<defs><linearGradient id="rnRoadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6D6D6" stop-opacity="0"/><stop offset=".55" stop-color="#D6D6D6" stop-opacity=".35"/><stop offset="1" stop-color="#D6D6D6" stop-opacity=".7"/></linearGradient>' +
+      '<linearGradient id="rnRoadB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A66CF" stop-opacity="0"/><stop offset=".55" stop-color="#4A66CF" stop-opacity=".35"/><stop offset="1" stop-color="#002C8E" stop-opacity=".55"/></linearGradient></defs>' +
       '<path class="f" d="M' + tl + " " + HOR + " L" + tr + " " + HOR + " L" + br + " " + FH + " L" + bl + " " + FH + 'Z"/>' +
+      '<path class="fb" d="M' + tl + " " + HOR + " L" + tr + " " + HOR + " L" + br + " " + FH + " L" + bl + " " + FH + 'Z"/>' + // blue glow on a catch (Yael, 2026-12-10)
       '<path class="g" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
       '<path class="e" d="M' + tl + " " + HOR + " L" + bl + " " + FH + " M" + tr + " " + HOR + " L" + br + " " + FH + '"/>' +
       '<path class="d" d="M' + m1t + " " + HOR + " L" + m1b + " " + FH + " M" + m2t + " " + HOR + " L" + m2b + " " + FH + '"/></svg>';
@@ -156,7 +158,7 @@
       it.done = true;
       var x = laneX(lane, 1);
       if (!it.threat) {
-        got[it.el._nm] = 1; score += POINTS.hit; if (rings < 3) { rings += 1; showRings(); } pop("glow"); ctx.float(x, FT + AV_Y - 300, "+" + POINTS.hit);
+        got[it.el._nm] = 1; road.classList.remove("flash"); void road.offsetWidth; road.classList.add("flash"); score += POINTS.hit; if (rings < 3) { rings += 1; showRings(); } pop("glow"); ctx.float(x, FT + AV_Y - 300, "+" + POINTS.hit);
         it.el.classList.add("in");
       } else if (rings > 0) {
         rings -= 1; showRings(); pop("block"); ctx.float(x, FT + AV_Y - 300, "Blocked!");
