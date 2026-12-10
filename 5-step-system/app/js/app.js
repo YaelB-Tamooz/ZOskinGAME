@@ -745,6 +745,18 @@
         { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
+    // Steps 4 and 5 in the same design (Yael, 2026-12-10): the wheel fills to the products matched or caught, the tags
+    // give that count and the bonus (ranges completed in step 4, glow bonus in step 5), then the products as badges.
+    if (S.step === 3 && got && Object.keys(shots).length) {
+      var s4 = S.stats || { ranges: 0, bonus: 0 }, n4 = st.reveal[0].items.filter(function (n) { return got.indexOf(n) >= 0; }).length;
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, {
+        tags: ["<b>" + n4 + " of " + st.reveal[0].items.length + "</b> products matched"].concat(s4.ranges ? ["<b>" + s4.ranges + "</b> range" + (s4.ranges > 1 ? "s" : "") + " completed"] : []) });
+    }
+    if (S.step === 4 && got && Object.keys(shots).length) {
+      var s5 = S.stats || { bonus: 0 }, n5 = st.reveal[0].items.filter(function (n) { return got.indexOf(n) >= 0; }).length;
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { cls: "bwrap",
+        tags: ["<b>" + n5 + " of " + st.reveal[0].items.length + "</b> products caught"].concat(s5.bonus ? ["<b>+" + s5.bonus + "</b> glow bonus"] : []) });
+    }
     var cats = st.reveal.map(function (c, ci) {
       if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + gotFirst(st.pairs || [], function (p) { return p.product; }).map(function (p, k) {
         return '<div class="prow' + hl(p.product) + '" style="animation-delay:' + (0.6 + k * 0.08) + 's"><span class="pc">' + esc(p.concern.toUpperCase()) + '</span><span class="pa">\u2192</span>' +
@@ -824,6 +836,8 @@
     var st = T.steps[i], names = [];
     if (i === 2) S.stats = { bonus: 0 };
     if (i === 1) { S.stats = { pct: 100, bonus: 12 }; return (st.products || []).map(function (p) { return p.name; }); } // game 2: both products applied, full cover
+    if (i === 3) { S.stats = S.stats || { ranges: 1, bonus: 20 }; return (st.products || []).map(function (p) { return p.name; }); } // game 4: the range completed once
+    if (i === 4) S.stats = S.stats || { bonus: 10 };
     if ([0, 2, 4].indexOf(i) < 0) return null; // games 1, 3 and 5 report what was caught or matched
     if (st.pairs && st.pairs.length) return st.pairs.filter(function (p, k) { return k % 3 !== 2; }).map(function (p) { return p.product; });
     (st.reveal || []).forEach(function (c) { (c.items || []).forEach(function (n, k) { if ((k + 1) % 4 !== 0 && !(c.items.length === 3 && k === 1)) names.push(n); }); });

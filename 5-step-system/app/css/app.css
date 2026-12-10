@@ -1792,3 +1792,5 @@ body {
 .sh-demo.photo .sh-dfinger { left: 580px; top: 770px; animation-name: shDemoFingerR; }
 @keyframes shDemoCardR { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-297px, -430px) scale(1.25); opacity: 1; } 56%, 90% { transform: translate(-297px, -430px) scale(1.25); opacity: 0; } 100% { transform: none; opacity: 0; } }
 @keyframes shDemoFingerR { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-297px, -430px); opacity: 1; } 58%, 92% { transform: translate(-297px, -430px); opacity: 0; } 100% { transform: none; opacity: 0; } }
+/* v2.11 (Yael, 2026-12-10): steps 4 and 5 summaries in the badge design; step 5's 5 products wrap 3 + 2 */
+.rbadges.bwrap .brow { flex-wrap: wrap; row-gap: 30px; width: 1245px; }

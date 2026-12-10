@@ -187,6 +187,6 @@
       bonus = rings * POINTS.ring;
       if (bonus) ctx.float(laneX(lane, 1), FT + AV_Y - 300, "Glow +" + bonus);
     }
-    return { tick: tick, end: end, score: function () { return score + bonus; }, got: function () { return Object.keys(got); } }; // caught products, for the summary (Yael 2026-12-01)
+    return { tick: tick, end: end, score: function () { return score + bonus; }, got: function () { return Object.keys(got); }, stats: function () { return { bonus: bonus }; } }; // caught products, for the summary (Yael 2026-12-01)
   };
 })();

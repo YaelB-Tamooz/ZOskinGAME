@@ -57,6 +57,7 @@
     var PAD = 105, TOP = 340, TRAY_H = 560, GAP = 40;
     var PH = H - TOP - TRAY_H - 140, PW = W - 2 * PAD; // poster box
     var score = 0, alive = true, pi = -1, left = 0, slots = [], cards = [], drag = null;
+    var matched = {}, ranges = 0; // summary data (Yael, 2026-12-10)
 
     var poster = mk("sh-poster"); poster.style.cssText = "left:" + PAD + "px;top:" + TOP + "px;width:" + PW + "px;height:" + PH + "px";
     area.appendChild(poster);
@@ -147,9 +148,10 @@
       d.ghost.remove(); d.card.classList.remove("lift");
       if (target && target.p === d.k) {
         target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
+        matched[products[d.k].name] = 1; // for the summary (v2.11)
         score += POINTS.hit; ctx.float(d.x, d.y - 120, "+" + POINTS.hit);
         if (--left === 0) {
-          score += POINTS.poster; poster.classList.add("done");
+          score += POINTS.poster; poster.classList.add("done"); ranges += 1;
           ctx.float(PAD + PW / 2, TOP + PH / 2, "Range complete +" + POINTS.poster);
           ctx.later(function () { if (alive) next(); }, ph ? 1800 : 1100);
         }
@@ -164,7 +166,9 @@
     return {
       tick: function () {},
       end: function () { alive = false; if (drag) { drag.ghost.remove(); drag = null; } },
-      score: function () { return score; }
+      score: function () { return score; },
+      got: function () { return Object.keys(matched); },
+      stats: function () { return { ranges: ranges, bonus: ranges * POINTS.poster }; }
     };
   };
 })();
