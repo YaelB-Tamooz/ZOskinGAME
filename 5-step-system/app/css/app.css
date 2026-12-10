@@ -1700,3 +1700,6 @@ body {
 .bwheel .bw-dot { r: 12px; stroke-width: 5; }
 /* v1.97 instruction 2 demo: cream layer of soft overlapping dabs (Yael's reference, 2026-12-10) */
 .sk-mini .sk-c2 { pointer-events: none; }
+/* v2.01 minigame 3: no shadow under or around the products (Yael, 2026-12-10) */
+.gbox .mt-card.p .mt-pk::after, .mt-card .mt-pk::after { display: none !important; }
+.mt-pk img, .mt-pk svg { filter: none !important; }
