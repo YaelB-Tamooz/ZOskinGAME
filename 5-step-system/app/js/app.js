@@ -98,7 +98,7 @@
     [2, 1, 0].forEach(function (k) { // revealed 3rd, 2nd, then 1st
       var s = top3[k];
       h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '"><b>' + (s ? esc(shownName(s)) : "&nbsp;") +
-        "</b><span>" + (s ? s.score + " " + esc(T.results.points) : "&nbsp;") + '</span></div><b class="zpod-n zn' + (k + 1) + '">' + (k + 1) + "</b>";
+        "</b><span>" + (s ? s.score + " " + esc(T.results.points) : "&nbsp;") + '</span></div><b class="zpod-n zn' + (k + 1) + '"><i>' + (k + 1) + "</i></b>"; // <i>: gradient + moving shine (v2.26)
     });
     return h + "</div>";
   }

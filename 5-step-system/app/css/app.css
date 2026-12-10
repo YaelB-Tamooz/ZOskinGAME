@@ -1898,4 +1898,12 @@ body {
 .sh-demo.photo .sh-dprod { animation-name: shDemoCardW; }
 @keyframes shDemoCardW { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-381px, -495px) scale(1.6); opacity: 1; } 56%, 90% { transform: translate(-381px, -495px) scale(1.6); opacity: 0; } 100% { transform: none; opacity: 0; } }
 @keyframes shDemoFingerW { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-381px, -495px); opacity: 1; } 58%, 92% { transform: translate(-381px, -495px); opacity: 0; } 100% { transform: none; opacity: 0; } }
+/* v2.26 (Yael, 2026-12-10): podium numbers 1 2 3 in the ZO gradient (navy -> ZO Blue -> light blue) with a soft white
+   shine that sweeps across them every 3.2 s, staggered per place. Used on the results podium and the screensaver TOP 3. */
+.zpod-n i { font-style: normal; display: inline-block; font-weight: 600; padding: 0 .06em;
+  background-image: linear-gradient(105deg, transparent 34%, rgba(255,255,255,.95) 50%, transparent 66%), linear-gradient(160deg, #000B41 0%, #002C8E 50%, #4A66CF 100%);
+  background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 130% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: zNumShine 3.2s ease-in-out infinite; }
+.zn2 i { animation-delay: .5s; } .zn3 i { animation-delay: 1s; }
+@keyframes zNumShine { 0%, 35% { background-position: 130% 0, 0 0; } 75%, 100% { background-position: -30% 0, 0 0; } }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
