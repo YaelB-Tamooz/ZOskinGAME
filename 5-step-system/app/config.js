@@ -10,7 +10,7 @@ window.ZO_CONFIG = {
   nextStepMs: 1100,             // transition to the next step
   idleSeconds: 30,              // no touch on registration or instruction screens (never during a game)
   idleCountdownSeconds: 10,     // "Still there?" countdown (copy review 2026-11-29: 10 s)
-  resultsSeconds: 12,           // results and leaderboard, then back to the screensaver (Thank you removed 2026-11-29; 2 s longer, Yael 2026-12-10)
+  resultsSeconds: 17,           // results and leaderboard, then back to the screensaver (Thank you removed 2026-11-29; 12 s then 17 s, Yael 2026-12-10)
   thankYouSeconds: 8,           // Thank you, then back to the screensaver
   attractFrameSeconds: 4.5,     // every screensaver frame 4.5 s (Yael, 2026-12-09: slower text, longer frames; was 3 s)
   attractTextSpeed: 0.667,      // playback rate of all screensaver text animations: 0.667 = 1.5x slower (Yael, 2026-12-09)
