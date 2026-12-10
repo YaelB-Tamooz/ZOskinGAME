@@ -1826,4 +1826,29 @@ body {
 .results3 .zpod-l.me b, .results3 .zpod-l.me span { animation: zMeLabW .3s linear 3.95s both; }
 @keyframes zMePill { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 @keyframes zMeLabW { to { color: #fff; } }
+/* v2.17 (Yael, 2026-12-10): results header. The 5 step circles start as outlines and complete one by one, every
+   0.3 s from 0.3 s: each pops like a badge, fills ZO Blue, its number turns into a white check and a ring bursts out;
+   the line between them fills in step with them. "Regime completed" rises in letter by letter over the same 1.5 s.
+   The two score pills follow right after (1.6 s and 1.75 s). */
+.results3 .zcircles::before { background: var(--silver); animation: zLine .4s ease-out both; }
+.results3 .zcircles::after { content: ""; position: absolute; left: 50%; width: 750px; margin-left: -375px; top: 66px; height: 3px; background: var(--blue);
+  transform-origin: left; animation: zProg 1.2s linear .3s both; }
+@keyframes zProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.results3 .zcircles span { z-index: 1; background: #fff; color: #9A9A9A; box-shadow: inset 0 0 0 5px var(--silver);
+  animation: zPop .35s cubic-bezier(.3,1.6,.5,1) calc(var(--k) * .05s) both, zBadge .55s cubic-bezier(.3,1.5,.5,1) calc(.3s + var(--k) * .3s) forwards; }
+@keyframes zBadge { 0% { transform: scale(1); } 40% { transform: scale(1.28); background: var(--blue); color: #fff; box-shadow: inset 0 0 0 0 var(--silver), 0 0 0 0 rgba(0,44,142,.35); }
+  100% { transform: scale(1); background: var(--blue); color: #fff; box-shadow: inset 0 0 0 0 var(--silver), 0 0 0 0 rgba(0,44,142,0); } }
+.results3 .zcircles span em { font-style: normal; animation: zNumOut .2s linear calc(.42s + var(--k) * .3s) forwards; }
+.results3 .zcircles span .zck { position: absolute; width: 74px; height: 74px; color: #fff; opacity: 0; transform: scale(.3);
+  animation: zChkIn .35s cubic-bezier(.3,1.6,.5,1) calc(.45s + var(--k) * .3s) forwards; }
+@keyframes zNumOut { to { opacity: 0; transform: scale(.4); } }
+@keyframes zChkIn { to { opacity: 1; transform: scale(1); } }
+.results3 .zcircles span::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 6px solid var(--blue); opacity: 0;
+  animation: zRing .7s ease-out calc(.38s + var(--k) * .3s) forwards; }
+@keyframes zRing { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+.results3 .ztitle.zt2 { animation: none; }
+.zt2 .zw { display: inline-block; white-space: nowrap; }
+.zt2 i { font-style: normal; display: inline-block; animation: zLetter .45s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--j) * .08s) both; }
+@keyframes zLetter { from { transform: translateY(70px); opacity: 0; filter: blur(6px); } to { transform: none; opacity: 1; filter: none; } }
+.results3 .zp1 { animation-delay: 1.6s; } .results3 .zp2 { animation-delay: 1.75s; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }

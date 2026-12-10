@@ -896,17 +896,23 @@
         '<span class="nm">' + esc(shownName(b[i])) + '</span><span class="pt">'  + b[i].score + " " + esc(R.Points) + "</span>" + (i === idx ? '<span class="shine"></span>' : "") + "</div>";
     }
     var circles = "";
-    for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '">' + (ci + 1) + "</span>";
+    // v2.17 (Yael, 2026-12-10): the 5 steps complete one by one like badges (number -> check, ZO Blue fill, a ring burst)
+    // while "Regime completed" writes itself in letter by letter over the same time.
+    var CHK = '<svg class="zck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '"><em>' + (ci + 1) + "</em>" + CHK + "</span>";
+    var tl = 0, titleHtml = esc(R.title).split(" ").map(function (w) {
+      return '<span class="zw">' + w.split("").map(function (ch) { return '<i style="--j:' + (tl++) + '">' + ch + "</i>"; }).join("") + "</span>";
+    }).join(" ");
     var scr = el('<div class="screen results3' + (idx >= 0 && idx < 3 ? " ontop" : "") + '">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<div class="zcircles">' + circles + "</div>" +
-      '<h1 class="ztitle">' + esc(R.title) + "</h1>" +
+      '<h1 class="ztitle zt2" aria-label="' + esc(R.title) + '">' + titleHtml + "</h1>" +
       '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
       '<div class="zpill zp2"><span>' + esc(R.ranked) + " <b>" + ordinal(rank) + " " + esc(R.place) + "</b> " + esc(R.onBoard) + "</span></div>" +
       zoPodium(b.slice(0, 3), idx) +
       '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div></div>");
     stage.appendChild(scr);
-    var c = $("[data-count]", scr), t0 = performance.now() + 500;
+    var c = $("[data-count]", scr), t0 = performance.now() + 1700; // counts once its pill is in (v2.17)
     function count(now) { var k = Math.max(0, Math.min(1, (now - t0) / 1200)); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
     frame(count);
     // The Thank you screen was removed (copy review 2026-11-29): results go straight back to the screensaver.
