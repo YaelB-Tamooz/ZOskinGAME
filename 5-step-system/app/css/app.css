@@ -1692,3 +1692,6 @@ body {
 .badge2 img { height: 225px; }
 .rbadges .blab em { display: none; } /* category counts removed (Yael, 2026-12-10) */
 .ct-field .ct-prod { transform-origin: 50% 100%; } /* the 10% smaller products keep their bottom on the fall line (2026-12-10) */
+/* Points wheel: ring 35% thinner (Yael, 2026-12-10; was 40), the dot at its tip scaled to match */
+.bwheel .bw-track, .bwheel .bw-arc { stroke-width: 26; }
+.bwheel .bw-dot { r: 15px; stroke-width: 6.5; }
