@@ -131,7 +131,7 @@ window.ZO_CONTENT = {
         { name: "Soothing Hydro Mist", img: "assets/game5/soothing-hydro-mist.png" },
         { name: "Renewal Creme", img: "assets/game5/renewal-creme.png" },
         { name: "Recovery Creme", img: "assets/game5/recovery-creme.png" },
-        { name: "Hydrating Creme", img: "assets/game5/hydrating-creme.png" }
+        { name: "Hydrating Cr\u00e8me", img: "assets/game5/hydrating-creme.png" } // name and image locked as is (Yael 2026-12-10)
       ],
       // The poster is Yael's photo (2026-11-30): the shadow version first, each matched product turns into its real
       // photo cut-out (x, y, w, h = the cut-out's box as fractions of the photo). Completed, the whole photo shows.
@@ -150,7 +150,7 @@ window.ZO_CONTENT = {
         [{ p: 3, x: 0.11, y: 0.5, h: 0.76 }, { p: 2, x: 0.35, y: 0.64, h: 0.44 }, { p: 1, x: 0.63, y: 0.3, h: 0.32 }, { p: 0, x: 0.89, y: 0.52, h: 0.74 }]
       ],
       reveal: [
-        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Creme"] }
+        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Cr\u00e8me"] }
       ]
     },
     { // Step 5 since 2026-12-02
