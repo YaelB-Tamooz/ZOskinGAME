@@ -1636,3 +1636,5 @@ body {
 /* Screensaver TIME'S UP tag: 20% smaller (212px) and lower, overlapping only the bottom 15% of the timer bar (Yael, 2026-12-10) */
 .ssf-t .ss-stamp { font-size: 212px; }
 .ssf-t .ss-cd { top: 1861px !important; }
+/* "Race against the CLOCK": CLOCK zooms in right after the black line (Yael, 2026-12-10; was .8 s delay) */
+.ss .frame.on.ssf-t .ss-t .blue { animation-delay: .55s; }
