@@ -21,7 +21,7 @@
   var THREATS = ["UVB", "UVA", "IR-A", "HEV"];
   // Each threat has its own look (Yael, 2026-11-29), ZO palette only, the name always in the middle:
   // UVB = navy sun with short sharp rays (spins), UVA = ZO Blue sun with long thin rays (pulses),
-  // IR-A = Dark Grey disc with heat waves (wobbles), HEV = Carbon Black hexagon, like a screen (flickers).
+  // IR-A = Dark Grey disc with heat waves (wobbles), HEV = Carbon Black hexagon (flickers); the small screen outline inside was removed (Yael 2026-12-10).
   function rays(n, r1, r2, w) {
     var d = "";
     for (var k = 0; k < n; k++) {
@@ -37,7 +37,7 @@
     "UVB": '<path class="rn-rays" d="' + rays(12, 78, 118, 14) + '" fill="#000B41"/><circle cx="120" cy="120" r="82" fill="#000B41"/>',
     "UVA": '<path class="rn-rays" d="' + rays(16, 80, 120, 5) + '" fill="#1A1A1A"/><circle cx="120" cy="120" r="80" fill="#1A1A1A"/><circle cx="120" cy="120" r="66" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="4"/>',
     "IR-A": '<circle cx="120" cy="120" r="100" fill="#2B2B2B"/><path d="M58 70 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 M58 176 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#E3E3E3" stroke-width="6" stroke-linecap="round"/>',
-    "HEV": '<path d="M120 12 L213 66 L213 174 L120 228 L27 174 L27 66 Z" fill="#151515"/><rect x="62" y="52" width="116" height="80" rx="8" fill="none" stroke="#E3E3E3" stroke-opacity=".5" stroke-width="5"/>'
+    "HEV": '<path d="M120 12 L213 66 L213 174 L120 228 L27 174 L27 66 Z" fill="#151515"/>'
   };
   function threatHtml(t) {
     return '<div class="rn-th rn-th-' + t.replace("-", "").toLowerCase() + '"><svg viewBox="0 0 240 240" aria-hidden="true">' + TH_SVG[t] + "</svg><b>" + t + "</b></div>";
