@@ -116,9 +116,9 @@
     // path: 5 zigzag strokes from top to bottom, like a player painting
     var pts = [], rows = 5;
     for (var r = 0; r < rows; r++) {
-      var y = H * (0.12 + 0.76 * r / (rows - 1));
+      var y = H * (0.07 + 0.86 * r / (rows - 1)); // strokes reach the top and bottom edges (Yael, 2026-12-10: no bare gaps)
       for (var k = 0; k <= 24; k++) {
-        var t = k / 24, x = r % 2 ? W * (0.9 - 0.8 * t) : W * (0.1 + 0.8 * t);
+        var t = k / 24, x = r % 2 ? W * (0.97 - 0.94 * t) : W * (0.03 + 0.94 * t); // and the left and right edges
         pts.push([x, y + Math.sin(t * Math.PI * 2 + r) * 26]);
       }
     }
@@ -129,6 +129,7 @@
       cover(ga, img("after", false)); cover(gb, img("before", true));
       grid = new Uint8Array(G * G); covered = 0; i = 0; t0 = 0; pill.textContent = "Coverage: 0%";
       finger.classList.remove("on"); prod.classList.remove("on");
+      cs[1].style.transition = "none"; cs[1].style.opacity = "1";
     }
     function stamp(x, y) {
       gb.globalCompositeOperation = "destination-out"; gb.fillStyle = "#000";
@@ -159,7 +160,11 @@
           for (var s = 1; s <= 4; s++) stamp(a[0] + (b[0] - a[0]) * s / 4, a[1] + (b[1] - a[1]) * s / 4);
           i++; place(b[0], b[1]);
         }
-      } else { finger.classList.remove("on", "down"); prod.classList.remove("on"); t0 = PAUSE; acc = 0; }
+      } else {
+        finger.classList.remove("on", "down"); prod.classList.remove("on"); t0 = PAUSE; acc = 0;
+        // whatever bare skin is left fades out, so the demo always ends fully covered (Yael, 2026-12-10)
+        cs[1].style.transition = "opacity .45s ease-out"; cs[1].style.opacity = "0"; pill.textContent = "Coverage: 100%";
+      }
       requestAnimationFrame(loop);
     }
     reset(); requestAnimationFrame(loop);
