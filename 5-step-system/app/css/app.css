@@ -1781,3 +1781,14 @@ body {
 .mt-demo2 { width: 955px; height: 869px; }
 .mt-d2in { transform: scale(.759); }
 .mt-hint .mt-cap { font-size: 69px; }
+/* v2.10 (Yael, 2026-12-10): game 4 demo card = the game's tray card (lavender #DFE2F3, packshot, name in ZO Blue),
+   with Recovery Creme; the product lifts off and lands on the Recovery Creme jar shadow. */
+.sh-demo.photo .sh-dcard.tray { left: 460px; top: 690px; width: 380px; height: 460px; padding: 0 20px 34px; box-sizing: border-box; background: #DFE2F3; box-shadow: none;
+  flex-direction: column; justify-content: flex-end; color: var(--step-blue); font-size: 50px; line-height: 1.15; text-align: center; }
+.sh-dcard.tray .sh-pk { flex: none; height: 300px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.sh-dcard.tray .sh-pk img { height: 230px; max-height: 230px; width: auto; }
+.sh-demo.photo .sh-dprod { left: 460px; top: 690px; width: 380px; height: 300px; animation-name: shDemoCardR; }
+.sh-demo.photo .sh-dprod img { height: 230px; }
+.sh-demo.photo .sh-dfinger { left: 580px; top: 770px; animation-name: shDemoFingerR; }
+@keyframes shDemoCardR { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-297px, -430px) scale(1.25); opacity: 1; } 56%, 90% { transform: translate(-297px, -430px) scale(1.25); opacity: 0; } 100% { transform: none; opacity: 0; } }
+@keyframes shDemoFingerR { 0%, 15% { transform: none; opacity: 1; } 50% { transform: translate(-297px, -430px); opacity: 1; } 58%, 92% { transform: translate(-297px, -430px); opacity: 0; } 100% { transform: none; opacity: 0; } }

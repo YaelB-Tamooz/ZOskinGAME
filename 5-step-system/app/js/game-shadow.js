@@ -34,13 +34,15 @@
     if (st.photo) [st.photo.shadow, st.photo.real].concat(st.photo.slots.map(function (s) { return s.cut; }), pr.map(function (p) { return p.img; })).forEach(function (u) { if (u) new Image().src = u; }); // preload
     // With the photo (Yael, 2026-12-09): the demo uses the same realistic poster as the game (shadows, cream, drops),
     // cropped to its top; the Soothing Hydro Mist card is dragged onto its shadow, which turns into the real photo.
-    var ps = st.photo && st.photo.slots.filter(function (s) { return s.p === 0; })[0];
+    // Since v2.10 (Yael, 2026-12-10) the dragged product is Recovery Creme, on the same lavender card as the game tray.
+    var DP = 2; a = pr[DP] || a;
+    var ps = st.photo && st.photo.slots.filter(function (s) { return s.p === DP; })[0];
     if (ps) {
       var pct = function (v) { return (v * 100).toFixed(2) + "%"; };
       return '<div class="sh-hint"><div class="sh-demo photo"><div class="sh-dposter ph"><div class="sh-dwin">' +
         '<img class="sh-dbg" src="' + esc(st.photo.shadow) + '" alt="">' +
         '<img class="sh-dcut" src="' + esc(ps.cut) + '" alt="" style="left:' + pct(ps.x) + ";top:" + pct(ps.y) + ";width:" + pct(ps.w) + ";height:" + pct(ps.h) + '">' +
-        '</div></div><div class="sh-dcard">' + pack(a) + '</div><div class="sh-dprod">' + pack(a) + '</div><div class="sh-dfinger"></div></div>' +
+        '</div></div><div class="sh-dcard tray"><div class="sh-pk">' + pack(a) + '</div><span>' + esc(a.name) + '</span></div><div class="sh-dprod">' + pack(a) + '</div><div class="sh-dfinger"></div></div>' +
         '<p class="sh-cap">' + esc(st.hint) + "</p></div>";
     }
     return '<div class="sh-hint"><div class="sh-demo">' +
