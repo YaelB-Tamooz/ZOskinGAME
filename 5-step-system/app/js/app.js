@@ -795,6 +795,16 @@
     later(next, C.stepRevealSeconds * 1000);
   }
 
+  // Preview menu only (2026-12-10): a sample of caught products so a summary opened from the menu shows caught and missed,
+  // like after a real game (every 4th product of a group missed, so step 1 matches idea A: 7 of 9).
+  function sampleGot(i) {
+    if ([0, 2, 4].indexOf(i) < 0) return null; // only games 1, 3 and 5 report what was caught or matched
+    var st = T.steps[i], names = [];
+    if (st.pairs && st.pairs.length) return st.pairs.filter(function (p, k) { return k % 3 !== 2; }).map(function (p) { return p.product; });
+    (st.reveal || []).forEach(function (c) { (c.items || []).forEach(function (n, k) { if ((k + 1) % 4 !== 0 && !(c.items.length === 3 && k === 1)) names.push(n); }); });
+    return st.products && st.products.length ? names : null;
+  }
+
   /* 7 · Next step transition: the next circle fills, the next step name sweeps in */
   screens.nextstep = function () {
     S.step += 1;
@@ -982,7 +992,7 @@
       closeOverlays();
       var tester = { username: "reviewer", email: "reviewer@test", country: "Other", test: true };
       if (m[2]) S = { player: tester, step: Math.max(0, Math.min(4, +m[2] - 1)), total: o.total || 0, scores: [], times: [], startedAt: Date.now() };
-      if (name === "reveal") { if (S) S.got = o.got || null; go("reveal", o.score != null ? o.score : 60); return true; }
+      if (name === "reveal") { if (S) S.got = o.got || sampleGot(S.step); go("reveal", o.score != null ? o.score : 60); return true; }
       if (name === "results" || name === "thanks") {
         S = { player: tester, step: 4, total: 290, scores: [60, 70, 50, 55, 55], times: [20, 20, 20, 20, 20], startedAt: Date.now() };
         var me = o.me || { username: "reviewer", score: 290, email: "reviewer@test", test: true };
