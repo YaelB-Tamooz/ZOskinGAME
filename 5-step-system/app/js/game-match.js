@@ -45,7 +45,7 @@
   // since v2.08 only 3 cards in one line: the concern and 2 products). A large finger taps a concern, it flies
   // into the first place, then taps its product, which flies into the second; they merge with the same confetti as
   // the game, the counter goes to 1/6, the pair flies to the counter, and the loop starts again.
-  var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.66 };
+  var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.759 };
   window.ZO_HINTS.correct = function (st) {
     // 3 cards in one line (Yael, 2026-12-10): the concern, another product, then its own product
     var ps = st.pairs || [], cx = function (k) { return k * (D.cw + D.gap); };

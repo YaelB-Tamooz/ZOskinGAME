@@ -1777,3 +1777,7 @@ body {
 /* v2.08 (Yael, 2026-12-10): instruction 3 demo with its 3 cards in one line */
 .mt-demo2 { height: 756px; }
 .mt-d2in { height: 1145px; }
+/* v2.09 (Yael, 2026-12-10): the whole instruction 3 demo 15% larger (scale .66 -> .759) */
+.mt-demo2 { width: 955px; height: 869px; }
+.mt-d2in { transform: scale(.759); }
+.mt-hint .mt-cap { font-size: 69px; }
