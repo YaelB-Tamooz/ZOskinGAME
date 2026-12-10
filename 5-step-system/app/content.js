@@ -104,7 +104,7 @@ window.ZO_CONTENT = {
     },
     {
       id: "correct", short: "Correct", name: "Correct", tagline: "Targeted repair and restoration",
-      game: "Find the match", goal: "**Match** each\n**concern** to its\nideal **product**!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09)
+      game: "Find the match", goal: "**Match** each\n**concern** to its\nideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted (Yael 2026-12-10)
       line: "Complete as many matches as you can", // Yael, 2026-12-01
       hint: "Tap a concern, then tap its product", // Yael, 2026-12-01
       // The 6 concerns and their products, as in Yael's list of 2026-12-01 (Oiliness and Retinol + Acne Complex removed; Acne -> Complexion Clarifying Serum).
@@ -123,7 +123,7 @@ window.ZO_CONTENT = {
     },
     { // Step 4 since 2026-12-02 (client, via Yael): Optimize before Protect
       id: "optimize", short: "Optimize", name: "Optimize", tagline: "Add-on care to boost and sustain results",
-      game: "Shadow match", goal: "**Complete** the\n**Optimize** range!", goalSize: 130, // Yael, 2026-12-01; size as the other games (2026-12-09)
+      game: "Shadow match", goal: "Complete the\n**Optimize** range!", goalSize: 130, // Yael, 2026-12-01; size as the other games (2026-12-09); "Complete" plain black (Yael 2026-12-10)
       line: "Match all products to reveal the range", // Yael, 2026-12-01
       hint: "Drag each product onto its shadow", // Yael, 2026-12-01
       // Real Optimize products and packshots from Yael (2026-11-30).
