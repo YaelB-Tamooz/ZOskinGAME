@@ -335,6 +335,10 @@
     // in the frame that just came in gets this playback rate, durations and delays alike.
     var RATE = C.attractTextSpeed || 1;
     function slow(f) { if (RATE === 1 || !f.getAnimations) return; getComputedStyle(f).opacity; f.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = RATE; }); }
+    // The pair that swaps in starts from its first frame (Yael 2026-12-10: games 2 and 3 used to appear near their end)
+    function restartShown(box) {
+      $$(box.classList.contains("setb") ? "video.sb" : "video.sa", box).forEach(function (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
+    }
     function previewFrame(f, frameLen) {
       $$("video", f).forEach(function (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
       var box = $(".ss-prev2", f); if (!box) return;
@@ -342,7 +346,7 @@
       // first swap 2.5 s after the cards have risen in (1.6 s of CSS, slowed by attractTextSpeed)
       var setMs = (C.attractClipSetSeconds || 2.5) * 1000, rise = 1600 / (RATE || 1);
       var t = rise + setMs; // no swap in the frame's last second, so the clips never flick just before the next frame
-      (function swap(ms) { if (t > frameLen - 1000) return; later(function () { if (!f.classList.contains("on")) return; box.classList.toggle("setb"); t += setMs; swap(setMs); }, ms); })(t);
+      (function swap(ms) { if (t > frameLen - 1000) return; later(function () { if (!f.classList.contains("on")) return; box.classList.toggle("setb"); restartShown(box); t += setMs; swap(setMs); }, ms); })(t);
     }
     function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); previewFrame(frames[i], frameMs(i)); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
