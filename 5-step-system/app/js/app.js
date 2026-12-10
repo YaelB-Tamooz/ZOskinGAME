@@ -900,8 +900,7 @@
     var circles = "";
     // v2.17 (Yael, 2026-12-10): the 5 steps complete one by one like badges (number -> check, ZO Blue fill, a ring burst)
     // while "Regime completed" writes itself in letter by letter over the same time.
-    var CHK = '<svg class="zck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '"><em>' + (ci + 1) + "</em>" + CHK + "</span>";
+    for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '"><em>' + (ci + 1) + "</em><i class=\"zsn\">" + (ci + 1) + "</i></span>" /* v2.30: numbers, not checks (Yael 2026-12-10) */;
     var scr = el('<div class="screen results3' + "" + '">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<div class="zcircles">' + circles + "</div>" +

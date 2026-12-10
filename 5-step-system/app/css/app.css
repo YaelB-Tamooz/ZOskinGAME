@@ -1922,4 +1922,16 @@ body {
 @keyframes zStepIn { 0% { transform: scale(2.8); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes zAchieve { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.1); } }
 @keyframes zProgSteps { 0%, 21.4% { transform: scaleX(0); } 35.7%, 42.9% { transform: scaleX(.25); } 57.1%, 64.3% { transform: scaleX(.5); } 78.6%, 85.7% { transform: scaleX(.75); } 100% { transform: scaleX(1); } }
+/* v2.30 (Yael, 2026-12-10): the stepper keeps its numbers: each ZO Blue disc zooms in carrying its white number (no check).
+   The player rows are faster: they come in from 6.4 s, 0.16 s apart (0.5 s each), and the player's row fills at 7.6 s
+   (was 6.6 s / 0.32 s / 8.6 s). */
+.zsn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; color: #fff; z-index: 1;
+  animation: zStepIn .6s cubic-bezier(.22,.7,.3,1) calc(.4s + var(--k) * .6s) both; }
+.results3 .zrow { animation: zRowIn .5s cubic-bezier(.2,.8,.2,1) calc(6.4s + var(--k) * .16s) both; }
+.results3 .zrow.me { animation: zRowIn .5s cubic-bezier(.2,.8,.2,1) calc(6.4s + var(--k) * .16s) both, zMePop .6s cubic-bezier(.3,1.4,.5,1) 7.7s forwards; }
+.results3 .zrow.me::after { animation: zMeFill .45s cubic-bezier(.6,0,.2,1) 7.6s both, zMeGlow 1.6s ease-in-out 8.1s 2; }
+.results3 .zrow.me .rk, .results3 .zrow.me .nm, .results3 .zrow.me .pt { animation: zMeTxt .25s linear 7.8s both; }
+.results3 .zrow.me .av { animation: zMeAv .25s linear 7.8s both; }
+.results3 .zrow.me .av svg { animation: zMeIcon .25s linear 7.8s both; }
+.results3 .zrow.me .shine::before { animation: zShine .9s ease-in-out 8.1s both; }
 @keyframes formShake { 10%, 90% { transform: translateX(-4px); } 20%, 80% { transform: translateX(8px); } 30%, 50%, 70% { transform: translateX(-16px); } 40%, 60% { transform: translateX(16px); } }
