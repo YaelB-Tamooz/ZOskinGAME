@@ -1,6 +1,6 @@
 /* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
    4 concern cards in one row on top and 4 product cards in one row below (products shuffled). Since v2.66 all
-   concern cards are ZO Blue and all product cards grey (no colour pairs); after a wrong try the right concern for the
+   concern cards are light blue (#C3D5FF) and all product cards grey (no colour pairs); after a wrong try the right concern for the
    product glows for about 1 s. Since v2.63 (Yael 2026-12-13): no round 2; when a pair is
    matched, its concern card comes back and the concern's second product is dealt in the freed places, until all 8 are matched.
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
@@ -52,7 +52,7 @@
   window.ZO_HINTS.correct = function (st) {
     // 3 cards in one line (Yael, 2026-12-10): the concern, another product, then its own product
     var ps = st.pairs || [], cx = function (k) { return k * (D.cw + D.gap); };
-    var cards = '<div class="mt-card c tone1" data-c="0" style="left:' + cx(0) + "px;top:" + D.top + 'px">' + cardHtml("c", ps[0]) + "</div>" +
+    var cards = '<div class="mt-card c tone0" data-c="0" style="left:' + cx(0) + "px;top:" + D.top + 'px">' + cardHtml("c", ps[0]) + "</div>" +
       '<div class="mt-card p tone2" style="left:' + cx(1) + "px;top:" + D.top + 'px">' + cardHtml("p", ps[1]) + "</div>" +
       '<div class="mt-card p tone2" data-p="0" style="left:' + cx(2) + "px;top:" + D.top + 'px">' + cardHtml("p", ps[0]) + "</div>";
     setTimeout(startMtDemo, 0);
@@ -132,8 +132,8 @@
       cells.push({ x: PAD + col * (CW + GAP), y: gridTop + (prod ? CH + RG : 0), w: CW, h: CH, el: null, kind: null, pair: null, tone: 0 });
     }
     function place(cell, kind, pair, tone, delay) {
-      // v2.66 (Yael 2026-12-13): no colour pairs any more: every concern card is ZO Blue (tone1), every product card grey (tone2)
-      var c = mk("mt-card " + kind + " tone" + (kind === "c" ? 1 : 2) + " in", cardHtml(kind, pair));
+      // v2.66 (Yael 2026-12-13): no colour pairs any more: every concern card is light blue (tone0, Yael's pick), every product card grey (tone2)
+      var c = mk("mt-card " + kind + " tone" + (kind === "c" ? 0 : 2) + " in", cardHtml(kind, pair));
       c.style.left = cell.x + "px"; c.style.top = cell.y + "px"; c.style.width = cell.w + "px"; c.style.height = cell.h + "px";
       c.style.animationDelay = (delay || 0) + "ms";
       cell.el = c; cell.kind = kind; cell.pair = pair; cell.tone = tone;
