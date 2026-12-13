@@ -112,7 +112,7 @@ window.ZO_CONTENT = {
       // the products below stay shuffled. Products and their images unchanged ("we keep our design").
       // 2 products per concern, played in 2 waves (Yael 2026-12-13, option A): wave 1 = the first product of each
       // concern (4 cards + 4 cards), wave 2 = the second products, dealt once wave 1 is all matched. One entry per match.
-      // Acne and Redness second products: TBD (Specs only; until they arrive wave 2 has 2 pairs and the game counts 0/6).
+      // Acne and Redness second products: TBD, shown as TBD cards (Yael 2026-12-13), so the game counts 0/8.
       // Images are small for now; HD versions to come from Yael.
       pairs: [
         { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },          // was Aging & Texture
@@ -120,7 +120,11 @@ window.ZO_CONTENT = {
         { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png" },
         { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" },                          // was Sensitivity & Redness
         { concern: "Anti-Aging", product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png", wave: 2 },
-        { concern: "Brightening", product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png", wave: 2 }
+        { concern: "Brightening", product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png", wave: 2 },
+        // TBD on screen (Yael 2026-12-13): the client has not named these yet; plain tube silhouette until the real
+        // products arrive. MUST be replaced before the event.
+        { concern: "Acne", product: "Acne product TBD", wave: 2, tbd: true },
+        { concern: "Redness", product: "Redness product TBD", wave: 2, tbd: true }
       ],
       reveal: [
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product
