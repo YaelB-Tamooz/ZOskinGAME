@@ -142,7 +142,7 @@
         var tn; do { tn = THREATS[Math.floor(Math.random() * THREATS.length)]; } while (tn === lastThreat); lastThreat = tn; // never the same threat twice in a row
         node = mk("rn-threat", threatHtml(tn));
       }
-      else { var pr = products[Math.floor(Math.random() * products.length)]; node = mk("rn-prod", '<img src="' + pr.img + '" alt="">' + rnName(pr.name)); node._nm = pr.name; } // halo removed, name always shown (Yael, 2026-11-29)
+      else { var pr = products[Math.floor(Math.random() * products.length)], src = pr.shades ? [pr.img].concat(pr.shades)[Math.floor(Math.random() * (pr.shades.length + 1))] : pr.img; node = mk("rn-prod", '<img src="' + src + '" alt="">' + rnName(pr.name)); node._nm = pr.name; } // halo removed, name always shown (Yael, 2026-11-29)
       field.appendChild(node);
       var speed = 1 / (3000 - 600 * Math.min(1, elapsed / dur)); // z per ms: about 3 s to arrive, 2.4 s at the end (slowed down again, Yael 2026-11-29)
       var it = { el: node, lane: l, z: 0.08, v: speed, threat: threat, done: false };

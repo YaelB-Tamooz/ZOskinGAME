@@ -841,7 +841,7 @@
     var ring = '<div class="bwheel" style="--t0:' + t0 + "s;--rd:" + ringDur + 's"><svg viewBox="0 0 480 480"><defs><linearGradient id="bwg" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="#000B41"/><stop offset=".55" stop-color="#002C8E"/><stop offset="1" stop-color="#4A66CF"/></linearGradient></defs>' +
       '<circle class="bw-track" cx="240" cy="240" r="' + R + '"/><circle class="bw-arc" cx="240" cy="240" r="' + R + '" style="--c:' + CIRC.toFixed(1) + ";--f:" + (CIRC * (1 - frac)).toFixed(1) + '"/>' +
-      '<circle class="bw-dot" cx="240" cy="40" r="22"/></svg><div class="bw-in"><b class="num" data-pts>+0</b><span>' + esc(T.results.points || "points") + "</span></div></div>";
+      '</svg><div class="bw-in"><b class="num" data-pts>+0</b><span>' + esc(T.results.points || "points") + "</span></div></div>";
     var tags = '<div class="btags">' + (opt.tags || ["<b>" + nGot + " of " + all.length + "</b> products caught"]).map(function (t, j) {
       return '<span class="btag" style="--d:' + (t0 + 0.5 + j * 0.25) + 's">' + t + "</span>";
     }).join("") + "</div>"; // the "Step 1 of 5" tag was removed (Yael, 2026-12-10)
@@ -849,12 +849,12 @@
       box: '<div class="reveal rbadges' + (opt.cls ? " " + opt.cls : "") + '"><div class="btop">' + ring + tags + '</div><div class="bshelves">' + shelves + "</div></div>",
       foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
     stage.appendChild(scr);
-    var tEl = $("[data-total]", scr), pEl = $("[data-pts]", scr), dot = $(".bw-dot", scr), start = performance.now();
+    var tEl = $("[data-total]", scr), pEl = $("[data-pts]", scr), start = performance.now();
     function ease(x) { return 1 - Math.pow(1 - x, 3); }
     function count(now) {
       var x = Math.max(0, Math.min(1, (now - start - t0 * 1000) / (ringDur * 1000))), e = ease(x);
       pEl.textContent = "+" + Math.round(score * e); tEl.textContent = Math.round(before + score * e);
-      dot.setAttribute("transform", "rotate(" + (360 * frac * e) + " 240 240)"); // the bright dot rides the end of the arc
+      // the dot at the end of the arc was removed in v2.69 (Yael 2026-12-13)
       if (x < 1) frame(count); else scr.querySelector(".bwheel").classList.add("done");
     }
     frame(count);

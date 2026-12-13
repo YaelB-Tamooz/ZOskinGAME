@@ -192,7 +192,9 @@ window.ZO_CONTENT = {
         { name: "Smart Tone SPF 50", img: "assets/game4/cut/smart-tone.png" },
         // 2 more from the client (via Yael 2026-12-13), names as printed on the packs; HD packshots, background removed
         { name: "Gel Sunscreen SPF 30", img: "assets/game4/cut/gel-sunscreen.png" },
-        { name: "Daily Mineral Sunshade SPF 30", img: "assets/game4/cut/mineral-sunshade.png" }
+        { name: "Daily Mineral Sunshade SPF 30", img: "assets/game4/cut/mineral-sunshade.png",
+          // more shades of the same product (Yael 2026-12-13): each one that falls shows one of the shades at random, same name
+          shades: ["assets/game4/cut/mineral-sunshade-light.png", "assets/game4/cut/mineral-sunshade-deep.png"] }
       ],
       reveal: [
         { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid Tint SPF 30", "Daily Sheer SPF 50", "Smart Tone SPF 50",
