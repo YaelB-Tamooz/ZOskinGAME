@@ -201,7 +201,7 @@
       return lines.map(function (p) { return '<span class="' + p[1] + '">' + esc(p[0]).split("|").join("<br>") + "</span>"; }).join("");
     }
     var F = {
-      a: '<p class="ss-t ss-a-title">{lines}</p><img class="ss-img" src="assets/attract/a-swatches.png" alt="" style="left:497px;top:1667px;width:1166px;height:1300px"><p class="ss-t ss-a-sub">{sub}</p>',
+      a: '<p class="ss-t ss-a-title">{lines}</p><img class="ss-img" src="assets/attract/a-swatches.png" alt="" style="left:456px;top:1640px;width:1282px;height:1430px"><p class="ss-t ss-a-sub">{sub}</p>',
       // Prize reveal (Yael, 2026-12-09, from her reference clip, in the ZO language): a ZO Blue gift box with a silver
       // ribbon drops in, shakes, its lid pops off and the Peptide Eye jar rises out of it with a burst of confetti.
       // The second blue jar on the left was removed (Yael: irrelevant).
