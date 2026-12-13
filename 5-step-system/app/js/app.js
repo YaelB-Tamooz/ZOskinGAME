@@ -693,13 +693,14 @@
         floatText(x, y - 200, (pts > 0 ? "+" : "−") + Math.abs(pts), pts < 0);
       });
     }
+    var holdLeft = 0; // a game can hold its own timer for a moment (game 3 "ROUND 2" tag, Yael 2026-12-13)
     if (G) mod = G({ area: area, step: st, duration: dur, later: later, float: floatText,
-      isPaused: function () { return paused; },
+      isPaused: function () { return paused; }, hold: function (ms) { holdLeft = Math.max(holdLeft, ms); },
       toLocal: function (e) { var r = area.getBoundingClientRect(), k = area.offsetWidth / r.width; return { x: (e.clientX - r.left) * k - 4, y: (e.clientY - r.top) * k - 4 }; } });
     function tick(now) {
       var dt = Math.min(50, now - last); last = now;
       if (!paused) {
-        left -= dt;
+        if (holdLeft > 0) holdLeft -= dt; else left -= dt;
         if (mod) {
           mod.tick(dt, dur - left);
           if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = score; return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }

@@ -207,9 +207,9 @@
           });
           var top = a.kind === "c" ? a : b, bottom = top === a ? b : a;
           inWave -= 1;
-          if (inWave <= 0 && waves[waveAt + 1] && waves[waveAt + 1].length) { waveAt += 1; ctx.later(function () { if (alive) dealWave(waves[waveAt]); }, 450); }
+          if (inWave <= 0 && waves[waveAt + 1] && waves[waveAt + 1].length) { waveAt += 1; roundTag(); }
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
-          busy = false;
+          busy = between;
         }, 520);
       } else {
         score = Math.max(0, score + POINTS.miss);
@@ -217,6 +217,21 @@
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () { back(a); back(b); busy = false; }, 520);
       }
+    }
+
+    // "ROUND 2" (Yael 2026-12-13): when wave 1 is all matched, the game tag (same style as TIME'S UP!) pops in over
+    // the empty card area for about 1.4 s, then wave 2 is dealt. The game timer is held meanwhile, so no play time is lost.
+    var between = false;
+    function roundTag() {
+      between = true; busy = true; if (ctx.hold) ctx.hold(1900);
+      var txt = "Round " + (waveAt + 1), o = mk("mt-round");
+      o.style.top = gridTop + "px"; o.style.height = (2 * CH + RG) + "px";
+      o.innerHTML = '<div class="stamp" data-t="' + esc(txt) + '">' + esc(txt) + "</div>";
+      ctx.later(function () {
+        if (!alive) return; area.appendChild(o);
+        ctx.later(function () { o.classList.add("out"); }, 1100);
+        ctx.later(function () { o.remove(); if (!alive) return; dealWave(waves[waveAt]); between = false; busy = false; }, 1400);
+      }, 350);
     }
 
     function sparkle() { // the match celebration, from between the two places
