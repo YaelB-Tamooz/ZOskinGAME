@@ -2018,3 +2018,7 @@ body {
 
 /* v2.72: game 4 summary with round 2: 8 badges, 4 per row (as the 4-badge shelf) */
 .rbadges.bwrap4 .brow { width: auto; }
+/* v2.75 (Yael 2026-12-13): screensaver headlines thinner on every frame: lead words 400 (was 600), key words 500 (was 600), ® 400 */
+.ss .ss-t { font-weight: 400; }
+.ss .ss-t .blue { font-weight: 500; }
+.ss .ss-t sup.rm { font-weight: 400; }
