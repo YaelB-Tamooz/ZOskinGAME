@@ -80,6 +80,14 @@
 
   window.ZO_GAMES.protect = function (ctx) {
     var area = ctx.area, products = ctx.step.products || [], dur = ctx.duration;
+    // v2.74 (Yael 2026-12-13): every shade of a product counts as its own packshot, and packshots come from a shuffled bag
+    // (no repeat until the bag is empty), so the Mineral Sunshade shades actually show up (3 of 9 packshots)
+    var pool = [], bag = [];
+    products.forEach(function (pr) { [pr.img].concat(pr.shades || []).forEach(function (src) { pool.push({ pr: pr, src: src }); }); });
+    function nextProd() {
+      if (!bag.length) { bag = pool.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
+      return bag.pop();
+    }
     var W = area.clientWidth, H = area.clientHeight;
     // The road runs in a field under the instruction line. Its horizon is above the field, so every object enters from
     // the top edge, cut off at first, instead of popping up small in the middle of the road (Yael, 2026-11-29).
@@ -151,7 +159,7 @@
         var tn; do { tn = THREATS[Math.floor(Math.random() * THREATS.length)]; } while (tn === lastThreat); lastThreat = tn; // never the same threat twice in a row
         node = mk("rn-threat", threatHtml(tn));
       }
-      else { var pr = products[Math.floor(Math.random() * products.length)], src = pr.shades ? [pr.img].concat(pr.shades)[Math.floor(Math.random() * (pr.shades.length + 1))] : pr.img; node = mk("rn-prod", '<img src="' + src + '" alt="">' + rnName(pr.name)); node._nm = pr.name; } // halo removed, name always shown (Yael, 2026-11-29)
+      else { var nb = nextProd(), pr = nb.pr, src = nb.src; node = mk("rn-prod", '<img src="' + src + '" alt="">' + rnName(pr.name)); node._nm = pr.name; } // halo removed, name always shown (Yael, 2026-11-29)
       field.appendChild(node);
       var speed = 1 / (3000 - 600 * Math.min(1, elapsed / dur)); // z per ms: about 3 s to arrive, 2.4 s at the end (slowed down again, Yael 2026-11-29)
       var it = { el: node, lane: l, z: 0.08, v: speed, threat: threat, done: false };
