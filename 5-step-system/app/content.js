@@ -110,19 +110,17 @@ window.ZO_CONTENT = {
       // 4 concerns (client, via Yael 2026-12-13): both "Severe" categories removed (Complex A+ and Pigment Control Crème
       // leave this game) and the rest renamed. This order is the order of the concern cards on screen (left to right);
       // the products below stay shuffled. Products and their images unchanged ("we keep our design").
-      // Planned: a second product per concern (4 more products, still to be decided by the client).
+      // 2 products per concern, played in 2 waves (Yael 2026-12-13, option A): wave 1 = the first product of each
+      // concern (4 cards + 4 cards), wave 2 = the second products, dealt once wave 1 is all matched. One entry per match.
+      // Acne and Redness second products: TBD (Specs only; until they arrive wave 2 has 2 pairs and the game counts 0/6).
       // Images are small for now; HD versions to come from Yael.
       pairs: [
-        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png",       // was Aging & Texture
-          // 2 products (Yael 2026-12-13): each round shows one of them at random
-          alts: [{ product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },
-                 { product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png" }] },
-        { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png", // was Skin Discoloration
-          // 2 products (Yael 2026-12-13): each round shows one of them at random, until every concern has 2
-          alts: [{ product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" },
-                 { product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png" }] },
+        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },          // was Aging & Texture
+        { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" }, // was Skin Discoloration
         { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png" },
-        { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" }                         // was Sensitivity & Redness
+        { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" },                          // was Sensitivity & Redness
+        { concern: "Anti-Aging", product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png", wave: 2 },
+        { concern: "Brightening", product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png", wave: 2 }
       ],
       reveal: [
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product

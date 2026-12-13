@@ -1,6 +1,6 @@
 /* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
    4 concern cards in one row on top and 4 product cards in one row below (products shuffled). Each concern and
-   its product share a card colour (lavender, ZO Blue, silver, navy). A matched pair's places get the next pair.
+   its product share a card colour (lavender, ZO Blue, silver, navy). Two waves (2026-12-13): the 4 first products, then the second products.
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
    Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
@@ -97,23 +97,22 @@
   }
 
   window.ZO_GAMES.correct = function (ctx) {
-    // A concern with 2 products (alts) shows one of them at random each round (Yael 2026-12-13). The pick is written
-    // back onto the pair, so the summary and results show the product that was played.
-    ctx.step.pairs.forEach(function (p) {
-      if (p.alts && p.alts.length) { var a = p.alts[Math.floor(Math.random() * p.alts.length)]; p.product = a.product; p.img = a.img; }
-    });
-    var area = ctx.area, pairs = ctx.step.pairs.slice(), total = pairs.length; // concerns in the client's order, left to right (2026-12-13); products shuffled below
+    // 2 waves (Yael 2026-12-13, option A): wave 1 deals the first product of each concern, wave 2 (once wave 1 is all
+    // matched) deals the second products. Concern cards keep their column and colour (the client's order) in both waves.
+    var area = ctx.area, pairs = ctx.step.pairs.slice(), total = pairs.length;
+    var CONCERNS = []; pairs.forEach(function (p) { if (CONCERNS.indexOf(p.concern) < 0) CONCERNS.push(p.concern); });
+    var waves = [pairs.filter(function (p) { return (p.wave || 1) === 1; }), pairs.filter(function (p) { return p.wave === 2; })];
+    var waveAt = 0, inWave = 0;
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 424, SLOT_W = 292, SLOT_H = 426; // match places as portrait cards (Yael's Figma, 2026-12-10)
     // Colour pairs (Yael, 2026-12-09): always 4 concerns in one row on top and 4 products in one row below.
     // Each concern and its product share a card colour (lavender, ZO Blue, silver, navy), so the match is easier.
-    // A matched pair leaves two places; the next pair is dealt there in the same colour until all 6 are matched.
+    // Two waves (2026-12-13): wave 1 = the first product of each concern, wave 2 = the second products.
     var COLS = 4, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS), RG = 60;
     var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(540, Math.floor((H - 90 - GRID_T - RG) / 2));
     var gridTop = BAR_T + SLOT_H + 179; // Yael's Figma (2026-12-10): concern row top 179 px under the match places
     var score = 0, matched = 0, alive = true, busy = false, bonus = 0;
     var sel = []; // up to 2 cells
-    var queue = pairs.slice();
 
     // match bar
     var bar = mk("mt-bar");
@@ -142,35 +141,18 @@
       var n = c.querySelector(".mt-pn");
       if (n) for (var fp = 38; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
     }
-    // deal 4 pairs: concern k on top in colour k, the products below in a random order
-    // never a product right under its own concern (Yael, 2026-12-10): the order has no product in its concern's column
-    var first = queue.splice(0, 4), order;
-    do { order = shuffle([0, 1, 2, 3]); } while (order.some(function (o, k) { return o === k; }));
-    first.forEach(function (pr, k) {
-      place(cells[k], "c", pr, k, k * 80);
-      place(cells[4 + order[k]], "p", pr, k, 350 + order[k] * 80);
-    });
-    // a matched pair's two places get the next pair, in the same colour
-    // Never right under its concern (Yael, 2026-12-10): if the freed product place is in the concern's column, the new
-    // product goes to another empty place in the bottom row, or swaps places with a product that is not being tapped.
-    function deal(top, bottom, tone) {
-      var pr = queue.shift(); if (!pr) return;
-      place(top, "c", pr, tone, 0);
-      var colTop = cells.indexOf(top), spot = bottom;
-      if (cells.indexOf(bottom) - 4 === colTop) {
-        var free = cells.slice(4).filter(function (c, j) { return !c.el && j !== colTop; });
-        if (free.length) spot = free[0];
-        else {
-          var other = cells.slice(4).filter(function (c, j) { return c.el && j !== colTop && sel.indexOf(c) < 0 && !c.ghost; })[0];
-          if (other) { // that product moves into the freed place (its own concern is elsewhere: this column now holds the new one)
-            var op = other.pair, ot = other.tone; other.el.remove(); other.el = null;
-            place(bottom, "p", op, ot, 0); spot = other;
-          }
-        }
-      }
-      place(spot, "p", pr, tone, 120);
+    // deal a wave: each concern in its own column (colour = column) on top, its product below in a random column,
+    // never right under its own concern (Yael, 2026-12-10)
+    function dealWave(list) {
+      var cols = list.map(function (pr) { return CONCERNS.indexOf(pr.concern); }), order;
+      do { order = shuffle([0, 1, 2, 3]).slice(0, list.length); } while (order.some(function (o, k) { return o === cols[k]; }));
+      list.forEach(function (pr, k) {
+        place(cells[cols[k]], "c", pr, cols[k], cols[k] * 80);
+        place(cells[4 + order[k]], "p", pr, cols[k], 350 + order[k] * 80);
+      });
+      inWave = list.length;
     }
-
+    dealWave(waves[0]);
     function slotRect(n) {
       var s = slots[n], r0 = area.getBoundingClientRect(), r = s.getBoundingClientRect(), k = area.offsetWidth / r0.width;
       return { x: (r.left - r0.left) * k - 4, y: (r.top - r0.top) * k - 4, w: r.width * k, h: r.height * k };
@@ -224,7 +206,8 @@
             c.el.remove(); c.el = null; c.ghost = null;
           });
           var top = a.kind === "c" ? a : b, bottom = top === a ? b : a;
-          ctx.later(function () { if (alive) deal(top, bottom, top.tone); }, 250);
+          inWave -= 1;
+          if (inWave <= 0 && waves[waveAt + 1] && waves[waveAt + 1].length) { waveAt += 1; ctx.later(function () { if (alive) dealWave(waves[waveAt]); }, 450); }
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
           busy = false;
         }, 520);
