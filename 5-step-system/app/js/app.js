@@ -145,29 +145,43 @@
     if (Date.now() - lastTouch > C.idleSeconds * 1000) idleWarning();
   }, 250);
 
+  // Safeguard popups (v2.60, Yael 13 Dec): white card on a dark, blurred veil, two real buttons stacked (safe choice on top).
+  var ICON_IDLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg>';
+  var ICON_EXIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/></svg>';
+  function safeguard(icon, title, lineHtml, stay, leave) {
+    stage.classList.add("sg-on");
+    return el('<div class="overlay sg" data-ov><div class="sg-card"><div class="sg-ic">' + icon + '</div><h2 class="sg-t">' + esc(title) +
+      '</h2><p class="sg-l" data-n>' + lineHtml + '</p><div class="sg-btns"><button class="sg-b sg-p" data-s>' + esc(stay) +
+      '</button><button class="sg-b sg-o" data-q>' + esc(leave) + "</button></div></div></div>");
+  }
+  function closeSafeguard(o) { o.remove(); if (!$("[data-ov]")) stage.classList.remove("sg-on"); }
+
   function idleWarning() {
     idleOpen = true; paused = true;
     var n = C.idleCountdownSeconds;
-    // Copy review (2026-11-29): no button, the whole screen is the target; a line counts down to the restart.
-    function rl(k) { return esc(T.idle.restarting.replace("{n}", k)); }
-    var o = el('<div class="overlay veil" data-ov><h2 class="h2">' + esc(T.idle.title) + '</h2><p class="body">' + esc(T.idle.line) + '</p><p class="meta idle-n" data-n>' + rl(n) + "</p></div>");
+    function rl(k) { return esc(T.idle.restarting).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>").replace("{n}", k); }
+    var o = safeguard(ICON_IDLE, T.idle.title, rl(n), T.idle.stay, T.idle.restart);
     stage.appendChild(o);
     var iv = setInterval(function () {
       n -= 1;
       if (n <= 0) { clearInterval(iv); idleOpen = false; paused = false; abandon("idle"); return; }
       $("[data-n]", o).innerHTML = rl(n);
     }, 1000);
-    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); clearInterval(iv); o.remove(); idleOpen = false; paused = false; poke(); });
+    function stay() { clearInterval(iv); closeSafeguard(o); idleOpen = false; paused = false; poke(); }
+    // Tapping anywhere outside the card still continues, as before.
+    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); if (!e.target.closest(".sg-card")) stay(); });
+    $("[data-s]", o).addEventListener("click", stay);
+    $("[data-q]", o).addEventListener("click", function () { clearInterval(iv); idleOpen = false; paused = false; abandon("restart"); });
   }
 
   function exitConfirm() {
     paused = true;
-    var o = el('<div class="overlay veil" data-ov><h2 class="h2">' + esc(T.exit.title) + '</h2><p class="body">' + esc(T.exit.line) + '</p><div style="display:flex;gap:60px"><button class="btn" data-q>' + esc(T.exit.quit) + '</button><button class="btn primary" data-s>' + esc(T.exit.stay) + "</button></div></div>");
+    var o = safeguard(ICON_EXIT, T.exit.title, esc(T.exit.line), T.exit.stay, T.exit.quit);
     stage.appendChild(o);
-    $("[data-s]", o).addEventListener("click", function () { o.remove(); paused = false; poke(); });
+    $("[data-s]", o).addEventListener("click", function () { closeSafeguard(o); paused = false; poke(); });
     $("[data-q]", o).addEventListener("click", function () { paused = false; abandon("quit"); });
   }
-  function closeOverlays() { $$("[data-ov]").forEach(function (o) { o.remove(); }); idleOpen = false; paused = false; }
+  function closeOverlays() { $$("[data-ov]").forEach(function (o) { o.remove(); }); stage.classList.remove("sg-on"); idleOpen = false; paused = false; }
 
   function abandon(reason) {
     if (S) {

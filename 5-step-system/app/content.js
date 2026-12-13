@@ -214,6 +214,6 @@ window.ZO_CONTENT = {
     gift: "" // PLACEHOLDER: gift instructions, if the client offers a gift to every player
   },
 
-  idle: { title: "Still there?", line: "Tap anywhere to continue", restarting: "Restarting in {n} seconds..." },
+  idle: { title: "Still there?", restarting: "Restarting in <b>{n} seconds</b>...", stay: "I'm still here", restart: "Start over" },
   exit: { title: "Quit the challenge?", line: "Your score will not be saved.", stay: "Keep playing", quit: "Quit" }
 };
