@@ -137,8 +137,8 @@ window.ZO_CONTENT = {
       // Real Optimize products and packshots from Yael (2026-11-30).
       products: [
         { name: "Soothing Hydro Mist", img: "assets/game5/soothing-hydro-mist.png" },
-        { name: "Renewal Creme", img: "assets/game5/renewal-creme.png" },
-        { name: "Recovery Creme", img: "assets/game5/recovery-creme.png" },
+        { name: "Renewal Creme", img: "assets/game5/renewal-creme.png", same: "jar" },
+        { name: "Recovery Creme", img: "assets/game5/recovery-creme.png", same: "jar" }, // same jar shape: either jar fits either jar shadow (Yael 2026-12-13)
         { name: "Hydrating Cr\u00e8me", img: "assets/game5/hydrating-creme.png" } // name and image locked as is (Yael 2026-12-10)
       ],
       // The poster is Yael's photo (2026-11-30): the shadow version first, each matched product turns into its real

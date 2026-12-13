@@ -140,13 +140,15 @@
       var x0 = (r.left - a.left) / k - 60, y0 = (r.top - a.top) / k - 60, x1 = x0 + r.width / k + 120, y1 = y0 + r.height / k + 120;
       return p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1;
     }
+    // Products with the same shape (same: "jar", Yael 2026-12-13) fit each other's shadows: the shadows cannot tell them apart.
+    function fits(slotP, k) { var a = products[slotP], b = products[k]; return slotP === k || !!(a && b && a.same && a.same === b.same); }
     function drop() {
       if (!drag) return;
       var d = drag; drag = null;
       var target = null;
-      slots.forEach(function (s) { s.el.classList.remove("over"); if (!s.done && d.x != null && hit(s, { x: d.x, y: d.y }) && (!target || s.p === d.k)) target = s; }); // boxes can overlap: the right one wins
+      slots.forEach(function (s) { s.el.classList.remove("over"); if (!s.done && d.x != null && hit(s, { x: d.x, y: d.y }) && (!target || fits(s.p, d.k))) target = s; }); // boxes can overlap: the right one wins
       d.ghost.remove(); d.card.classList.remove("lift");
-      if (target && target.p === d.k) {
+      if (target && fits(target.p, d.k)) {
         target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
         matched[products[d.k].name] = 1; // for the summary (v2.11)
         score += POINTS.hit; ctx.float(d.x, d.y - 120, "+" + POINTS.hit);
