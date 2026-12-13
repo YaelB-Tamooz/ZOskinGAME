@@ -780,9 +780,11 @@
     if (S.step === 3 && got && Object.keys(shots).length) {
       var s4 = S.stats || { ranges: 0, bonus: 0 };
       // round 2 products only when the player reached round 2 (Yael 2026-12-13)
-      st = { products: st.products, reveal: st.reveal.filter(function (c) { return !c.round2 || s4.round2; }) };
+      // v2.72 (Yael 2026-12-13): no "Round 2" label: the round 2 products join the Optimize range shelf
+      st = { products: st.products, reveal: [{ title: st.reveal[0].title, items: [].concat.apply([], st.reveal.filter(function (c) { return !c.round2 || s4.round2; }).map(function (c) { return c.items; })) }] };
       var all4 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n4 = all4.filter(function (n) { return got.indexOf(n) >= 0; }).length;
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, {
+        cls: s4.round2 ? "bwrap bwrap4" : undefined,
         tags: ["<b>" + n4 + " of " + all4.length + "</b> products matched"].concat(s4.ranges ? ["<b>" + s4.ranges + "</b> range" + (s4.ranges > 1 ? "s" : "") + " completed"] : []) });
     }
     if (S.step === 4 && got && Object.keys(shots).length) {
