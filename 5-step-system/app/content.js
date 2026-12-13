@@ -113,7 +113,10 @@ window.ZO_CONTENT = {
       // Planned: a second product per concern (4 more products, still to be decided by the client).
       // Images are small for now; HD versions to come from Yael.
       pairs: [
-        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },       // was Aging & Texture
+        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png",       // was Aging & Texture
+          // 2 products (Yael 2026-12-13): each round shows one of them at random
+          alts: [{ product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },
+                 { product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png" }] },
         { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png", // was Skin Discoloration
           // 2 products (Yael 2026-12-13): each round shows one of them at random, until every concern has 2
           alts: [{ product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" },
