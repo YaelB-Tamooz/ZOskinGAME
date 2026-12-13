@@ -5,7 +5,8 @@
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
    Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
    Wrong pair: both cards shake and fly back. 25 s (gameSecondsById.correct).
-   Scoring: correct +10, wrong −5 (never below 0); all 6 matched ends the game early with +3 per second left. */
+   Scoring: correct +10, wrong −5 (never below 0); all matched ends the game early with +3 per second left.
+   Since 2026-12-13 (client): 4 concerns, all on the board at once, in a fixed order (Anti-Aging, Brightening, Acne, Redness). */
 (function () {
   "use strict";
   window.ZO_GAMES = window.ZO_GAMES || {};
@@ -44,7 +45,7 @@
   // Instruction screen (Yael, 2026-12-10): a scaled copy of the real game board (match places, cross, Matches counter,
   // since v2.08 only 3 cards in one line: the concern and 2 products). A large finger taps a concern, it flies
   // into the first place, then taps its product, which flies into the second; they merge with the same confetti as
-  // the game, the counter goes to 1/6, the pair flies to the counter, and the loop starts again.
+  // the game, the counter goes to 1/4, the pair flies to the counter, and the loop starts again.
   var D = { cw: 386, ch: 540, gap: 50, top: 605, rg: 60, sw: 292, sh: 426, s2: 398, k: 0.759 };
   window.ZO_HINTS.correct = function (st) {
     // 3 cards in one line (Yael, 2026-12-10): the concern, another product, then its own product
@@ -96,7 +97,7 @@
   }
 
   window.ZO_GAMES.correct = function (ctx) {
-    var area = ctx.area, pairs = shuffle(ctx.step.pairs), total = pairs.length;
+    var area = ctx.area, pairs = ctx.step.pairs.slice(), total = pairs.length; // concerns in the client's order, left to right (2026-12-13); products shuffled below
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 424, SLOT_W = 292, SLOT_H = 426; // match places as portrait cards (Yael's Figma, 2026-12-10)
     // Colour pairs (Yael, 2026-12-09): always 4 concerns in one row on top and 4 products in one row below.

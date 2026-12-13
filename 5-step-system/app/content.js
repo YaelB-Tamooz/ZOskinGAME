@@ -107,15 +107,16 @@ window.ZO_CONTENT = {
       game: "Find the match", goal: "**Match** each **concern**\nto its ideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted; 2 lines (Yael 2026-12-10)
       line: "Complete as many matches as you can", // Yael, 2026-12-01
       hint: "Tap a concern, then tap its product", // Yael, 2026-12-01
-      // The 6 concerns and their products, as in Yael's list of 2026-12-01 (Oiliness and Retinol + Acne Complex removed; Acne -> Complexion Clarifying Serum).
+      // 4 concerns (client, via Yael 2026-12-13): both "Severe" categories removed (Complex A+ and Pigment Control Crème
+      // leave this game) and the rest renamed. This order is the order of the concern cards on screen (left to right);
+      // the products below stay shuffled. Products and their images unchanged ("we keep our design").
+      // Planned: a second product per concern (4 more products, still to be decided by the client).
       // Images are small for now; HD versions to come from Yael.
       pairs: [
+        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },       // was Aging & Texture
+        { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" }, // was Skin Discoloration
         { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png" },
-        { concern: "Sensitivity & Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" },
-        { concern: "Aging & Texture", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },
-        { concern: "Skin Discoloration", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" },
-        { concern: "Severe Aging & Texture", product: "Complex A+", img: "assets/game3/cut/severe-aging.png" },
-        { concern: "Severe Discoloration", product: "Pigment Control Cr\u00e8me", img: "assets/game3/cut/severe-discoloration.png" }
+        { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" }                         // was Sensitivity & Redness
       ],
       reveal: [
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product
