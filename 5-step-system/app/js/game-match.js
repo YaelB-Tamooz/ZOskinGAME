@@ -1,6 +1,7 @@
 /* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
    4 concern cards in one row on top and 4 product cards in one row below (products shuffled). Each concern and
-   its product share a card colour (lavender, ZO Blue, silver, navy). Two waves (2026-12-13): the 4 first products, then the second products.
+   its product share a card colour (lavender, ZO Blue, silver, navy). Since v2.63 (Yael 2026-12-13): no round 2; when a pair is
+   matched, its concern card comes back and the concern's second product is dealt in the freed places, until all 8 are matched.
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
    Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
@@ -97,17 +98,18 @@
   }
 
   window.ZO_GAMES.correct = function (ctx) {
-    // 2 waves (Yael 2026-12-13, option A): wave 1 deals the first product of each concern, wave 2 (once wave 1 is all
-    // matched) deals the second products. Concern cards keep their column and colour (the client's order) in both waves.
+    // Refill in place (Yael 2026-12-13, replaces the 2 waves and the ROUND 2 tag): the board starts with the first product of
+    // each concern; when a pair is matched, that concern card is dealt again in its own column (same colour) together with
+    // its second product in a free bottom place, never right under its own concern. Concerns without a second product stay empty.
     var area = ctx.area, pairs = ctx.step.pairs.slice(), total = pairs.length;
     var CONCERNS = []; pairs.forEach(function (p) { if (CONCERNS.indexOf(p.concern) < 0) CONCERNS.push(p.concern); });
-    var waves = [pairs.filter(function (p) { return (p.wave || 1) === 1; }), pairs.filter(function (p) { return p.wave === 2; })];
-    var waveAt = 0, inWave = 0;
+    var firsts = pairs.filter(function (p) { return (p.wave || 1) === 1; });
+    var nextOf = {}; pairs.forEach(function (p) { if (p.wave === 2) nextOf[p.concern] = p; });
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 424, SLOT_W = 292, SLOT_H = 426; // match places as portrait cards (Yael's Figma, 2026-12-10)
     // Colour pairs (Yael, 2026-12-09): always 4 concerns in one row on top and 4 products in one row below.
     // Each concern and its product share a card colour (lavender, ZO Blue, silver, navy), so the match is easier.
-    // Two waves (2026-12-13): wave 1 = the first product of each concern, wave 2 = the second products.
+    // Refill (2026-12-13): a matched pair is replaced by its concern again and the concern's second product.
     var COLS = 4, CW = Math.floor((W - 2 * PAD - (COLS - 1) * GAP) / COLS), RG = 60;
     var GRID_T = BAR_T + SLOT_H + 110, CH = Math.min(540, Math.floor((H - 90 - GRID_T - RG) / 2));
     var gridTop = BAR_T + SLOT_H + 179; // Yael's Figma (2026-12-10): concern row top 179 px under the match places
@@ -133,7 +135,7 @@
       c.style.left = cell.x + "px"; c.style.top = cell.y + "px"; c.style.width = cell.w + "px"; c.style.height = cell.h + "px";
       c.style.animationDelay = (delay || 0) + "ms";
       cell.el = c; cell.kind = kind; cell.pair = pair; cell.tone = tone;
-      c.addEventListener("pointerdown", function (e) { e.stopPropagation(); tap(cell); });
+      c._cell = cell; c.addEventListener("pointerdown", function (e) { e.stopPropagation(); tap(c._cell); });
       area.appendChild(c);
       // long words (DISCOLORATION) shrink until they fit the card width
       var t = c.querySelector(".mt-cn");
@@ -141,18 +143,37 @@
       var n = c.querySelector(".mt-pn");
       if (n) for (var fp = 38; fp > 26 && n.scrollWidth > n.clientWidth + 1; fp -= 2) n.style.fontSize = fp - 2 + "px";
     }
-    // deal a wave: each concern in its own column (colour = column) on top, its product below in a random column,
+    // first deal: each concern in its own column (colour = column) on top, its product below in a random column,
     // never right under its own concern (Yael, 2026-12-10)
-    function dealWave(list) {
+    function dealFirst(list) {
       var cols = list.map(function (pr) { return CONCERNS.indexOf(pr.concern); }), order;
       do { order = shuffle([0, 1, 2, 3]).slice(0, list.length); } while (order.some(function (o, k) { return o === cols[k]; }));
       list.forEach(function (pr, k) {
         place(cells[cols[k]], "c", pr, cols[k], cols[k] * 80);
         place(cells[4 + order[k]], "p", pr, cols[k], 350 + order[k] * 80);
       });
-      inWave = list.length;
     }
-    dealWave(waves[0]);
+    dealFirst(firsts);
+    // refill after a match: the concern card again in its column, its second product in the freed bottom place;
+    // if that place is right under the concern, the new product swaps places with another product card
+    function refill(pr, freeCell) {
+      var col = CONCERNS.indexOf(pr.concern), target = freeCell;
+      if (cells.indexOf(freeCell) - 4 === col) {
+        var cand = shuffle(cells.slice(4).filter(function (c) {
+          return c.el && c !== freeCell && cells.indexOf(c) - 4 !== col && CONCERNS.indexOf(c.pair.concern) !== cells.indexOf(freeCell) - 4;
+        }))[0];
+        if (!cand) cand = shuffle(cells.slice(4).filter(function (c) { return !c.el && cells.indexOf(c) - 4 !== col; }))[0];
+        if (cand && cand.el) { // move that card into the freed place
+          var el = cand.el; el.classList.remove("in"); el.style.transition = "left .35s ease";
+          el.style.left = freeCell.x + "px";
+          freeCell.el = el; freeCell.kind = cand.kind; freeCell.pair = cand.pair; freeCell.tone = cand.tone; el._cell = freeCell;
+          cand.el = null; cand.kind = null; cand.pair = null;
+        }
+        if (cand) target = cand;
+      }
+      place(cells[col], "c", pr, col, 0);
+      place(target, "p", pr, col, 120);
+    }
     function slotRect(n) {
       var s = slots[n], r0 = area.getBoundingClientRect(), r = s.getBoundingClientRect(), k = area.offsetWidth / r0.width;
       return { x: (r.left - r0.left) * k - 4, y: (r.top - r0.top) * k - 4, w: r.width * k, h: r.height * k };
@@ -205,11 +226,10 @@
             ctx.later(function () { g.remove(); }, 450);
             c.el.remove(); c.el = null; c.ghost = null;
           });
-          var top = a.kind === "c" ? a : b, bottom = top === a ? b : a;
-          inWave -= 1;
-          if (inWave <= 0 && waves[waveAt + 1] && waves[waveAt + 1].length) { waveAt += 1; roundTag(); }
+          var bottom = a.kind === "p" ? a : b, nx = nextOf[a.pair.concern];
+          if (nx && a.pair !== nx) { delete nextOf[a.pair.concern]; refill(nx, bottom); }
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
-          busy = between;
+          busy = false;
         }, 520);
       } else {
         score = Math.max(0, score + POINTS.miss);
@@ -217,21 +237,6 @@
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () { back(a); back(b); busy = false; }, 520);
       }
-    }
-
-    // "ROUND 2" (Yael 2026-12-13): when wave 1 is all matched, the game tag (same style as TIME'S UP!) pops in over
-    // the empty card area for about 1.4 s, then wave 2 is dealt. The game timer is held meanwhile, so no play time is lost.
-    var between = false;
-    function roundTag() {
-      between = true; busy = true; if (ctx.hold) ctx.hold(1900);
-      var txt = "Round " + (waveAt + 1), o = mk("mt-round");
-      o.style.top = gridTop + "px"; o.style.height = (2 * CH + RG) + "px";
-      o.innerHTML = '<div class="stamp" data-t="' + esc(txt) + '">' + esc(txt) + "</div>";
-      ctx.later(function () {
-        if (!alive) return; area.appendChild(o);
-        ctx.later(function () { o.classList.add("out"); }, 1100);
-        ctx.later(function () { o.remove(); if (!alive) return; dealWave(waves[waveAt]); between = false; busy = false; }, 1400);
-      }, 350);
     }
 
     function sparkle() { // the match celebration, from between the two places
