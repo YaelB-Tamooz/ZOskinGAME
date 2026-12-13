@@ -4,7 +4,7 @@
    revealing the smooth "after" skin underneath.
    Score: 1 point per 1% of skin covered (max 100). Milestones at 50, 75 and 90%. At 95% or more the game ends
    early with the full "after" skin, plus 3 points per second left.
-   Skin images: assets/game2/skin-before.jpg and skin-after.jpg: the client's real before/after case (2026-12-13), a cheek crop with
+   Skin images: assets/game2/skin-before.jpg and skin-after.jpg: the client's real before/after case (2026-12-13), a wider cheek crop (side of the nose, 780 px of the photo) with
    the after photo warped onto the before so spots and skin lines line up; only the skin result changes under the cream.
    If they are missing, a generated placeholder skin is drawn so the game is playable. */
 (function () {
