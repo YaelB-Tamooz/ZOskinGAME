@@ -129,11 +129,20 @@
       else hop(p.x < CX - LANE_W / 2 ? 0 : p.x > CX + LANE_W / 2 ? 2 : 1);
     });
 
-    var lastThreat = "";
+    var lastThreat = "", laneAt = [0, 0, 0], now = 0;
+    // v2.71 (Yael 2026-12-13): no lane may stay empty for long, so the player always has to move: the player's own lane
+    // gets something at least every 1.5 s, and any lane left empty for 2.2 s gets the next object
+    function pickLane() {
+      if (now - laneAt[lane] > 1500) return lane;
+      var stale = [0, 1, 2].filter(function (k) { return now - laneAt[k] > 2200; });
+      if (stale.length) return stale[Math.floor(Math.random() * stale.length)];
+      var l; do { l = Math.floor(Math.random() * 3); } while (l === lastLane && Math.random() < 0.7); return l;
+    }
     function spawn(elapsed, extraLane, forceProd) {
       var l;
       if (extraLane != null) l = extraLane;
-      else { do { l = Math.floor(Math.random() * 3); } while (l === lastLane && Math.random() < 0.7); lastLane = l; }
+      else { l = pickLane(); lastLane = l; }
+      laneAt[l] = now;
       // mostly threats (about 8 in 10, more since Yael 2026-11-29); never 2 products in a row, never more than 4 threats in a row
       var threat = forceProd ? false : extraLane != null || products.length === 0 || lastKind.charAt(0) === "p" || (lastKind !== "tttt" && Math.random() < 0.8);
       if (extraLane == null) lastKind = ((threat ? "t" : "p") + lastKind).slice(0, 4);
@@ -181,6 +190,7 @@
 
     function tick(dt, elapsed) {
       if (!alive) return;
+      now = elapsed;
       spawnAcc += dt;
       // more and faster objects (Yael, 2026-11-29): one every 1.1 s at the start, every 0.75 s at the end, and after the
       // first quarter sometimes a second threat in another lane at the same moment (one lane always stays free)
@@ -204,6 +214,7 @@
         } else {
           spawn(elapsed);
           if (elapsed > dur / 4 && Math.random() < 0.4) spawn(elapsed, (lastLane + 1 + Math.floor(Math.random() * 2)) % 3);
+          else if (now - laneAt[lane] > 1500 && lastLane !== lane) spawn(elapsed, lane); // the player's lane never stays empty
         }
       }
       for (var i = items.length - 1; i >= 0; i--) {
