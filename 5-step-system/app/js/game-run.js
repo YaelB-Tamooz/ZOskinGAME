@@ -1,7 +1,7 @@
 /* Game 5 · Protect · Skip and catch (step 5 since 2026-12-02; Specs section 5, game 4; built 2026-11-26).
    3 lanes run towards the player in perspective on a plain white background. The avatar is a skin bust wrapped in
    a glow (redesigned 2026-11-26 at Yael's request; it was a ZO disc with 3 rings). The glow has 3 sizes: it shrinks
-   when a threat hits and grows back when a product is caught. Swipe left or right to hop one lane, or tap a lane.
+   when a threat hits and grows back when a product is caught. Swipe left or right to hop one lane, or tap a lane (one lane at a time, never 2).
    Objects come down one lane at a time, calmly (about 2.8 s from the horizon, 2.2 s at the end), so there is always a safe lane:
    - Protect products (packshots): catch them, +10, and the glow grows one size (up to the full 3).
    - Solar threats (navy circles UVB, UVA, IR-A, HEV): while the skin glows, the glow takes the hit and shrinks one
@@ -113,12 +113,13 @@
     showRings();
     function pop(cls) { av.classList.remove("hit", "glow", "block"); void av.offsetWidth; av.classList.add(cls); }
 
+    // Only ever to the next lane (Yael 2026-12-13): a swipe or a tap on the far lane moves one lane towards it, never 2 at once
     function hop(to) {
-      to = Math.max(0, Math.min(2, to));
+      to = Math.max(0, Math.min(2, lane + Math.sign(to - lane)));
       if (to === lane) return;
       lane = to; av.classList.remove("hop"); void av.offsetWidth; av.classList.add("hop"); placeAv();
     }
-    // swipe left/right = one lane; a tap = hop to the tapped lane
+    // swipe left/right = one lane; a tap = one lane towards the tapped lane
     var sx = null, sy = 0;
     area.addEventListener("pointerdown", function (e) { if (!alive || ctx.isPaused()) return; var p = ctx.toLocal(e); sx = p.x; sy = p.y; });
     area.addEventListener("pointerup", function (e) {
