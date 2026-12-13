@@ -97,6 +97,11 @@
   }
 
   window.ZO_GAMES.correct = function (ctx) {
+    // A concern with 2 products (alts) shows one of them at random each round (Yael 2026-12-13). The pick is written
+    // back onto the pair, so the summary and results show the product that was played.
+    ctx.step.pairs.forEach(function (p) {
+      if (p.alts && p.alts.length) { var a = p.alts[Math.floor(Math.random() * p.alts.length)]; p.product = a.product; p.img = a.img; }
+    });
     var area = ctx.area, pairs = ctx.step.pairs.slice(), total = pairs.length; // concerns in the client's order, left to right (2026-12-13); products shuffled below
     var W = area.clientWidth, H = area.clientHeight;
     var PAD = 105, GAP = 50, BAR_T = 424, SLOT_W = 292, SLOT_H = 426; // match places as portrait cards (Yael's Figma, 2026-12-10)
