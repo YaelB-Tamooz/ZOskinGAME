@@ -2079,3 +2079,7 @@ html, body { font-synthesis: none; }
 .gbox .ct-floor { border-radius: 0 0 53px 53px; }
 .ct-real .ct-name, .ct-real.tall .ct-name, .ct-real.wide .ct-name { border-radius: 28px; }
 .rn-name, .reveal .prow, .sh-slot, .chipimg, .box, .badge, .bar { border-radius: 28px; }
+/* v2.78 — tags in Geist Mono, like the in-game instruction line (Yael, 2026-12-13) */
+.stamp, .ss .stamp, .ss-stamp, .ssf-t .ss-stamp, .mt-round .stamp { font-family: var(--mono); font-weight: 300; letter-spacing: 0; font-size: 128px; }
+.ss-stamp, .ssf-t .ss-stamp { font-size: 112px; }
+.mt-round .stamp { font-size: 104px; }
