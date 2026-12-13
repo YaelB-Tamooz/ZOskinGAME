@@ -1998,3 +1998,20 @@ body {
 .sh-card.wide .sh-pk { min-height: 0; width: 100%; }
 .sh-card.wide .sh-pk img { width: 100%; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .sh-ghost .sh-pk img[src*="peptide-eye"] { width: 340px; height: auto; max-width: none; }
+
+/* v2.70 (Yael 2026-12-13): a new pair after a match flips in with a soft blue glow; the new product shows a NEW tag */
+.mt-card.fresh { transform-origin: 50% 50%; animation: mtFresh .75s cubic-bezier(.2,.8,.2,1) both, mtFreshGlow 1.2s ease-out both; }
+@keyframes mtFresh {
+  0% { opacity: 0; transform: perspective(1400px) rotateY(90deg) scale(.92); }
+  60% { opacity: 1; transform: perspective(1400px) rotateY(-10deg) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mtFreshGlow {
+  0%, 30% { box-shadow: 0 0 0 0 rgba(74,102,207,0); }
+  55% { box-shadow: 0 0 0 10px #fff, 0 0 0 16px #4A66CF, 0 0 70px 24px rgba(74,102,207,.45); }
+  100% { box-shadow: 0 0 0 0 rgba(74,102,207,0); }
+}
+.mt-new { position: absolute; top: 18px; right: 18px; z-index: 3; padding: 8px 20px; border-radius: 999px; background: #002C8E; color: #fff;
+  font: 600 28px/1 Inter, sans-serif; letter-spacing: .08em; transition: opacity .4s; animation: mtNew .45s .5s cubic-bezier(.2,1.4,.4,1) both; }
+.mt-new.out { opacity: 0; }
+@keyframes mtNew { from { opacity: 0; transform: scale(.4); } }

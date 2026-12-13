@@ -174,7 +174,14 @@
         if (cand) target = cand;
       }
       place(cells[col], "c", pr, col, 0);
-      place(target, "p", pr, col, 120);
+      place(target, "p", pr, col, 160);
+      // v2.70 (Yael 2026-12-13): the new pair must read as new, not as the old cards left behind: both cards flip in
+      // with a soft blue glow, and the new product carries a NEW tag for about 1.6 s
+      [cells[col].el, target.el].forEach(function (el, j) {
+        el.classList.remove("in"); el.classList.add("fresh"); el.style.animationDelay = (j * 160) + "ms";
+        if (j === 1) { var tag = mk("mt-new", "NEW"); el.appendChild(tag); ctx.later(function () { tag.classList.add("out"); }, 1600); ctx.later(function () { tag.remove(); }, 2000); }
+        ctx.later(function () { el.classList.remove("fresh"); el.style.animationDelay = ""; }, 1300);
+      });
     }
     function slotRect(n) {
       var s = slots[n], r0 = area.getBoundingClientRect(), r = s.getBoundingClientRect(), k = area.offsetWidth / r0.width;
@@ -229,9 +236,11 @@
             c.el.remove(); c.el = null; c.ghost = null;
           });
           var bottom = a.kind === "p" ? a : b, nx = nextOf[a.pair.concern];
-          if (nx && a.pair !== nx) { delete nextOf[a.pair.concern]; refill(nx, bottom); }
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
-          busy = false;
+          if (nx && a.pair !== nx) { // the places stay empty for a moment, then the new pair flips in (v2.70)
+            delete nextOf[a.pair.concern];
+            ctx.later(function () { if (alive) refill(nx, bottom); busy = false; }, 380);
+          } else busy = false;
         }, 520);
       } else {
         score = Math.max(0, score + POINTS.miss);
