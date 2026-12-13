@@ -2,13 +2,16 @@
    Layout: one portrait stage of 2160 × 3840 px, scaled to fit any window. All sizes below are stage pixels.
    Colours: ZO brand palette only. Type: Inter (approved fallback for ZOSkinSans) and Geist Mono for metadata. */
 
+/* ZO brand font (Yael, 2026-12-13): ZO Skin Sans Light and Regular, from the client's OTF files (embedding allowed, fsType 8) */
+@font-face { font-family: "ZOSkinSans"; font-weight: 300; src: url("../assets/fonts/zo-skin-sans-300.woff2") format("woff2"); }
+@font-face { font-family: "ZOSkinSans"; font-weight: 400; src: url("../assets/fonts/zo-skin-sans-400.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 300; src: url("../assets/fonts/inter-latin-300-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 400; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 500; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 300; src: url("../assets/fonts/geist-mono-latin-300-normal.woff2") format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 400; src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 700; src: url("../assets/fonts/geist-mono-latin-700-normal.woff2") format("woff2"); }
+/* Geist Mono from Yael's files (2026-12-13): Light and Medium only. Regular text (up to 449) uses Light, heavier text uses Medium. */
+@font-face { font-family: "Geist Mono"; font-weight: 100 449; src: url("../assets/fonts/geist-mono-300.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 450 900; src: url("../assets/fonts/geist-mono-500.woff2") format("woff2"); }
 
 :root {
   --blue: #002C8E;      /* ZO Blue */
@@ -2022,3 +2025,57 @@ body {
 .ss .ss-t { font-weight: 400; }
 .ss .ss-t .blue { font-weight: 500; }
 .ss .ss-t sup.rm { font-weight: 400; }
+/* v2.76 (Yael 2026-12-13): the ZO font everywhere. ZO Skin Sans comes in Light (300) and Regular (400) only: heavier weights
+   (500/600) show as Regular, never a fake bold. The places that were set to Inter directly now use the ZO font too.
+   Geist Mono stays for numbers, timers and small labels. Screensaver headlines: lead words Light, key words Regular. */
+html, body { font-synthesis: none; }
+.ss-t, .ss .ss-t, .ssv figcaption, .results3, .stamp { font-family: var(--font); }
+.ss .ss-t { font-weight: 300; }
+.ss .ss-t .blue { font-weight: 400; }
+.ss .ss-t sup.rm { font-weight: 300; }
+/* v2.76 (Yael 2026-12-13): screensaver key words in plain ZO Blue, no gradient */
+.ss .ss-t .blue .wi { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #002C8E; -webkit-text-fill-color: #002C8E; }
+/* v2.76 (Yael 2026-12-13): leaderboard (results) stepper = the screensaver stepper and its animation, sized to the old circles' place */
+.results3 .zsteps { position: absolute; top: 392px; left: 0; right: 0; margin: 0 auto; width: max-content; gap: 63px; z-index: 2; }
+.results3 .zsteps::before { left: 80px; right: 80px; height: 4px; margin-top: -2px; }
+.results3 .zsteps span { width: 160px; height: 160px; font-size: 62px; font-weight: 600; letter-spacing: -0.01em; background: #fff; color: var(--step-blue);
+  border: 4px solid var(--step-blue); box-sizing: border-box; transition: background .35s, color .35s; }
+.results3 .zsteps span.on { background: var(--step-blue); color: #fff; animation: ssDotPop .6s ease-out, zsDotWave 1.6s ease-out infinite; }
+.results3 .zsteps span.done { background: #DCDCF0; color: var(--step-blue); }
+@keyframes zsDotWave {
+  0% { box-shadow: 0 0 0 0 rgba(0,44,142,.5), 0 0 0 0 rgba(0,44,142,.3); }
+  100% { box-shadow: 0 0 0 27px rgba(0,44,142,0), 0 0 0 53px rgba(0,44,142,0); }
+}
+/* v2.76 (Yael 2026-12-13): TAP TO PLAY! in ZO Skin Sans Light */
+.ss .attract-foot .cta { font-weight: 300; }
+/* v2.77 (Yael 2026-12-13): new, elegant end-of-game tag (Time's up!, Perfect skin!, All matched!, and the screensaver timer frame).
+   Replaces the chunky outlined capitals: a white pill with a fine ZO Blue line and a second hairline ring around it,
+   ZO Skin Sans Light in sentence case, a soft navy shadow. It glides up out of a light blur; no tilt, no shake. */
+.stamp, .ss .stamp, .ss-stamp, .ssf-t .ss-stamp, .mt-round .stamp {
+  position: relative; display: inline-block; white-space: nowrap; isolation: auto;
+  font-family: var(--font); font-weight: 300; font-size: 150px; line-height: 1; letter-spacing: .005em; text-transform: none;
+  color: #002C8E !important; -webkit-text-fill-color: #002C8E; -webkit-text-stroke: 0; text-shadow: none;
+  background: #FFFFFF !important; -webkit-background-clip: border-box; background-clip: border-box;
+  padding: 62px 150px 70px; border: 3px solid #002C8E; border-radius: 999px;
+  outline: 2px solid rgba(0,44,142,.28); outline-offset: 20px;
+  box-shadow: 0 50px 120px rgba(0,11,65,.20), 0 12px 30px rgba(0,11,65,.10);
+  transform: none !important; animation: tagElegant .9s cubic-bezier(.2,.75,.2,1) both !important; }
+.stamp::before, .stamp::after { content: none !important; display: none !important; }
+.ss-stamp, .ssf-t .ss-stamp { font-size: 128px; padding: 52px 120px 58px; }
+.mt-round .stamp { font-size: 120px; }
+@keyframes tagElegant {
+  0% { opacity: 0; transform: translateY(50px) scale(.97); filter: blur(10px); outline-offset: 0; outline-color: rgba(0,44,142,0); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; outline-offset: 20px; outline-color: rgba(0,44,142,.28); }
+}
+
+/* v2.77 — one corner system, taken from the minigame box (Yael, 2026-12-13):
+   outer surfaces 53px, cards inside them 28px; circles and pills stay round. No straight corners. */
+.cta, .ss .attract-foot .cta, .timer, .field.rf, .ssv2, .sg-card, .gbox, .stepcard { border-radius: 53px; }
+.zrow::before, .zrow.me::after, .zrow.me .shine { border-radius: 53px; }
+.mt-card, .gbox .mt-card.c, .gbox .mt-card.p, .mt-slot, .badge2, .bduo, .key, .zpod-l.me::before,
+.sh-card, .sh-poster.photo, .sk-card { border-radius: 28px; }
+.gbox .mt-slot { border-radius: 28px; }
+.gbox .ct-floor { border-radius: 0 0 53px 53px; }
+.ct-real .ct-name, .ct-real.tall .ct-name, .ct-real.wide .ct-name { border-radius: 28px; }
+.rn-name, .reveal .prow, .sh-slot, .chipimg, .box, .badge, .bar { border-radius: 28px; }

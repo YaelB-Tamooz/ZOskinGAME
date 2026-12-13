@@ -927,7 +927,8 @@
     for (var ci = 0; ci < 5; ci++) circles += '<span style="--k:' + ci + '"><em>' + (ci + 1) + "</em><i class=\"zsn\">" + (ci + 1) + "</i></span>" /* v2.30: numbers, not checks (Yael 2026-12-10) */;
     var scr = el('<div class="screen results3' + "" + '">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
-      '<div class="zcircles">' + circles + "</div>" +
+      // v2.76 (Yael 2026-12-13): the screensaver stepper and its animation instead of the badge circles
+      '<div class="regdots attdots zsteps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>' +
       // v2.23 (Yael, 2026-12-10): bold capitals in the screensaver gradient, zooming in like screensaver frame 1 (was letter by letter)
       '<h1 class="ztitle zt3" aria-label="' + esc(R.title) + '"><span class="zg">' + esc(R.title) + "</span></h1>" +
       '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
@@ -935,6 +936,10 @@
       zoPodium(b.slice(0, 3), -1) /* podium names never highlighted (Yael, 2026-12-10) */ +
       '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div></div>");
     stage.appendChild(scr);
+    // v2.76: the 1-5 circles fill one by one exactly like the screensaver stepper (attractStepperSeconds per step);
+    // the steps passed turn lilac, and the last one stays ZO Blue with its pulsing rings.
+    var zd = $$(".zsteps span", scr), zk = -1, zMs = (C.attractStepperSeconds || 1.2) * 1000;
+    (function zstep() { zk += 1; zd.forEach(function (d, k) { d.className = k < zk ? "done" : k === zk ? "on" : ""; }); if (zk < zd.length - 1) later(zstep, zMs); })();
     var c = $("[data-count]", scr), t0 = performance.now() + 3200; // counts once its pill is in (v2.17; slower timeline v2.19)
     function count(now) { var k = Math.max(0, Math.min(1, (now - t0) / 1800)); c.textContent = Math.round(me.score * k); if (k < 1) frame(count); }
     frame(count);
