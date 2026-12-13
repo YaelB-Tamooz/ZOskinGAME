@@ -1969,17 +1969,18 @@ body {
 .mt-round .stamp { font-size: 200px; }
 .mt-round.out { opacity: 0; }
 
-/* Safeguard popups (v2.60): dark navy veil over a strongly blurred screen, white card, stacked pill buttons. */
-#stage.sg-on > :not(.sg) { filter: blur(30px); }
-.overlay.sg { background: rgba(0,6,32,.78); padding: 0; gap: 0; z-index: 60; }
-.sg-card { width: 1560px; background: #fff; border-radius: 90px; padding: 130px 130px 120px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 60px 160px rgba(0,0,0,.45); }
-.sg-ic { width: 260px; height: 260px; border-radius: 50%; background: #C3D5FF; color: #002C8E; display: flex; align-items: center; justify-content: center; margin-bottom: 80px; }
+/* Safeguard popups (v2.62): copied from Yael's Figma frame (13 Dec): black 40% veil over the screen blurred 25 px,
+   white card 1560 x 1663 with no shadow, its top at 1056 px; Inter regular throughout, flat buttons. */
+#stage.sg-on > :not(.sg) { filter: blur(25px); }
+.overlay.sg { background: rgba(0,0,0,.4); padding: 0 0 65px; gap: 0; z-index: 60; }
+.sg-card { width: 1560px; box-sizing: border-box; background: #fff; border-radius: 90px; padding: 181px 130px 174px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sg-ic { width: 260px; height: 260px; flex: none; border-radius: 50%; background: #C3D5FF; color: #002C8E; display: flex; align-items: center; justify-content: center; margin-bottom: 82px; }
 .sg-ic svg { width: 130px; height: 130px; }
-.sg-t { font-size: 130px; font-weight: 500; color: #002C8E; line-height: 1.05; letter-spacing: -.01em; margin: 0; }
-.sg-l { font-size: 60px; color: #000B41; margin: 50px 0 0; line-height: 1.3; }
+.sg-t { font-size: 130px; font-weight: 400; color: #002C8E; line-height: 1; margin: 0; }
+.sg-l { font-size: 60px; font-weight: 400; color: #000B41; line-height: 1; margin: 61px 0 0; }
 .sg-l b { color: #002C8E; font-weight: 600; }
-.sg-btns { width: 100%; display: flex; flex-direction: column; gap: 44px; margin-top: 110px; }
-.sg-b { height: 220px; border-radius: 999px; font-family: inherit; font-size: 72px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .12s; }
+.sg-btns { width: 100%; display: flex; flex-direction: column; gap: 44px; margin-top: 231px; }
+.sg-b { height: 220px; box-sizing: border-box; border-radius: 999px; font-family: inherit; font-size: 72px; font-weight: 400; text-transform: uppercase; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .12s; }
 .sg-b:active { transform: scale(.97); }
-.sg-p { background: #002C8E; color: #fff; border: 0; box-shadow: 0 20px 40px rgba(0,44,142,.3); }
+.sg-p { background: #002C8E; color: #fff; border: 0; }
 .sg-o { background: #fff; color: #002C8E; border: 6px solid #002C8E; }

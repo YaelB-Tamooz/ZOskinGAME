@@ -1,35 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1929" viewBox="0 0 1960 1929">
-  <!-- ZO 5 Step Challenge: "Still there?" safeguard card (v2.61). Card 1560 x 1449 at stage px, placed at 200,200 with room for its shadow. -->
-  <defs>
-    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="60" stdDeviation="80" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-    <filter id="btnShadow" x="-10%" y="-30%" width="120%" height="180%">
-      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#002C8E" flood-opacity="0.3"/>
-    </filter>
-  </defs>
-  <g id="still-there-card" transform="translate(200 200)" font-family="Inter, sans-serif" text-anchor="middle">
-    <rect id="card" width="1560" height="1449" rx="90" fill="#FFFFFF" filter="url(#cardShadow)"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1663" viewBox="0 0 1560 1663">
+  <!-- ZO 5 Step Challenge: "Still there?" safeguard card (v2.62, from Yael's Figma frame). On the 2160 x 3840 stage it sits at 300,1056. -->
+  <g id="still-there-card" font-family="Inter, sans-serif" text-anchor="middle">
+    <rect id="card" width="1560" height="1663" rx="90" fill="#FFFFFF"/>
     <g id="icon">
-      <circle cx="780" cy="260" r="130" fill="#C3D5FF"/>
-      <g transform="translate(715 195) scale(5.4167)" fill="none" stroke="#002C8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="780" cy="311" r="130" fill="#C3D5FF"/>
+      <g transform="translate(715 246) scale(5.4167)" fill="none" stroke="#002C8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="13" r="8"/>
         <path d="M12 9v4l2.5 2.5"/>
         <path d="M9.5 2.5h5"/>
       </g>
     </g>
-
-    <text id="title" x="780" y="586" font-size="130" font-weight="500" letter-spacing="-1.3" fill="#002C8E">Still there?</text>
-    <text id="line" x="780" y="718" font-size="60" font-weight="400" fill="#000B41">Restarting in <tspan font-weight="600" fill="#002C8E">10 seconds</tspan>...</text>
-
+    <text id="title" x="780" y="635" font-size="130" font-weight="400" fill="#002C8E">Still there?</text>
+    <text id="line" x="780" y="766" font-size="60" font-weight="400" fill="#000B41">Restarting in <tspan font-weight="600" fill="#002C8E">10 seconds</tspan>...</text>
     <g id="btn-still-here">
-      <rect x="130" y="845" width="1300" height="220" rx="110" fill="#002C8E" filter="url(#btnShadow)"/>
-      <text x="780" y="981" font-size="72" font-weight="500" letter-spacing="1.44" fill="#FFFFFF">I'M STILL HERE</text>
+      <rect x="130" y="1005" width="1300" height="220" rx="110" fill="#002C8E"/>
+      <text x="780" y="1141" font-size="72" font-weight="400" fill="#FFFFFF">I'M STILL HERE</text>
     </g>
     <g id="btn-start-over">
-      <rect x="133" y="1112" width="1294" height="214" rx="107" fill="#FFFFFF" stroke="#002C8E" stroke-width="6"/>
-      <text x="780" y="1245" font-size="72" font-weight="500" letter-spacing="1.44" fill="#002C8E">START OVER</text>
+      <rect x="133" y="1272" width="1294" height="214" rx="107" fill="#FFFFFF" stroke="#002C8E" stroke-width="6"/>
+      <text x="780" y="1405" font-size="72" font-weight="400" fill="#002C8E">START OVER</text>
     </g>
   </g>
 </svg>
