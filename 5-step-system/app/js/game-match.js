@@ -6,7 +6,8 @@
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
    Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
-   Wrong pair: both cards shake and fly back. 25 s (gameSecondsById.correct).
+   Wrong pair: both cards shake; since v2.73 the concern stays in the left place and only the product flies back.
+   Since v2.73 the concern always goes to the left place and the product to the right, whatever the tap order. 25 s (gameSecondsById.correct).
    Scoring: correct +10, wrong −5 (never below 0); all matched ends the game early with +3 per second left.
    Since 2026-12-13 (client): 4 concerns, all on the board at once, in a fixed order (Anti-Aging, Brightening, Acne, Redness). */
 (function () {
@@ -216,7 +217,7 @@
       var at = sel.indexOf(cell);
       if (at >= 0) { sel.splice(at, 1); back(cell); refreshOff(); return; } // tap again to send it back
       if (sel.length === 1 && sel[0].kind === cell.kind) return; // same kind is inactive
-      sel.push(cell); fly(cell, sel.length - 1); refreshOff();
+      sel.push(cell); fly(cell, cell.kind === "c" ? 0 : 1); refreshOff(); // v2.73: concern always in the left place, product in the right
       if (sel.length === 2) { busy = true; ctx.later(judge, 380); }
     }
     var got = []; // matched products, for the summary (Yael 2026-12-01)
@@ -247,7 +248,9 @@
         ctx.float(W / 2, BAR_T - 40, "−" + Math.abs(POINTS.miss), true);
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () {
-          back(a); back(b); busy = false;
+          // v2.73 (Yael 2026-12-13): the concern card stays up in its place; only the product goes back, so the player picks another product
+          var cs = a.kind === "c" ? a : b, ps = a.kind === "c" ? b : a;
+          back(ps); cs.ghost.classList.remove("shake"); sel = [cs]; refreshOff(); busy = false;
           // hint after a wrong try (Yael 2026-12-13): the right product card for the concern just tried glows for about 1 s
           var cc = a.kind === "c" ? a : b, right = cells.filter(function (c) { return c.el && c.kind === "p" && c.pair.concern === cc.pair.concern; })[0];
           if (right) { var el = right.el; el.classList.remove("glow"); void el.offsetWidth; el.classList.add("glow"); ctx.later(function () { el.classList.remove("glow"); }, 1250); }
