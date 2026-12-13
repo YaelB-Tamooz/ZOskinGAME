@@ -167,16 +167,21 @@ window.ZO_CONTENT = {
       game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
       line: "Catch sun protection products only", // Yael, 2026-12-01
       hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
-      // The 5 current Protect products, packshots taken from Yael's Figma (2026-11-26). Small images for now.
+      // The Protect products (5 from Yael's Figma, 3 added 2026-12-13), packshots taken from Yael's Figma (2026-11-26). Small images for now.
       products: [
         { name: "Sunscreen + Primer SPF 30", img: "assets/game4/cut/primer.png" },
         { name: "Sunscreen + Powder SPF 45", img: "assets/game4/cut/powder.png" },
         { name: "Sheer Fluid SPF 50", img: "assets/game4/cut/sheer-fluid.png" },
         { name: "Daily Sheer SPF 50", img: "assets/game4/cut/daily-sheer.png" },
-        { name: "Smart Tone SPF 50", img: "assets/game4/cut/smart-tone.png" }
+        { name: "Smart Tone SPF 50", img: "assets/game4/cut/smart-tone.png" },
+        // 3 more from the client (via Yael 2026-12-13), names as printed on the packs; HD packshots, background removed
+        { name: "Sheer Fluid Tint SPF 30", img: "assets/game4/cut/sheer-fluid-tint.png" },
+        { name: "Gel Sunscreen SPF 30", img: "assets/game4/cut/gel-sunscreen.png" },
+        { name: "Daily Mineral Sunshade SPF 30", img: "assets/game4/cut/mineral-sunshade.png" }
       ],
       reveal: [
-        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50"] }
+        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid SPF 50", "Daily Sheer SPF 50", "Smart Tone SPF 50",
+          "Sheer Fluid Tint SPF 30", "Gel Sunscreen SPF 30", "Daily Mineral Sunshade SPF 30"] }
       ]
     }
   ],
