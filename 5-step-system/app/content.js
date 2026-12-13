@@ -124,7 +124,7 @@ window.ZO_CONTENT = {
         // TBD on screen (Yael 2026-12-13): the client has not named these yet; plain tube silhouette until the real
         // products arrive. MUST be replaced before the event.
         { concern: "Acne", product: "Acne product TBD", wave: 2, tbd: true },
-        { concern: "Redness", product: "Redness product TBD", wave: 2, tbd: true }
+        { concern: "Redness", product: "Rozatrol Serum Accelerated", img: "assets/game3/cut/rozatrol-accelerated.png", wave: 2 }
       ],
       reveal: [
         { title: "Concern \u2192 product", pairs: true } // copy review 2026-11-29: each concern with its product
