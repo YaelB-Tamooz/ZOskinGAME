@@ -63,6 +63,9 @@
     area.appendChild(poster);
 
     var ph = st.photo;
+    // Round 2 (Yael 2026-12-13): photo, then photo2, then photo again...
+    var phs = ph ? [ph].concat(st.photo2 ? [st.photo2] : []) : [], phi = -1, reached2 = false;
+    if (st.photo2) [st.photo2.shadow, st.photo2.real].concat(st.photo2.slots.map(function (s) { return s.cut; })).forEach(function (u) { new Image().src = u; }); // preload
     if (ph) { TRAY_H = 440; PH = H - TOP - TRAY_H - 100; }
     // The photo poster fills the same margins as the tray (Yael, 2026-12-09): the box is full width and the photo
     // covers it, enlarged and cropped evenly; the slots sit on the photo itself, so they stay on their shadows.
@@ -76,6 +79,7 @@
     var tray = mk(ph ? "sh-tray ph" : "sh-tray"); tray.style.cssText = "left:" + PAD + "px;top:" + (H - TRAY_H - 60) + "px;width:" + PW + "px;height:" + TRAY_H + "px";
     area.appendChild(tray);
     function nextPhoto() {
+      phi = (phi + 1) % phs.length; ph = phs[phi]; if (phi === 1) reached2 = true;
       poster.innerHTML = '<div class="sh-pw" style="left:' + pw.l + "px;top:" + pw.t + "px;width:" + pw.w + "px;height:" + pw.h + 'px">' +
         '<img class="sh-bg" src="' + esc(ph.shadow) + '" alt=""><img class="sh-full" src="' + esc(ph.real) + '" alt=""></div>';
       var pwEl = poster.firstChild;
@@ -89,11 +93,17 @@
       left = ph.slots.length;
       var CW = Math.floor((PW - (left - 1) * GAP) / left);
       shuffle(ph.slots.map(function (s) { return s.p; })).forEach(function (k, i) {
-        var c = mk("sh-card", '<div class="sh-pk">' + pack(products[k]) + '</div><span>' + esc(products[k].name) + "</span>");
+        var c = mk("sh-card" + (products[k].wide ? " wide" : ""), '<div class="sh-pk">' + pack(products[k]) + '</div><span>' + esc(products[k].name) + "</span>");
         c.style.cssText = "left:" + (i * (CW + GAP)) + "px;width:" + CW + "px";
         c.addEventListener("pointerdown", function (e) { start(e, c, k); });
         tray.appendChild(c); cards.push(c);
+        // long names (round 2) shrink until they fit 3 lines
+        var sp = c.querySelector("span");
+        for (var fs = parseFloat(getComputedStyle(sp).fontSize); fs > 30 && sp.offsetHeight > fs * 1.15 * 3 + 2; fs -= 2) sp.style.fontSize = (fs - 2) + "px";
       });
+      // every name in the tray at the same (smallest) size
+      var min = Math.min.apply(null, cards.map(function (c) { return parseFloat(getComputedStyle(c.querySelector("span")).fontSize); }));
+      cards.forEach(function (c) { c.querySelector("span").style.fontSize = min + "px"; });
     }
     function next() {
       if (ph) return nextPhoto();
@@ -170,7 +180,7 @@
       end: function () { alive = false; if (drag) { drag.ghost.remove(); drag = null; } },
       score: function () { return score; },
       got: function () { return Object.keys(matched); },
-      stats: function () { return { ranges: ranges, bonus: ranges * POINTS.poster }; }
+      stats: function () { return { ranges: ranges, bonus: ranges * POINTS.poster, round2: reached2 }; }
     };
   };
 })();

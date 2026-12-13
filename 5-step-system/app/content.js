@@ -139,7 +139,12 @@ window.ZO_CONTENT = {
         { name: "Soothing Hydro Mist", img: "assets/game5/soothing-hydro-mist.png" },
         { name: "Renewal Creme", img: "assets/game5/renewal-creme.png", same: "jar" },
         { name: "Recovery Creme", img: "assets/game5/recovery-creme.png", same: "jar" }, // same jar shape: either jar fits either jar shadow (Yael 2026-12-13)
-        { name: "Hydrating Cr\u00e8me", img: "assets/game5/hydrating-creme.png" } // name and image locked as is (Yael 2026-12-10)
+        { name: "Hydrating Cr\u00e8me", img: "assets/game5/hydrating-creme.png" }, // name and image locked as is (Yael 2026-12-10)
+        // round 2 products (Yael 2026-12-13, HD packshots from Yael); the three lip shades share one tube shape, so any of them fits any lip shadow
+        { name: "Peptide Lip Volumizing Concentrate Berry", img: "assets/game4r2/lip-berry.png", same: "lip" },
+        { name: "Peptide Lip Volumizing Concentrate Clear", img: "assets/game4r2/lip-clear.png", same: "lip" },
+        { name: "Peptide Lip Volumizing Concentrate Mauve", img: "assets/game4r2/lip-mauve.png", same: "lip" },
+        { name: "Peptide Eye Revitalizing Concentrate", img: "assets/game4r2/peptide-eye.png", wide: true }
       ],
       // The poster is Yael's photo (2026-11-30): the shadow version first, each matched product turns into its real
       // photo cut-out (x, y, w, h = the cut-out's box as fractions of the photo). Completed, the whole photo shows.
@@ -152,13 +157,25 @@ window.ZO_CONTENT = {
           { p: 3, cut: "assets/game5/cut-hydrating-creme.png", x: 0.5209, y: 0.3539, w: 0.3457, h: 0.5666 }
         ]
       },
+      // Round 2 (Yael 2026-12-13, image approved): once the first photo is complete, this collage comes next, then round 1 again.
+      photo2: {
+        shadow: "assets/game4r2/poster-shadow.jpg", real: "assets/game4r2/poster-real.jpg", ratio: 2000 / 1901,
+        slots: [
+          { p: 4, cut: "assets/game4r2/cut-lip-berry.png", x: 0.1085, y: 0.2393, w: 0.1285, h: 0.5576 },
+          { p: 5, cut: "assets/game4r2/cut-lip-clear.png", x: 0.256, y: 0.1946, w: 0.1285, h: 0.5576 },
+          { p: 6, cut: "assets/game4r2/cut-lip-mauve.png", x: 0.4035, y: 0.2525, w: 0.1285, h: 0.5576 },
+          { p: 7, cut: "assets/game4r2/cut-peptide-eye.png", x: 0.545, y: 0.566, w: 0.3795, h: 0.3072 }
+        ]
+      },
       // Posters: where each product's shadow sits (x, y = centre, h = height, as fractions of the poster box).
       posters: [
         [{ p: 0, x: 0.11, y: 0.5, h: 0.74 }, { p: 1, x: 0.37, y: 0.68, h: 0.32 }, { p: 2, x: 0.64, y: 0.36, h: 0.44 }, { p: 3, x: 0.88, y: 0.5, h: 0.76 }],
         [{ p: 3, x: 0.11, y: 0.5, h: 0.76 }, { p: 2, x: 0.35, y: 0.64, h: 0.44 }, { p: 1, x: 0.63, y: 0.3, h: 0.32 }, { p: 0, x: 0.89, y: 0.52, h: 0.74 }]
       ],
       reveal: [
-        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Cr\u00e8me"] }
+        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Cr\u00e8me"] },
+        // shown in the summary only when the player reached round 2
+        { title: "Round 2", round2: true, items: ["Peptide Lip Volumizing Concentrate Berry", "Peptide Lip Volumizing Concentrate Clear", "Peptide Lip Volumizing Concentrate Mauve", "Peptide Eye Revitalizing Concentrate"] }
       ]
     },
     { // Step 5 since 2026-12-02

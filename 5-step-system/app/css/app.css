@@ -1985,10 +1985,16 @@ body {
 .sg-p { background: #002C8E; color: #fff; border: 0; }
 .sg-o { background: #fff; color: #002C8E; border: 6px solid #002C8E; }
 
-/* v2.66 (Yael 2026-12-13): hint after a wrong try: the right concern card glows softly for about 1 s (ZO Blue ring on the light blue card) */
-.mt-card.c.glow { animation: mtGlow 1.2s ease-in-out; animation-delay: 0s !important; z-index: 2; }
+/* v2.66 (Yael 2026-12-13): hint after a wrong try: the right card glows softly for about 1 s (ZO Blue ring) */
+/* v2.68: the glow moved to the product card (Yael) */
+.mt-card.p.glow { animation: mtGlow 1.2s ease-in-out; animation-delay: 0s !important; z-index: 2; }
 @keyframes mtGlow {
   0% { box-shadow: 0 0 0 0 rgba(195,213,255,0), 0 0 0 0 rgba(74,102,207,0); }
   20%, 75% { box-shadow: 0 0 0 10px #002C8E, 0 0 80px 30px rgba(74,102,207,.6); }
   100% { box-shadow: 0 0 0 0 rgba(195,213,255,0), 0 0 0 0 rgba(74,102,207,0); }
 }
+
+/* v2.68: a wide packshot (Peptide Eye jar with spatula) fits inside its tray card */
+.sh-card.wide .sh-pk { min-height: 0; width: 100%; }
+.sh-card.wide .sh-pk img { width: 100%; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.sh-ghost .sh-pk img[src*="peptide-eye"] { width: 340px; height: auto; max-width: none; }

@@ -1,7 +1,7 @@
 /* Game 3 · Correct · Find the match (Specs section 5, game 3; Yael 2026-11-26, easier board 2026-12-09).
    4 concern cards in one row on top and 4 product cards in one row below (products shuffled). Since v2.66 all
-   concern cards are light blue (#C3D5FF) and all product cards grey (no colour pairs); after a wrong try the right concern for the
-   product glows for about 1 s. Since v2.63 (Yael 2026-12-13): no round 2; when a pair is
+   concern cards are light blue (#C3D5FF) and all product cards grey (no colour pairs); after a wrong try the right product for the
+   concern glows for about 1 s. Since v2.63 (Yael 2026-12-13): no round 2; when a pair is
    matched, its concern card comes back and the concern's second product is dealt in the freed places, until all 8 are matched.
    The player taps a concern and the product that treats it (either order). Each tapped card flies into the
    match bar (2 slots). After the first tap, all cards of the same kind turn inactive (dimmed).
@@ -239,8 +239,8 @@
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () {
           back(a); back(b); busy = false;
-          // hint after a wrong try (Yael 2026-12-13): the right concern card for the product just tried glows for about 1 s
-          var pc = a.kind === "p" ? a : b, right = cells.filter(function (c) { return c.el && c.kind === "c" && c.pair.concern === pc.pair.concern; })[0];
+          // hint after a wrong try (Yael 2026-12-13): the right product card for the concern just tried glows for about 1 s
+          var cc = a.kind === "c" ? a : b, right = cells.filter(function (c) { return c.el && c.kind === "p" && c.pair.concern === cc.pair.concern; })[0];
           if (right) { var el = right.el; el.classList.remove("glow"); void el.offsetWidth; el.classList.add("glow"); ctx.later(function () { el.classList.remove("glow"); }, 1250); }
         }, 520);
       }
