@@ -2130,3 +2130,6 @@ html, body { font-synthesis: none; }
 .ss-prev2.setb .ssv-hd .sa { opacity: 0; } .ss-prev2.setb .ssv-hd .sb { opacity: 1; }
 .ssv-clip { position: relative; flex: none; aspect-ratio: 904 / 914; margin: 6px 3px 3px; overflow: hidden; border-radius: 0 0 50px 50px; }
 .ss-prev2 { top: 1720px; }
+
+/* v2.82 — every screensaver line in ZO Blue, not only the key words (Yael, 2026-12-14) */
+.ss .ss-t, .ss .ss-t span, .ss .ss-t .wi, .ss .ss-t sup, .ss .ss-d-kick { color: #002C8E !important; -webkit-text-fill-color: #002C8E; }
