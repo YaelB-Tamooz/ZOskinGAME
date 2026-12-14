@@ -138,8 +138,8 @@ window.ZO_CONTENT = {
       // Real Optimize products and packshots from Yael (2026-11-30).
       products: [
         { name: "Soothing Hydro Mist", img: "assets/game5/soothing-hydro-mist.png" },
-        { name: "Renewal Creme", img: "assets/game5/renewal-creme.png", same: "jar" },
-        { name: "Recovery Creme", img: "assets/game5/recovery-creme.png", same: "jar" }, // same jar shape: either jar fits either jar shadow (Yael 2026-12-13)
+        { name: "Renewal Cr\u00e8me", img: "assets/game5/renewal-creme.png", same: "jar" },
+        { name: "Recovery Cr\u00e8me", img: "assets/game5/recovery-creme.png", same: "jar" }, // "Crème" with the accent like Hydrating Crème (client comment 2026-12-14); same jar shape: either jar fits either jar shadow (Yael 2026-12-13)
         { name: "Hydrating Cr\u00e8me", img: "assets/game5/hydrating-creme.png" }, // name and image locked as is (Yael 2026-12-10)
         // round 2 products (Yael 2026-12-13, HD packshots from Yael); the three lip shades share one tube shape, so any of them fits any lip shadow
         { name: "Peptide Lip Volumizing Concentrate Berry", img: "assets/game4r2/lip-berry.png", same: "lip" },
@@ -174,7 +174,7 @@ window.ZO_CONTENT = {
         [{ p: 3, x: 0.11, y: 0.5, h: 0.76 }, { p: 2, x: 0.35, y: 0.64, h: 0.44 }, { p: 1, x: 0.63, y: 0.3, h: 0.32 }, { p: 0, x: 0.89, y: 0.52, h: 0.74 }]
       ],
       reveal: [
-        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Creme", "Recovery Creme", "Hydrating Cr\u00e8me"] },
+        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Cr\u00e8me", "Recovery Cr\u00e8me", "Hydrating Cr\u00e8me"] },
         // shown in the summary only when the player reached round 2
         { title: "Round 2", round2: true, items: ["Peptide Lip Volumizing Concentrate Berry", "Peptide Lip Volumizing Concentrate Clear", "Peptide Lip Volumizing Concentrate Mauve", "Peptide Eye Revitalizing Concentrate"] }
       ]

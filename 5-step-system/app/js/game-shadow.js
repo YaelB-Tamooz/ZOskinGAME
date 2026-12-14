@@ -34,7 +34,7 @@
     if (st.photo) [st.photo.shadow, st.photo.real].concat(st.photo.slots.map(function (s) { return s.cut; }), pr.map(function (p) { return p.img; })).forEach(function (u) { if (u) new Image().src = u; }); // preload
     // With the photo (Yael, 2026-12-09): the demo uses the same realistic poster as the game (shadows, cream, drops),
     // cropped to its top; the Soothing Hydro Mist card is dragged onto its shadow, which turns into the real photo.
-    // Since v2.10 (Yael, 2026-12-10) the dragged product is Recovery Creme, on the same lavender card as the game tray.
+    // Since v2.10 (Yael, 2026-12-10) the dragged product is Recovery Crème, on the same lavender card as the game tray.
     var DP = 2; a = pr[DP] || a;
     var ps = st.photo && st.photo.slots.filter(function (s) { return s.p === DP; })[0];
     if (ps) {
