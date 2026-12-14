@@ -2204,3 +2204,8 @@ html, body { font-synthesis: none; }
 .ss .frame.on.ssf-d .ss-t > span:not(.blue) .wi { animation-delay: calc(var(--d) * .08s); }
 .ss .frame.on.ssf-d .ss-t .blue .w:first-of-type .wi, .ss .frame.on.ssf-d .ss-t .blue .w:last-of-type .wi { animation-delay: .3s; }
 .ss .frame.on.ssf-d .ssv2, .ss .frame.on.ssf-d .ssv2 + .ssv2 { animation-delay: .45s; }
+
+/* v2.110 (Yael, 2026-12-14): screensaver frame 3 "Race against the CLOCK" lasts 3 s (was 4.6 s); the text comes in faster
+   ("Race against the" word by word at once, CLOCK at 0.25 s instead of 0.55 s). */
+.ss .frame.on.ssf-t .ss-t > span:not(.blue) .wi { animation-duration: .4s; animation-delay: calc(var(--d) * .08s); }
+.ss .frame.on.ssf-t .ss-t .blue { animation-delay: .25s; }
