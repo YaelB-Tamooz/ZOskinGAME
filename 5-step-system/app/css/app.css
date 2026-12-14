@@ -2230,3 +2230,8 @@ html, body { font-synthesis: none; }
 .ss .frame.on .gift-out img { animation: giftRiseP .85s cubic-bezier(.25,1.4,.45,1) 1.1s both, giftFloatP 3s ease-in-out 1.95s infinite; }
 .ss .frame.on .gift-glow { animation: giftGlow 1.4s ease-out 1.05s both; }
 .ss .frame.on .gift-conf i { animation-delay: calc(1.1s + var(--w)); }
+
+/* v2.112 (Yael, 2026-12-14): screensaver timer (frame 3) counts down from 5 (was 12) and moves less: the 03, 02, 01 beat
+   (a jump to 155%) becomes a light 8% pulse here. The game timer keeps its beat. */
+.ssf-t .tnum.beat { animation: tnBeatSoft .3s ease-out both; }
+@keyframes tnBeatSoft { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
