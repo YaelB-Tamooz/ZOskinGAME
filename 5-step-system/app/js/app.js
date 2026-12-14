@@ -92,12 +92,16 @@
     return b;
   }
   function shownName(s) { return s.ph ? s.username : pubName(s.username); }
+  // Small line trophy above the 1st-place name (Yael, 2026-12-14)
+  var TROPHY = '<svg class="ztro" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 13H11v4a9 9 0 0 0 9 9"/><path d="M44 13h9v4a9 9 0 0 1-9 9"/>' +
+    '<path d="M32 34v10"/><path d="M24 54h16"/><path d="M26 54l2-10h8l2 10"/></svg>';
   function zoPodium(top3, meIdx) {
     top3 = padBoard(top3, 3);
     var h = '<div class="zpod"><img class="zpod-img" src="assets/results/podium.jpg" alt="">';
     [2, 1, 0].forEach(function (k) { // revealed 3rd, 2nd, then 1st
       var s = top3[k];
-      h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '"><b>' + (s ? esc(shownName(s)) : "&nbsp;") +
+      h += '<div class="zpod-l zl' + (k + 1) + (k === meIdx ? " me" : "") + (s ? "" : " empty") + '">' + (k === 0 ? TROPHY : "") + '<b>' + (s ? esc(shownName(s)) : "&nbsp;") +
         "</b><span>" + (s ? s.score + " " + esc(T.results.points) : "&nbsp;") + '</span></div><b class="zpod-n zn' + (k + 1) + '"><i>' + (k + 1) + "</i></b>"; // <i>: gradient + moving shine (v2.26)
     });
     return h + "</div>";
