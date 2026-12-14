@@ -568,7 +568,7 @@
       if (!listO) return;
       var n = 0, s = q.trim().toLowerCase();
       $$(".opt", listO).forEach(function (x) {
-        var c = x.getAttribute("data-c"), lc = c.toLowerCase(), ok = !s || lc.indexOf(s) === 0 || lc.indexOf(" " + s) >= 0;
+        var c = x.getAttribute("data-c"), lc = c.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), /* accents ignored: "cote" finds Côte d'Ivoire (v2.97) */ ok = !s || lc.indexOf(s) === 0 || lc.indexOf(" " + s) >= 0;
         x.style.display = ok ? "" : "none"; if (ok) n++;
         x.classList.toggle("on", c === f.country);
         // the letters typed so far are shown in bold
