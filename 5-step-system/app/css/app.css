@@ -2209,3 +2209,24 @@ html, body { font-synthesis: none; }
    ("Race against the" word by word at once, CLOCK at 0.25 s instead of 0.55 s). */
 .ss .frame.on.ssf-t .ss-t > span:not(.blue) .wi { animation-duration: .4s; animation-delay: calc(var(--d) * .08s); }
 .ss .frame.on.ssf-t .ss-t .blue { animation-delay: .25s; }
+
+/* v2.111 (Yael, 2026-12-14): screensaver frame 4 "Rank among today's TOP 3" lasts 3 s (was 4.5 s); everything comes in
+   faster: the words at once, TOP 3 at 0.25 s (was 0.8 s), the podium from 0.3 s (was 0.9 s), its numbers and names from 0.55 s (was 1.3 s), the confetti at 0.9 s (was 1.75 s). */
+.ss .frame.on.zoomin.ssf-r .ss-t > span:not(.blue) .wi { animation-duration: .4s; animation-delay: calc(var(--d) * .08s); }
+.ss .frame.on.zoomin.ssf-r .ss-t .blue { animation-delay: .25s; }
+.ss .frame.on.ssf-r .ss-pod2 .zpod-img { animation-duration: .6s; animation-delay: .3s; }
+.ss .frame.on.ssf-r .ss-pod2 .zn3, .ss .frame.on.ssf-r .ss-pod2 .zl3 { animation-delay: .55s; }
+.ss .frame.on.ssf-r .ss-pod2 .zn2, .ss .frame.on.ssf-r .ss-pod2 .zl2 { animation-delay: .65s; }
+.ss .frame.on.ssf-r .ss-pod2 .zn1, .ss .frame.on.ssf-r .ss-pod2 .zl1 { animation-delay: .75s; }
+
+/* v2.111 (Yael, 2026-12-14): screensaver frame 5 "and win a SPECIAL PRIZE!" lasts 4 s (was 7.5 s). Faster text:
+   "and win a" at once, SPECIAL at 0.15 s and PRIZE! at 0.3 s (were 0.4 s and 1.2 s, each 1.1 s long). The gift box
+   drops in at once and shakes as soon as it lands; the lid pops at 1 s (was 1.95 s) and the jar rises with the confetti.
+   Times are CSS times; the screensaver plays them at attractTextSpeed (0.667), so on screen they are 1.5x. */
+.ss .frame.on.ssf-b .ss-t > span:not(.blue) .wi { animation-duration: .35s; animation-delay: calc(var(--d) * .06s); }
+.ss .frame.on.ssf-b .ss-t .blue .wi { animation-duration: .5s; animation-delay: calc(.15s + (var(--d) - 3) * .15s); }
+.ss .frame.on .gift-body, .ss .frame.on .gift-rim { animation: giftShake .95s ease-in-out 0s both, giftSquash .45s ease-out 1.05s; }
+.ss .frame.on .gift-lid { animation: giftShake .95s ease-in-out 0s both, giftLidP .8s cubic-bezier(.15,.75,.3,1) 1s forwards, giftFloatLidP 3s ease-in-out 1.8s infinite; }
+.ss .frame.on .gift-out img { animation: giftRiseP .85s cubic-bezier(.25,1.4,.45,1) 1.1s both, giftFloatP 3s ease-in-out 1.95s infinite; }
+.ss .frame.on .gift-glow { animation: giftGlow 1.4s ease-out 1.05s both; }
+.ss .frame.on .gift-conf i { animation-delay: calc(1.1s + var(--w)); }

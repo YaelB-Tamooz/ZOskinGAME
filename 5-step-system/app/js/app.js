@@ -294,7 +294,7 @@
          '<div class="gift-out"><img src="assets/attract/b-peptide-eye.png" alt=""></div>' +
          '<div class="gift-body"><i class="rib"></i></div>' +
          '<div class="gift-lid"><i class="rib"></i><i class="tail l"></i><i class="tail r"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
-         '<div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 60, fan: 240, scale: 1.7, size: 1.5, delay: 2.05 }) + "</div>",
+         '<div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 60, fan: 240, scale: 1.7, size: 1.5, delay: 1.1 }) /* with the lid, v2.111 */ + "</div>",
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
@@ -315,7 +315,7 @@
       t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + '</div><div class="ss-cd" data-sscd></div>',
       // "Rank among today's top 3": today's real top 3 rising on a podium
       // confetti bursts over the podium once the bars are up (Yael, 2026-12-09)
-      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod2">{pod}</div><div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 56, fan: 240, scale: 1.7, size: 1.5, delay: 1.75 }) + "</div>"
+      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod2">{pod}</div><div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 56, fan: 240, scale: 1.7, size: 1.5, delay: .9 }) /* confetti earlier with the faster 3 s frame (v2.111) */ + "</div>"
     };
     // Same podium as the results screen (Yael, 2026-12-09)
     var podHtml = zoPodium(board().slice(0, 3), -1);
