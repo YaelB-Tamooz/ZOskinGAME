@@ -31,7 +31,7 @@
   window.ZO_HINTS.optimize = function (st) {
     var pr = st.products || [], a = pr[0], b = pr[1];
     if (!a || !b) return "";
-    if (st.photo) [st.photo.shadow, st.photo.real].concat(st.photo.slots.map(function (s) { return s.cut; }), pr.map(function (p) { return p.img; })).forEach(function (u) { if (u) new Image().src = u; }); // preload
+    if (st.photo) [st.photo.shadow, st.photo.real].concat(st.photo.slots.map(function (s) { return s.cut; }).concat([].concat.apply([], st.photo.slots.map(function (s) { return Object.keys(s.alt || {}).map(function (k) { return s.alt[k]; }); }))), pr.map(function (p) { return p.img; })).forEach(function (u) { if (u) new Image().src = u; }); // preload
     // With the photo (Yael, 2026-12-09): the demo uses the same realistic poster as the game (shadows, cream, drops),
     // cropped to its top; the Soothing Hydro Mist card is dragged onto its shadow, which turns into the real photo.
     // Since v2.10 (Yael, 2026-12-10) the dragged product is Recovery Crème, on the same lavender card as the game tray.
@@ -88,7 +88,7 @@
       ph.slots.forEach(function (s) {
         var el = mk("sh-slot cut", '<img src="' + esc(s.cut) + '" alt="">');
         el.style.cssText = "left:" + (s.x * 100) + "%;top:" + (s.y * 100) + "%;width:" + (s.w * 100) + "%;height:" + (s.h * 100) + "%";
-        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false, cut: true, w: s.w, h: s.h });
+        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false, cut: true, w: s.w, h: s.h, src: s.cut, alt: s.alt || {} });
       });
       left = ph.slots.length;
       var CW = Math.floor((PW - (left - 1) * GAP) / left);
@@ -162,13 +162,15 @@
         // v2.100 (client comment 2026-12-14): a look-alike dropped on its twin's shadow (Recovery Crème on the Renewal
         // Crème jar) still counts, but the product that shows is the one dropped: its own place in the photo turns real,
         // and the twin's shadow stays for the other jar (before, the twin's photo showed, the wrong crème)
-        // v2.123 (Yael 2026-12-14): look-alikes with the same size in the photo (the 3 Peptide Lip tubes) stay where the
+        // v2.123/v2.124 (Yael 2026-12-14): look-alikes of the same shape (the 3 Peptide Lip tubes, the 2 Crème jars) stay where the
         // player put them: the 2 shadows swap products (and cut-outs), so the dropped tube shows in that very shadow.
         if (target.p !== d.k) {
           var own = slots.filter(function (s) { return !s.done && s.p === d.k; })[0];
-          if (own && own.cut && target.cut && own.w === target.w && own.h === target.h) {
-            var ti = target.el.querySelector("img"), oi = own.el.querySelector("img"), src = ti.src;
-            ti.src = oi.src; oi.src = src; own.p = target.p; target.p = d.k;
+          if (own && own.cut && target.cut && Math.abs(own.w / target.w - 1) < 0.06 && Math.abs(own.h / target.h - 1) < 0.06) { // v2.124: the 2 Crème jars too, each with a cut-out of the twin turned and sized to fit its shadow
+            // each shadow shows the product now in it: its own fitted cut-out when the photo has one (alt), else the twin's
+            var tp = target.p, tsrc = target.el.querySelector("img").getAttribute("src"), osrc = own.el.querySelector("img").getAttribute("src");
+            target.el.querySelector("img").src = target.alt[d.k] || osrc; own.el.querySelector("img").src = own.alt[tp] || tsrc;
+            own.p = tp; target.p = d.k;
           } else if (own) target = own;
         }
         target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
