@@ -2165,7 +2165,7 @@ html, body { font-synthesis: none; }
 /* v2.87 · small line trophy above the 1st-place name on the podium (Yael, 2026-12-14) */
 .zpod-l .ztro { position: absolute; left: 50%; top: -92px; width: 80px; height: 80px; margin-left: -40px; color: var(--step-blue); }
 /* v2.88 · "Join the Challenge" title thinner: light, like the instruction text (Yael, 2026-12-14) */
-.regtitle { font-weight: 300 !important; }
+.regtitle { font-weight: 300 !important; color: #002C8E !important; -webkit-text-fill-color: #002C8E; } /* ZO Blue (Yael, 2026-12-14, v2.89) */
 /* v2.88 · "Regime completed": no gradient, plain ZO Blue, light (Yael, 2026-12-14) */
 .ztitle, .zt3 .zg { font-weight: 300 !important; }
 .zt3 .zg { background: none !important; -webkit-background-clip: border-box; background-clip: border-box; color: #002C8E !important; -webkit-text-fill-color: #002C8E !important; }
