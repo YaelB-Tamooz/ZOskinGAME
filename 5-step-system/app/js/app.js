@@ -421,7 +421,7 @@
       var box = $(".ss-prev2", f); if (!box) return;
       box.classList.remove("setb");
       // first swap 2.5 s after the cards have risen in (1.6 s of CSS, slowed by attractTextSpeed)
-      var setMs = (C.attractClipSetSeconds || 2.5) * 1000, rise = 1600 / (RATE || 1);
+      var setMs = (C.attractClipSetSeconds || 2.5) * 1000, rise = 450 / (RATE || 1); // the clip cards start rising at 0.45 s of CSS (v2.107)
       var t = rise + setMs; // no swap in the frame's last second, so the clips never flick just before the next frame
       (function swap(ms) { if (t > frameLen - 1000) return; later(function () { if (!f.classList.contains("on")) return; box.classList.toggle("setb"); restartShown(box); t += setMs; swap(setMs); }, ms); })(t);
     }
