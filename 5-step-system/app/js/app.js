@@ -231,10 +231,14 @@
       // Preview of the games instead of the gel (Yael, 2026-12-09, from her mock-up): two cards side by side playing
       // short clips of game 1 and game 5 in action. They rise in once ZO\u00ae PROTOCOL has landed; previewFrame() restarts the clips.
       // Yael, 2026-12-09: two sets of clips, swapping every 2.5 s: games 1 + 5, then games 2 + 3 (attractClipSetSeconds).
-      d: '<div class="ss-prev2"><figure class="ssv2"><video class="sa" src="assets/attract/preview-game1.webm" muted loop playsinline preload="auto"></video>' +
-         '<video class="sb" src="assets/attract/preview-game2.webm" muted loop playsinline preload="auto"></video></figure>' +
-         '<figure class="ssv2"><video class="sa" src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video>' +
-         '<video class="sb" src="assets/attract/preview-game3.webm" muted loop playsinline preload="auto"></video></figure></div>' +
+      // Yael, 2026-12-14: each clip sits in the game's own thin ZO Blue frame (no shadow), with "STEP n" on top in the
+      // place of the game's instruction line; the label swaps with its clip.
+      d: '<div class="ss-prev2"><figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 1</span><span class="sb">Step 2</span></div><div class="ssv-clip">' +
+         '<video class="sa" src="assets/attract/preview-game1.webm" muted loop playsinline preload="auto"></video>' +
+         '<video class="sb" src="assets/attract/preview-game2.webm" muted loop playsinline preload="auto"></video></div></figure>' +
+         '<figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 5</span><span class="sb">Step 3</span></div><div class="ssv-clip">' +
+         '<video class="sa" src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video>' +
+         '<video class="sb" src="assets/attract/preview-game3.webm" muted loop playsinline preload="auto"></video></div></figure></div>' +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
       // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)

@@ -2119,3 +2119,14 @@ html, body { font-synthesis: none; }
 .ss .gift { left: 1080px; }
 @keyframes giftLidP { from { transform: none; } to { transform: translate(-640px, -40px) rotate(-14deg) scale(.6); } }
 @keyframes giftFloatLidP { 0%, 100% { transform: translate(-640px, -40px) rotate(-14deg) scale(.6); } 50% { transform: translate(-640px, -72px) rotate(-11deg) scale(.6); } }
+
+/* v2.81 — screensaver game previews in the minigame frame (Yael, 2026-12-14): no shadow, the game box's thin ZO Blue line
+   and 53 px corners, and "STEP n" on top where the game's instruction line sits, with the same rule under it. */
+.ssv2 { aspect-ratio: auto; display: flex; flex-direction: column; background: #fff; border: 3px solid var(--step-blue); border-radius: 53px; box-shadow: none !important; overflow: hidden; }
+.ssv-hd { position: relative; flex: none; height: 140px; box-sizing: border-box; margin: 0 52px; padding: 58px 0 26px; border-bottom: 3px solid var(--step-blue);
+  font-family: var(--mono); font-weight: 400; font-size: 44px; line-height: 56px; letter-spacing: .04em; text-transform: uppercase; color: var(--step-blue); }
+.ssv-hd span { position: absolute; left: 0; transition: opacity .45s ease; }
+.ssv-hd .sb { opacity: 0; }
+.ss-prev2.setb .ssv-hd .sa { opacity: 0; } .ss-prev2.setb .ssv-hd .sb { opacity: 1; }
+.ssv-clip { position: relative; flex: none; aspect-ratio: 904 / 914; margin: 6px 3px 3px; overflow: hidden; border-radius: 0 0 50px 50px; }
+.ss-prev2 { top: 1720px; }
