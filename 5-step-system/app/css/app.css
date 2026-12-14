@@ -2083,3 +2083,24 @@ html, body { font-synthesis: none; }
 .stamp, .ss .stamp, .ss-stamp, .ssf-t .ss-stamp, .mt-round .stamp { font-family: var(--mono); font-weight: 300; letter-spacing: 0; font-size: 128px; }
 .ss-stamp, .ssf-t .ss-stamp { font-size: 112px; }
 .mt-round .stamp { font-size: 104px; }
+
+/* v2.79 — realistic gift box on the prize frame, from Yael's photo (2026-12-14). The photo is cut into three layers:
+   the inside of the open box (behind the jar), the front walls (in front of the jar) and the lid with its bow.
+   Same story as before: drops in, shakes, the lid flies off to the left, the Peptide Eye jar rises out of the box. */
+.ss .gift .gift-body .rib, .ss .gift .gift-lid > i, .ss .gift .gift-body::after { display: none !important; }
+.ss .gift .gift-rim, .ss .gift .gift-body { display: block; left: -394px; top: -151px; width: 789px; height: 618px; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  transform-origin: 394px 618px; background: url(../assets/attract/b-gift-body.png) 0 0 / 100% 100% no-repeat; z-index: 3; }
+.ss .gift .gift-rim { background-image: url(../assets/attract/b-gift-inside.png); z-index: 1; }
+.ss .gift .gift-lid { left: -406px; top: -379px; width: 814px; height: 454px; scale: none; border: 0; border-radius: 0; box-shadow: none;
+  transform-origin: 406px 846px; background: url(../assets/attract/b-gift-lid.png) 0 0 / 100% 100% no-repeat; z-index: 4; }
+.ss .gift .gift-out { left: -1000px; top: -1800px; width: 2000px; height: 2100px; overflow: hidden; z-index: 2; }
+.ss .gift .gift-out img { left: 720px; top: 1380px; width: 560px; height: auto; transform-origin: 50% 100%; transform: rotate(8deg); }
+.ss .gift::after { content: ""; position: absolute; left: -380px; width: 760px; top: 440px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,11,65,.28), rgba(0,11,65,0)); z-index: 0; }
+.ss .frame.on .gift-lid { animation: giftDrop .7s cubic-bezier(.3,1.35,.5,1) .3s both, giftShake .9s ease-in-out 1s both, giftLidP .8s cubic-bezier(.15,.75,.3,1) 1.95s forwards, giftFloatLidP 3s ease-in-out 2.75s infinite; }
+.ss .frame.on .gift-out img { animation: giftRiseP .85s cubic-bezier(.25,1.4,.45,1) 2.05s both, giftFloatP 3s ease-in-out 2.9s infinite; }
+@keyframes giftLidP { from { transform: none; } to { transform: translate(-847px, -158px) rotate(-14deg) scale(.62); } }
+@keyframes giftFloatLidP { 0%, 100% { transform: translate(-847px, -158px) rotate(-14deg) scale(.62); } 50% { transform: translate(-847px, -190px) rotate(-11deg) scale(.62); } }
+@keyframes giftRiseP { from { transform: translateY(520px) rotate(0deg); } to { transform: rotate(8deg); } }
+@keyframes giftFloatP { 0%, 100% { transform: rotate(8deg); } 50% { transform: translateY(-36px) rotate(8deg); } }
+.ss .gift { top: 2250px; scale: 1.2; }
+.ss .gift .gift-out img { left: 660px; }
