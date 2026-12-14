@@ -29,6 +29,9 @@ window.ZO_CONFIG = {
   usernameMin: 2,
   usernameMax: 30,             // full name (copy review 2026-11-29)
   adminPin: "2027",             // hidden admin: tap the top-left corner 5 times, then this PIN
+  closeAt: "16:00",             // the game closes by itself at this time each day (backup for the staff, client 2026-12-14); "" = never. Players already in a game finish first
+  closeHoldSeconds: 3,          // staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
+  closeConfirmSeconds: 5,       // the "Close the game for today?" panel cancels itself after this long
   scoring: {
     placeholderHit: 10,         // skeleton only: tapping a blue target
     placeholderMiss: -5         // skeleton only: tapping a grey target

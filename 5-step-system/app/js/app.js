@@ -113,12 +113,58 @@
 
   function go(name, arg) {
     clearTimers(); closeOverlays();
+    if (name === "attract" && isClosed()) name = "closed"; // closed for the day: the screensaver becomes today's leaderboard
     current = name;
     stage.innerHTML = "";
     screens[name](arg);
     stage.appendChild(cornerEl());
+    if (name === "attract" || name === "closed") $$(".band .logo", stage).forEach(bindCloseHold);
     poke();
   }
+
+  /* ---------- closed for the day (client, 2026-12-14) ----------
+     Staff hold the ZO SKIN HEALTH logo for closeHoldSeconds on the screensaver: a panel asks "Close the game for today?"
+     (cancels itself after closeConfirmSeconds). Closed, the screensaver is replaced by today's leaderboard and nobody can
+     start a game. The same hold on the closed screen reopens it. As a backup the game closes itself at closeAt.
+     The state is kept with the date, so it survives a reload, and the next day the game is open again by itself. */
+  function nowHHMM() { var d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function isClosed() {
+    var d = today();
+    if (store.get("closedDay", "") === d) return true;
+    return !!C.closeAt && nowHHMM() >= C.closeAt && store.get("reopenDay", "") !== d;
+  }
+  function setClosed(v) {
+    store.set("closedDay", v ? today() : "");
+    store.set("reopenDay", v ? "" : today());
+  }
+  var ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+  function bindCloseHold(node) {
+    var t = 0;
+    function stop() { clearTimeout(t); t = 0; }
+    node.addEventListener("pointerdown", function (e) {
+      if (current !== "attract" && current !== "closed") return;
+      e.stopPropagation(); // never starts a game
+      stop(); t = setTimeout(function () { t = 0; closeConfirm(); }, (C.closeHoldSeconds || 3) * 1000);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { node.addEventListener(ev, stop); });
+  }
+  function closeConfirm() {
+    if ($("[data-ov]")) return;
+    var X = T.closed, closing = current !== "closed";
+    var o = safeguard(ICON_LOCK, closing ? X.confirmTitle : X.reopenTitle, esc(closing ? X.confirmLine : X.reopenLine), X.cancel, closing ? X.close : X.reopen);
+    stage.appendChild(o);
+    var auto = setTimeout(cancel, (C.closeConfirmSeconds || 5) * 1000);
+    function cancel() { clearTimeout(auto); closeSafeguard(o); }
+    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    $("[data-s]", o).addEventListener("click", cancel);
+    $("[data-q]", o).addEventListener("click", function () { clearTimeout(auto); setClosed(closing); go(closing ? "closed" : "attract"); });
+  }
+  // the 16:00 backup close, and the next morning's reopening, while the screensaver or the closed screen is showing
+  setInterval(function () {
+    if ($("[data-ov]")) return;
+    if (current === "attract" && isClosed()) go("closed");
+    else if (current === "closed" && !isClosed()) go("attract");
+  }, 15000);
 
   /* ---------- shared bits ---------- */
   function topbar(withExit) {
@@ -945,6 +991,21 @@
     later(function () { go("attract"); }, C.resultsSeconds * 1000);
   };
 
+  /* Closed for the day: today's leaderboard only (top 3 on the podium, then 04 to 10). No game can start. */
+  screens.closed = function () {
+    S = null;
+    var b = padBoard(board(), 10), R = T.results, X = T.closed, rows = "";
+    for (var i = 3; i < 10; i++) {
+      rows += '<div class="zrow' + (b[i].ph ? " ph" : "") + '" style="--k:' + (i - 3) + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
+        '</span><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.6 7.5-6.6s7.5 2.4 7.5 6.6z"/></svg></span>' +
+        '<span class="nm">' + esc(shownName(b[i])) + '</span><span class="pt">' + b[i].score + " " + esc(R.Points) + "</span></div>";
+    }
+    stage.appendChild(el('<div class="screen closedday">' +
+      '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
+      '<h1 class="cl-t">' + esc(X.title) + '</h1><p class="cl-l">' + esc(X.line) + "</p>" +
+      zoPodium(b.slice(0, 3), -1) + '<div class="zrows">' + rows + "</div></div>"));
+  };
+
   /* 9 · Thank you, then back to the screensaver */
   screens.thanks = function (me) {
     var n = C.thankYouSeconds;
@@ -1002,7 +1063,8 @@
     var o = el('<div class="overlay veil" data-ov><div class="panel">' +
       '<h2 class="h3">Admin</h2>' +
       '<div class="stats">Players (all time): ' + Object.keys(leads).length + "<br>Sessions today: " + todayS.length + " · completed " + done + " · abandoned " + (todayS.length - done) +
-      "<br>Leaderboard: " + (C.leaderboardReset === "daily" ? "resets daily" : "whole congress") + " · market " + esc(C.market) + "</div>" +
+      "<br>Leaderboard: " + (C.leaderboardReset === "daily" ? "resets daily" : "whole congress") + " · market " + esc(C.market) +
+      "<br>Game today: " + (isClosed() ? "closed" : "open") + (C.closeAt ? " · closes by itself at " + esc(C.closeAt) : "") + "</div>" +
       // Client, 2026-12-01: right after 16:30 the team needs today's top 3 (name, email, score) to invite them at 17:00.
       '<button class="btn" data-a="top3">Today\u2019s top 3 (show + CSV)</button>' +
       '<button class="btn" data-a="leads">Export players (CSV)</button>' +

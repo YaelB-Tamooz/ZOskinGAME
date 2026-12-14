@@ -234,5 +234,12 @@ window.ZO_CONTENT = {
   },
 
   idle: { title: "Still there?", restarting: "Restarting in <b>{n} seconds</b>...", stay: "I'm still here", restart: "Start over" },
-  exit: { title: "Quit the challenge?", line: "Your score will not be saved.", stay: "Keep playing", quit: "Quit" }
+  exit: { title: "Quit the challenge?", line: "Your score will not be saved.", stay: "Keep playing", quit: "Quit" },
+  // Closed for the day (client, 2026-12-14): staff hold the logo 3 s on the screensaver, or it closes itself at closeAt.
+  closed: {
+    title: "The challenge is closed for today",
+    line: "Come back tomorrow!",
+    confirmTitle: "Close the game for today?", confirmLine: "Only today's leaderboard will show until tomorrow.", close: "Close", cancel: "Cancel",
+    reopenTitle: "Open the game again?", reopenLine: "Players can start new games again.", reopen: "Open"
+  }
 };
