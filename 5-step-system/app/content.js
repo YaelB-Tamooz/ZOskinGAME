@@ -150,8 +150,8 @@ window.ZO_CONTENT = {
         shadow: "assets/game5/poster-shadow.jpg", real: "assets/game5/poster-real.jpg", ratio: 2000 / 1901,
         slots: [
           { p: 0, cut: "assets/game5/cut-soothing-hydro-mist.png", x: 0.4206, y: 0.0822, w: 0.1801, h: 0.5 },
-          { p: 1, cut: "assets/game5/cut-renewal-creme.png", x: 0.2032, y: 0.5592, w: 0.2701, h: 0.3126, alt: { 2: "assets/game5/cut-recovery-creme-in-renewal.png" } }, // alt: the twin jar turned to fit this shadow (v2.124)
-          { p: 2, cut: "assets/game5/cut-recovery-creme.png", x: 0.1376, y: 0.2551, w: 0.2675, h: 0.3001, alt: { 1: "assets/game5/cut-renewal-creme-in-recovery.png" } },
+          { p: 1, cut: "assets/game5/cut-renewal-creme.png", x: 0.2032, y: 0.5592, w: 0.2701, h: 0.3126, alt: { 2: { cut: "assets/game5/cut-recovery-creme-in-renewal.png", x: 0.2015, y: 0.5597, w: 0.2710, h: 0.3167 } } }, // alt: the twin jar turned and sized to fit this shadow, with its own box (v2.124/v2.125)
+          { p: 2, cut: "assets/game5/cut-recovery-creme.png", x: 0.1376, y: 0.2551, w: 0.2675, h: 0.3001, alt: { 1: { cut: "assets/game5/cut-renewal-creme-in-recovery.png", x: 0.1375, y: 0.2541, w: 0.2670, h: 0.3004 } } },
           { p: 3, cut: "assets/game5/cut-hydrating-creme.png", x: 0.5209, y: 0.3539, w: 0.3457, h: 0.5666 }
         ]
       },
