@@ -101,7 +101,7 @@ window.ZO_CONTENT = {
       ],
       milestones: [[50, "Great!"], [75, "Almost!"], [90, "Perfect skin!"]],
       reveal: [
-        { title: "Strength", items: ["Illuminating AOX Serum", "Daily Power Defense"] }
+        { title: "Strength", noLabel: true, items: ["Illuminating AOX Serum", "Daily Power Defense"] } // no "STRENGTH" line on the summary: the step header already says it (client comment 2026-12-14)
       ]
     },
     {
