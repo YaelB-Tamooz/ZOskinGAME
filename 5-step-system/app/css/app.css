@@ -2192,3 +2192,9 @@ html, body { font-synthesis: none; }
 .sg-card.cp .cp-k { height: 160px; border-radius: 30px; border: 0; background: #E3E3E3; color: #002C8E; font-family: var(--font); font-size: 80px; font-weight: 400; }
 .sg-card.cp .cp-k:active { background: #C3D5FF; }
 .sg-card.cp .cp-bk { background: transparent; font-size: 70px; }
+
+/* v2.106 (Yael, 2026-12-14): screensaver frame 1 is 3 s (was 4.5 s). "Test your" comes in at once, and the swatches
+   image rises together with "ZO® EXPERTISE" (the image used to come 0.6 s after the word). */
+.ss .frame.on.zoomin.ssf-a .ss-t > span:not(.blue) .wi { animation-duration: .4s; animation-delay: calc(var(--d) * .1s); }
+.ss .frame.on.zoomin.ssf-a .ss-t .blue { animation-delay: .3s; }
+.ss .frame.on.zoomin.ssf-a .ss-img { animation: ssImgUp .6s cubic-bezier(.2,.8,.2,1) .3s both; }
