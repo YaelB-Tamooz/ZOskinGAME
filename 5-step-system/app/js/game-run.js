@@ -140,7 +140,8 @@
       else hop(p.x < CX - LANE_W / 2 ? 0 : p.x > CX + LANE_W / 2 ? 2 : 1);
     });
 
-    var lastThreat = "", laneAt = [0, 0, 0], now = 0;
+    var lastThreat = "", laneAt = [0, 0, 0], now = 0, prodShown = 0, PROD_EVERY = 2300;
+    function prodDue(elapsed) { return Math.min(products.length, 1 + Math.floor(elapsed / PROD_EVERY)); }
     // v2.71 (Yael 2026-12-13): no lane may stay empty for long, so the player always has to move: the player's own lane
     // gets something at least every 1.5 s, and any lane left empty for 2.2 s gets the next object
     function pickLane() {
@@ -156,6 +157,11 @@
       laneAt[l] = now;
       // mostly threats (about 8 in 10, more since Yael 2026-11-29); never 2 products in a row, never more than 4 threats in a row
       var threat = forceProd ? false : extraLane != null || products.length === 0 || lastKind.charAt(0) === "p" || (lastKind !== "tttt" && Math.random() < 0.8);
+      // v2.113 (client comment 2026-12-14: "7 products but only 6 showed"): products follow a schedule, not chance. One is
+      // due every PROD_EVERY ms from the start, so all 7 come (each once) and the last one, due at 13.8 s, still reaches
+      // the player well before the end. A due product comes next; no product comes early or after all 7 have come.
+      if (!forceProd && extraLane == null && products.length) threat = prodShown >= prodDue(elapsed);
+      if (!threat) prodShown++;
       if (extraLane == null) lastKind = ((threat ? "t" : "p") + lastKind).slice(0, 4);
       var node;
       if (threat) {
@@ -211,7 +217,7 @@
         // harder (Yael 2026-12-10): from 2 s on, about 1 spawn in 3 fills all 3 lanes at once: 2 threats and 1 product,
         // so the player has to move into the product lane (there is always one good lane); otherwise as before, with a
         // second threat in another lane more often (40%, was 30%) after the first quarter
-        if (elapsed > 2000 && products.length && Math.random() < 0.35) {
+        if (elapsed > 2000 && products.length && prodShown < prodDue(elapsed) && Math.random() < 0.5) { // v2.113: only when a product is due
           var ls = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
           // staggered at random (Yael 2026-12-10: never 3 in a perfect line): the 3 objects enter in a random order,
           // each 0.2 to 0.6 s after the previous one, so every lane is busy but they arrive at different moments
