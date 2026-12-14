@@ -2161,4 +2161,4 @@ html, body { font-synthesis: none; }
 .ss .ss-t sup.rm, .ss .frame .ss-t .blue sup.rm { color: #002C8E !important; -webkit-text-fill-color: #002C8E !important; } /* ® in ZO Blue, same as its word (Yael, 2026-12-14) */
 .ssf-b .ss-t .blue { font-size: 1.8em !important; } /* "SPECIAL PRIZE!" on one line, as wide as the stepper */
 /* v2.84 · step header subtitle (tagline) in the mono font of the game instruction line, on every screen with the step header (Yael, 2026-12-14) */
-.stepcard .sub { font-family: var(--mono); font-weight: 400; font-size: 50px; letter-spacing: 0; line-height: 1.3; }
+.stepcard .sub { font-family: var(--mono); font-weight: 400; font-size: 58px; letter-spacing: 0; line-height: 1.3; }
