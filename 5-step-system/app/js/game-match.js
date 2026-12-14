@@ -30,20 +30,8 @@
 
   // Match celebration (Yael, 2026-12-10): about 30 small pieces in ZO colours burst from (cx, cy) in parent,
   // drift out, fall a little and fade in about 1.2 s; a few four-point sparkles twinkle around. Used by the game and its demo.
-  var CONF = ["#002C8E", "#000B41", "#C3D5FF", "#E3E3E3", "#4A66CF"];
-  function burstAt(parent, cx, cy, later) {
-    var box = document.createElement("div"); box.className = "mt-burst"; box.style.left = cx + "px"; box.style.top = cy + "px";
-    for (var i = 0; i < 30; i++) {
-      var a = Math.random() * Math.PI * 2, d = 280 + Math.random() * 340, sp = i < 8;
-      var el = document.createElement("i"); el.className = sp ? "sp" : "cf";
-      el.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(0) + "px;--dy:" + (Math.sin(a) * d * 0.8 - 60).toFixed(0) + "px;--r:" +
-        (Math.random() * 720 - 360).toFixed(0) + "deg;--d:" + (Math.random() * 0.12).toFixed(2) + "s;--s:" + (0.7 + Math.random() * 0.6).toFixed(2) +
-        (sp ? "" : ";background:" + CONF[i % CONF.length]);
-      box.appendChild(el);
-    }
-    parent.appendChild(box);
-    (later || setTimeout)(function () { box.remove(); }, 1500);
-  }
+  // Since v2.80 the burst lives in js/fx.js and is the one confetti used everywhere.
+  function burstAt(parent, cx, cy, later) { ZO_FX.burst(parent, cx, cy, null, later); }
 
   // Instruction screen (Yael, 2026-12-10): a scaled copy of the real game board (match places, cross, Matches counter,
   // since v2.08 only 3 cards in one line: the concern and 2 products). A large finger taps a concern, it flies

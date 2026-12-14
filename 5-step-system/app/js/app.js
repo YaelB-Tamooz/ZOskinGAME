@@ -224,7 +224,7 @@
          '<div class="gift-out"><img src="assets/attract/b-peptide-eye.png" alt=""></div>' +
          '<div class="gift-body"><i class="rib"></i></div>' +
          '<div class="gift-lid"><i class="rib"></i><i class="tail l"></i><i class="tail r"></i><i class="bow l"></i><i class="bow r"></i><i class="knot"></i></div></div>' +
-         '<div class="ss-conf gift-conf">' + confetti(80) + "</div>",
+         '<div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 60, fan: 240, scale: 1.7, size: 1.5, delay: 2.05 }) + "</div>",
       c: '<img class="ss-img" src="assets/attract/c-smear.png" alt="" style="left:219px;top:1311px;width:1941px;height:2393px">' +
          '<p class="ss-t ss-c" style="left:204px;top:1086px;width:1180px">{lines}</p>' +
          '<img class="ss-img" src="assets/attract/c-tube.png" alt="" style="left:296px;top:743px;width:1601px;height:2657px">',
@@ -241,19 +241,8 @@
       t: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-gtimer">' + timerBar(C.gameSeconds, 1) + '</div><div class="ss-cd" data-sscd></div>',
       // "Rank among today's top 3": today's real top 3 rising on a podium
       // confetti bursts over the podium once the bars are up (Yael, 2026-12-09)
-      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod2">{pod}</div><div class="ss-conf">' + confetti(70) + "</div>"
+      r: '<p class="ss-t ss-d ss-mid">{lines}</p><div class="ss-pod2">{pod}</div><div class="ss-burst mt-burst" style="left:1080px;top:2000px">' + ZO_FX.html({ n: 56, fan: 240, scale: 1.7, size: 1.5, delay: 1.75 }) + "</div>"
     };
-    function confetti(n) {
-      var cols = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"], h = "";
-      for (var k = 0; k < n; k++) {
-        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, v = 500 + Math.random() * 700;
-        var dy = Math.sin(a) * v * 0.35; // a flatter burst that stays below the headline
-        h += '<i class="' + (Math.random() < 0.35 ? "dot" : "") + '" style="background:' + cols[k % cols.length] +
-          ";--dx:" + Math.round(Math.cos(a) * v) + "px;--dy:" + Math.round(dy) + "px;--r:" + Math.round((Math.random() - 0.5) * 1000) +
-          "deg;--t:" + (1.6 + Math.random() * 0.9).toFixed(2) + "s;--w:" + (k % 2 ? 0.12 : 0).toFixed(2) + 's"></i>';
-      }
-      return h;
-    }
     // Same podium as the results screen (Yael, 2026-12-09)
     var podHtml = zoPodium(board().slice(0, 3), -1);
     var framesHtml = (T.attract || []).map(function (f) {

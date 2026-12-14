@@ -106,21 +106,8 @@
     var got = {}; // product names caught at least once
     // Catch celebration (Yael, 2026-12-09): the product keeps falling into the bag without a pause, the bag bounces,
     // a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
-    var CONF = ["#002C8E", "#000B41", "#4A66CF", "#8FA3E8", "#2A4FC4"];
-    function burst(x, y, n, big) {
-      // no ring (removed by Yael, 2026-12-09): confetti and points only
-      for (var k = 0; k < n; k++) {
-        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25, v = (big ? 700 : 520) + Math.random() * (big ? 600 : 420);
-        var c = mk("ct-conf" + (Math.random() < 0.35 ? " dot" : ""));
-        c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = CONF[k % CONF.length];
-        c.style.setProperty("--dx", Math.round(Math.cos(a) * v) + "px");
-        c.style.setProperty("--dy", Math.round(Math.sin(a) * v) + "px");
-        c.style.setProperty("--r", Math.round((Math.random() - 0.5) * 900) + "deg");
-        c.style.animationDuration = (750 + Math.random() * 350) + "ms";
-        area.appendChild(c);
-        (function (c) { ctx.later(function () { c.remove(); }, 1200); })(c);
-      }
-    }
+    // Since v2.80 (Yael, 2026-12-14): the same spark confetti as game 3, fanned upward out of the bag; bigger on a streak.
+    function burst(x, y, n, big) { ZO_FX.burst(area, x, y, { n: big ? 50 : 32, fan: 210, scale: big ? 1.3 : 1 }, ctx.later); }
 
     var got = {}; // product names caught at least once
     function catchItem(it) {

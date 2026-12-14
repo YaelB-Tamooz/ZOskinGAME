@@ -2104,3 +2104,18 @@ html, body { font-synthesis: none; }
 @keyframes giftFloatP { 0%, 100% { transform: rotate(8deg); } 50% { transform: translateY(-36px) rotate(8deg); } }
 .ss .gift { top: 2250px; scale: 1.2; }
 .ss .gift .gift-out img { left: 660px; }
+
+/* v2.80 — one confetti everywhere (Yael, 2026-12-14): the game 3 spark burst (js/fx.js). On the screensaver it plays each
+   time its frame comes on: gift opening and podium. */
+.ss .mt-burst { z-index: 5; }
+.ss .frame .mt-burst i { animation: none; opacity: 0; }
+.ss .frame.on .mt-burst i { animation: mtBurst 1.2s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }
+.ss .frame.on .mt-burst .sp { animation: mtTwinkle 1.1s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }
+
+/* v2.80 — "and win a SPECIAL PRIZE!" centred like the other screensaver headlines (Yael, 2026-12-14); the gift moves to the centre
+   under it and its lid lands on the left. */
+.ssf-b .ss-big { left: 180px !important; width: 1800px !important; text-align: center; }
+.ssf-b .ss-big .blue { margin-left: 0; }
+.ss .gift { left: 1080px; }
+@keyframes giftLidP { from { transform: none; } to { transform: translate(-640px, -40px) rotate(-14deg) scale(.6); } }
+@keyframes giftFloatLidP { 0%, 100% { transform: translate(-640px, -40px) rotate(-14deg) scale(.6); } 50% { transform: translate(-640px, -72px) rotate(-11deg) scale(.6); } }
