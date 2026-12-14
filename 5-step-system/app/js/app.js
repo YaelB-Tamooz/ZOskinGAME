@@ -825,7 +825,10 @@
     // could show next to missed drops; a second tag now gives the products missed
     if (S.step === 0 && got && Object.keys(shots).length) {
       var all1 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n1 = all1.filter(function (n) { return got.indexOf(n) >= 0; }).length, ms = (S.stats && S.stats.missed) || 0;
-      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { tags: ["<b>" + n1 + " of " + all1.length + "</b> products caught"].concat(ms ? ["<b>" + ms + "</b> missed"] : []) });
+      // v2.117 (client comment 2026-12-14: "9 of 9 caught" read wrong next to a miss, since products fall more than once):
+      // the tags count drops, not product kinds: every product caught (repeats included) and every product missed
+      var nc = (S.stats && S.stats.caught != null) ? S.stats.caught : n1;
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { tags: ["<b>" + nc + "</b> " + (nc === 1 ? "product" : "products") + " caught"].concat(ms ? ["<b>" + ms + "</b> missed"] : []) });
     }
     // Step 2 summary in the same design (Yael, 2026-12-10): the wheel fills to the coverage reached, the tags give the
     // coverage and the time bonus, and the badges are the products applied (first), then any not used (dimmed).

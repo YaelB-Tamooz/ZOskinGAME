@@ -103,7 +103,7 @@
     }
     function pop(cls) { pouch.classList.remove("glow", "shake"); void pouch.offsetWidth; pouch.classList.add(cls); }
 
-    var got = {}, missed = 0; // product names caught at least once; products missed (v2.102, client comment 2026-12-14)
+    var got = {}, missed = 0, caught = 0; // product names caught at least once; products missed (v2.102, client comment 2026-12-14)
     // Catch celebration (Yael, 2026-12-09): the product keeps falling into the bag without a pause, the bag bounces,
     // a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
     // Since v2.80 (Yael, 2026-12-14): the same spark confetti as game 3, fanned upward out of the bag; bigger on a streak.
@@ -111,7 +111,7 @@
 
     var got = {}; // product names caught at least once
     function catchItem(it) {
-      got[it.nm] = 1; streak += 1; counts[ph] += 1; score += POINTS.hit; showCat(); pop("glow");
+      got[it.nm] = 1; caught += 1; streak += 1; counts[ph] += 1; score += POINTS.hit; showCat(); pop("glow");
       var big = streak % POINTS.streakEvery === 0;
       burst(px, PY + 40, big ? 54 : 36, big);
       ctx.float(px, PY - 60, "+" + POINTS.hit);
@@ -168,6 +168,6 @@
 
     function end() { alive = false; cue.classList.remove("on"); }
 
-    return { tick: tick, end: end, score: function () { return score; }, got: function () { return Object.keys(got); }, stats: function () { return { missed: missed }; } }; // caught names, for the summary (Yael 2026-12-01)
+    return { tick: tick, end: end, score: function () { return score; }, got: function () { return Object.keys(got); }, stats: function () { return { missed: missed, caught: caught }; } }; /* caught = every product caught, repeats included (v2.117) */ // caught names, for the summary (Yael 2026-12-01)
   };
 })();
