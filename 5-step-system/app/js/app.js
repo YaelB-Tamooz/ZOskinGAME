@@ -819,7 +819,7 @@
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
     // Steps 4 and 5 in the same design (Yael, 2026-12-10): the wheel fills to the products matched or caught, the tags
-    // give that count and the bonus (ranges completed in step 4, glow bonus in step 5), then the products as badges.
+    // give that count only (the ranges and glow bonus tags were removed in v2.94, client comments), then the products as badges.
     if (S.step === 3 && got && Object.keys(shots).length) {
       var s4 = S.stats || { ranges: 0, bonus: 0 };
       // round 2 products only when the player reached round 2 (Yael 2026-12-13)
@@ -828,7 +828,7 @@
       var all4 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n4 = all4.filter(function (n) { return got.indexOf(n) >= 0; }).length;
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, {
         cls: s4.round2 ? "bwrap bwrap4" : undefined,
-        tags: ["<b>" + n4 + " of " + all4.length + "</b> products matched"].concat(s4.ranges ? ["<b>" + s4.ranges + "</b> range" + (s4.ranges > 1 ? "s" : "") + " completed"] : []) });
+        tags: ["<b>" + n4 + " of " + all4.length + "</b> products matched"] }); // no "n ranges completed" tag since v2.94 (client comment 2026-12-14)
     }
     if (S.step === 4 && got && Object.keys(shots).length) {
       var s5 = S.stats || { bonus: 0 }, n5 = st.reveal[0].items.filter(function (n) { return got.indexOf(n) >= 0; }).length;
