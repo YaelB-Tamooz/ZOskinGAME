@@ -2133,3 +2133,32 @@ html, body { font-synthesis: none; }
 
 /* v2.82 — every screensaver line in ZO Blue, not only the key words (Yael, 2026-12-14) */
 .ss .ss-t, .ss .ss-t span, .ss .ss-t .wi, .ss .ss-t sup, .ss .ss-d-kick { color: #002C8E !important; -webkit-text-fill-color: #002C8E; }
+
+/* v2.83 · screensaver laid out from Yael's frame 1 (screensaver-1-expertise_5.svg, 2026-12-14), on every frame:
+   text left-aligned at x 227 and as wide as the stepper; bigger stepper (260 px dots) spanning 231 → 1929;
+   TAP TO PLAY 108 px lower (top 3114) */
+.ss .attdots { top: 471px; left: 231px; right: auto; margin: 0; width: 1698px; gap: 99.5px; }
+.ss .attdots::before { left: 130px; right: 130px; height: 6.5px; margin-top: -3.25px; }
+.ss .attdots span { width: 260px; height: 260px; border-width: 6.5px; font-size: 102px; }
+.ss .frame .ss-t { left: 227px !important; width: 1706px !important; top: 900px !important; text-align: left !important; font-size: 130.6px !important; line-height: 1.22 !important; letter-spacing: 0 !important; --key: 1.937em !important; z-index: 7; }
+.ss .frame .ss-t > span:not(.blue) { font-size: 1em !important; display: inline; }
+.ss .frame .ss-t .blue { margin-left: 0 !important; line-height: .92 !important; margin-top: .16em !important; letter-spacing: 0 !important; text-align: left !important; }
+.ss .frame .ss-t .blue .wi { --trk: 0; letter-spacing: 0; padding: 0; }
+.ssf-a .ss-img { left: 149px !important; top: 1152px !important; width: 1958px !important; height: 2184px !important; opacity: .9; z-index: 1 !important; }
+.ss .attract-foot { margin-bottom: 368px; }
+/* v2.83 · summary pages: the category label gets the same rule under it as the instruction line in the minigames (Yael, 2026-12-14) */
+.rbadges .blab { padding-bottom: 22px; border-bottom: 4px solid var(--step-blue); margin-bottom: 40px; }
+.ss .frame .ss-t .blue { white-space: nowrap; } /* key line stays on one row, as in Yael's frame 1 (explicit breaks still apply) */
+.ss .frame .ss-t { --key: 1.88em !important; }
+.ss .frame .ss-t > span:not(.blue), .ss .frame .ss-t > span:not(.blue) .wi { font-weight: 400; }
+.ss .frame .ss-t .blue sup.rm { font-size: .42em; top: -.95em; margin-left: .03em; margin-right: -.02em; }
+.ss .frame .ss-t { top: 917px !important; font-size: 133px !important; --key: 1.846em !important; }
+.ss .frame .ss-t .blue { margin-top: 28px !important; margin-left: -5px !important; }
+.ss .attract-foot .cta { font-size: 157px; letter-spacing: .025em; }
+/* v2.83 · instruction pages: one style for the whole sentence (Yael, 2026-12-14): ZO font, light, ZO Blue, left-aligned,
+   no gradient and no bigger key words */
+.bigins:not(.docked), .bigins:not(.docked) * { font-family: var(--font); color: #002C8E !important; -webkit-text-fill-color: #002C8E !important; }
+.bigins:not(.docked) { font-weight: 300; text-align: left !important; }
+.bigins:not(.docked) strong, .bigins.words:not(.docked) strong .gw { font-size: 1em !important; font-weight: 300 !important; letter-spacing: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; line-height: inherit !important; }
+.ss .ss-t sup.rm, .ss .frame .ss-t .blue sup.rm { color: #002C8E !important; -webkit-text-fill-color: #002C8E !important; } /* ® in ZO Blue, same as its word (Yael, 2026-12-14) */
+.ssf-b .ss-t .blue { font-size: 1.8em !important; } /* "SPECIAL PRIZE!" on one line, as wide as the stepper */
