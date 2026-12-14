@@ -695,13 +695,17 @@
   }
 
   /* 3 · Step instruction (player-paced) */
+  function hintBox(st) {
+    return (window.ZO_HINTS || {})[st.id] ? window.ZO_HINTS[st.id](st) :
+      '<div class="hand"></div><p class="hintcap">' + esc(st.hint) + '</p><span class="badge boxbadge">Gesture hint placeholder · ' + esc(st.game) + "</span>";
+  }
+  var CAPS = ".ct-cap2, .sk-cap, .mt-cap, .rn-cap, .sh-cap, .hintcap"; // the instruction line under each demo
   screens.instruction = function () {
     var st = T.steps[S.step];
     var hello = ""; // no "Hi {username}" greeting (removed by Yael, 2026-11-25)
     var scr = el(shell({ exit: true, sweep: S.step > 0,
       // Instruction text large, black and centred (Yael, 2026-11-24); it shrinks into the box header when the game starts.
-      box: '<div class="bigins words"' + bigSize(st) + '>' + hello + goalWords(st.goal) + "</div>" + ((window.ZO_HINTS || {})[st.id] ? window.ZO_HINTS[st.id](st) :
-        '<div class="hand"></div><p class="hintcap">' + esc(st.hint) + '</p><span class="badge boxbadge">Gesture hint placeholder · ' + esc(st.game) + "</span>"),
+      box: '<div class="bigins words"' + bigSize(st) + '>' + hello + goalWords(st.goal) + "</div>" + hintBox(st),
       foot: '<button class="cta" data-go>Start</button>' }));
     stage.appendChild(scr); bindExit();
     $("[data-go]", scr).addEventListener("click", function () { go("countdown"); });
@@ -711,7 +715,7 @@
   screens.countdown = function () {
     var st = T.steps[S.step];
     var scr = el(shell({ box: boxhead(goalPlain(st.hint || st.goal), "0 pts").replace('class="boxhead"', 'class="boxhead hide"') +
-      '<div class="bigins words still" data-big' + bigSize(st) + '>' + goalWords(st.goal) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
+      '<div class="bigins words still" data-big' + bigSize(st) + '>' + goalWords(st.goal) + '</div><div class="cd-hint">' + hintBox(st) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
     scr.classList.add("still"); // same layout as the instruction screen: no slide-in, so the text does not jump
     stage.appendChild(scr); fitHead(scr);
     var o = $("[data-cd]", scr), seq = [];
@@ -721,15 +725,31 @@
     var big = $("[data-big]", scr), head = $(".boxhead", scr), DOCK = 900;
     // Smooth hand-over (Yael, 2026-11-29): the big text never re-wraps or changes font. It glides up and scales down
     // as one block (transform only) towards the header line, fading out, while the header line fades in under it.
+    // v2.122 (Yael 2026-12-14): it is the instruction line under the demo (same words and font as the game's top line)
+    // that glides up into the top line; the big headline and the demo dissolve where they are.
+    var cap = $(".cd-hint " + CAPS.split(", ").join(", .cd-hint "), scr);
     later(function () {
-      var hs = head.firstChild, b = big.getBoundingClientRect(), h = hs.getBoundingClientRect();
-      var k = Math.max(0.2, Math.min(1, h.height / b.height)), dx = (h.left + h.width / 2) - (b.left + b.width / 2), dy = h.top - b.top;
+      var hs = head.firstChild, h = hs.getBoundingClientRect();
       var ez = "cubic-bezier(.45,0,.2,1)", f = stage.getBoundingClientRect().width / stage.offsetWidth || 1;
-      big.style.transformOrigin = "50% 0";
-      big.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx / f + "px," + dy / f + "px) scale(" + k + ")", opacity: 0 }],
-        { duration: DOCK - 40, easing: ez, fill: "forwards" });
+      var fade = [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }]; // the demo is gone before the line starts to move
+      big.animate(fade, { duration: DOCK - 40, fill: "forwards" });
+      if (cap) {
+        // fade everything in the demo except the line itself (and the boxes that hold it)
+        for (var n = cap; n && n !== scr; n = n.parentElement) {
+          n.style.animation = "none"; n.style.opacity = "1";
+          if (n.parentElement) $$(":scope > *", n.parentElement).forEach(function (sib) { if (sib !== n && !sib.contains(cap) && !sib.classList.contains("overlay") && !sib.classList.contains("boxhead") && sib !== big) sib.animate(fade, { duration: DOCK - 40, fill: "forwards" }); });
+          if (n.classList.contains("cd-hint")) break;
+        }
+        $$(".ct-ar", cap).forEach(function (a) { a.animate(fade, { duration: DOCK - 40, fill: "forwards" }); });
+        var t = cap.querySelector(":scope > span") || cap, tr = t.getBoundingClientRect(), cr = cap.getBoundingClientRect();
+        var k = parseFloat(getComputedStyle(hs).fontSize) / parseFloat(getComputedStyle(t).fontSize) || 1;
+        cap.style.transformOrigin = (tr.left - cr.left) / f + "px " + (tr.top - cr.top) / f + "px";
+        cap.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(0,0) scale(1)", opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.8 },
+          { transform: "translate(" + (h.left - tr.left) / f + "px," + (h.top - tr.top) / f + "px) scale(" + k + ")", opacity: 0 }],
+          { duration: DOCK - 40, easing: ez, fill: "forwards" });
+      }
       head.classList.remove("hide"); head.animate([{ borderBottomColor: "transparent" }, { borderBottomColor: "transparent", offset: 0.4 }, { borderBottomColor: getComputedStyle(head).borderBottomColor }], { duration: DOCK - 40 });
-      hs.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 0, offset: 0.55 }, { opacity: 1, transform: "none" }], { duration: DOCK - 40, easing: ez });
+      hs.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: DOCK - 40 });
       if (hs.nextSibling) hs.nextSibling.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: DOCK - 40 });
     }, 40);
     seq.forEach(function (txt, k) { later(function () { o.innerHTML = '<div class="count">' + txt + "</div>"; }, DOCK + k * 800); });

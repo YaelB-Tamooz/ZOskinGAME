@@ -2240,3 +2240,8 @@ html, body { font-synthesis: none; }
 .ss .ss-prev2 .ssv2 video, .ss .ss-prev2 .ssv-hd span { opacity: 0; transition: opacity .45s ease; }
 .ss .ss-prev2.k0 .ssv2:nth-child(1) .sa, .ss .ss-prev2.k1 .ssv2:nth-child(2) .sa,
 .ss .ss-prev2.k2 .ssv2:nth-child(1) .sb, .ss .ss-prev2.k3 .ssv2:nth-child(2) .sb { opacity: 1; }
+
+/* v2.122 (Yael 2026-12-14): the instruction line under each demo is in the game's top-line font (Geist Mono), so it can
+   glide up into the top line when the game starts (countdown); the big headline and the demo dissolve. */
+.ct-cap2, .sk-cap, .mt-cap, .rn-cap, .sh-cap, .hintcap, .mt-hint .mt-cap { font-family: var(--mono); font-weight: 400; font-size: 56px; letter-spacing: 0; line-height: 1.3; }
+.cd-hint { display: contents; }
