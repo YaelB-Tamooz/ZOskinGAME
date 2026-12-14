@@ -159,6 +159,10 @@
       slots.forEach(function (s) { s.el.classList.remove("over"); if (!s.done && d.x != null && hit(s, { x: d.x, y: d.y }) && (!target || fits(s.p, d.k))) target = s; }); // boxes can overlap: the right one wins
       d.ghost.remove(); d.card.classList.remove("lift");
       if (target && fits(target.p, d.k)) {
+        // v2.100 (client comment 2026-12-14): a look-alike dropped on its twin's shadow (Recovery Crème on the Renewal
+        // Crème jar) still counts, but the product that shows is the one dropped: its own place in the photo turns real,
+        // and the twin's shadow stays for the other jar (before, the twin's photo showed, the wrong crème)
+        if (target.p !== d.k) { var own = slots.filter(function (s) { return !s.done && s.p === d.k; })[0]; if (own) target = own; }
         target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
         matched[products[d.k].name] = 1; // for the summary (v2.11)
         score += POINTS.hit; ctx.float(d.x, d.y - 120, "+" + POINTS.hit);
