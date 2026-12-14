@@ -83,10 +83,13 @@
     // v2.74 (Yael 2026-12-13): every shade of a product counts as its own packshot, and packshots come from a shuffled bag
     // (no repeat until the bag is empty), so the Mineral Sunshade shades actually show up (3 of 9 packshots)
     var pool = [], bag = [];
-    products.forEach(function (pr) { [pr.img].concat(pr.shades || []).forEach(function (src) { pool.push({ pr: pr, src: src }); }); });
+    // v2.98 (client comment 2026-12-14, Yael: "each product once"): the bag holds each product once (7), and a product
+    // with shades shows one of them at random, so no product comes twice before all the others have come
+    products.forEach(function (pr) { pool.push(pr); });
     function nextProd() {
       if (!bag.length) { bag = pool.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
-      return bag.pop();
+      var pr = bag.pop(), srcs = [pr.img].concat(pr.shades || []);
+      return { pr: pr, src: srcs[Math.floor(Math.random() * srcs.length)] };
     }
     var W = area.clientWidth, H = area.clientHeight;
     // The road runs in a field under the instruction line. Its horizon is above the field, so every object enters from
