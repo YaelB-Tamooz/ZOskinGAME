@@ -108,7 +108,7 @@ window.ZO_CONTENT = {
       id: "correct", short: "Correct", name: "Correct", tagline: "Targeted repair and restoration",
       game: "Find the match", goal: "**Match** each **concern**\nto its ideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted; 2 lines (Yael 2026-12-10)
       line: "Complete as many matches as you can", // Yael, 2026-12-01
-      hint: "Tap a concern, then tap its product", // Yael, 2026-12-01
+      hint: "Tap a concern, then match its product", // Yael, 2026-12-14 (was "then tap its product", 2026-12-01)
       // 4 concerns (client, via Yael 2026-12-13): both "Severe" categories removed (Complex A+ and Pigment Control Crème
       // leave this game) and the rest renamed. This order is the order of the concern cards on screen (left to right);
       // the products below stay shuffled. Products and their images unchanged ("we keep our design").
