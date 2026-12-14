@@ -204,7 +204,7 @@
       '</h2><p class="sg-l" data-n>' + lineHtml + '</p><div class="sg-btns"><button class="sg-b sg-p" data-s>' + esc(stay) +
       '</button><button class="sg-b sg-o" data-q>' + esc(leave) + "</button></div></div></div>");
   }
-  function closeSafeguard(o) { o.remove(); if (!$("[data-ov]")) stage.classList.remove("sg-on"); }
+  function closeSafeguard(o) { o.remove(); if (!$(".sg")) stage.classList.remove("sg-on"); } // v2.99: only another popup keeps the blur, not the open country list (client comment 2026-12-14: screen stayed hazy)
 
   function idleWarning() {
     idleOpen = true; paused = true;
