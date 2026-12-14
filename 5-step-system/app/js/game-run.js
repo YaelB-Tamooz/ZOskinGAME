@@ -157,7 +157,7 @@
     // When a product falls due, a lane is reserved for it (not the player's lane, not the previous product's lane): no new
     // threat goes into that lane, and the product comes down once the lane has been clear for 1 s, so it never
     // overlaps a threat just ahead of it. Returns -1 while the product has to wait.
-    var resLane = -1, prodAt = [-9e9, -9e9, -9e9]; // prodAt: when each lane last got a product
+    var resLane = -1, prodAt = [-9e9, -9e9, -9e9], thAt = [-9e9, -9e9, -9e9]; // thAt: when each lane last got a threat // prodAt: when each lane last got a product
     function prodLane() {
       if (resLane < 0 || resLane === lane) {
         var ok = [0, 1, 2].filter(function (k) { return k !== lane && k !== lastProdLane; });
@@ -177,6 +177,9 @@
       else { l = wantProd ? (l != null && l >= 0 ? l : prodLane()) : threatLane(); if (l == null) return; lastLane = l; }
       if (!wantProd && !forceProd && now - prodAt[l] < 1000) return; // never a threat right behind a product in its lane
       if (!wantProd && !forceProd && now - laneAt[l] < 500 && now > 0) return; // nor 2 threats on top of each other
+      // v2.120 (Yael 2026-12-14: "3 in a row, impossible to skip"): never a wall. A threat is not sent when the 2 other lanes
+      // both got a threat in the last 1.1 s, so at any moment at least one lane is free of threats.
+      if (!wantProd && !forceProd && [0, 1, 2].filter(function (k) { return k !== l && now - thAt[k] < 1100; }).length >= 2) return;
       laneAt[l] = now;
       // mostly threats (about 8 in 10, more since Yael 2026-11-29); never 2 products in a row, never more than 4 threats in a row
       var threat = forceProd ? false : extraLane != null || products.length === 0 || lastKind.charAt(0) === "p" || (lastKind !== "tttt" && Math.random() < 0.8);
@@ -184,6 +187,7 @@
       // due every PROD_EVERY ms from the start, so all 7 come (each once) and the last one, due at 13.8 s, still reaches
       // the player well before the end. A due product comes next; no product comes early or after all 7 have come.
       if (!forceProd && extraLane == null && products.length) threat = !wantProd;
+      if (threat) thAt[l] = now;
       if (!threat) { prodShown++; lastProdLane = l; resLane = -1; prodAt[l] = now; }
       if (extraLane == null) lastKind = ((threat ? "t" : "p") + lastKind).slice(0, 4);
       var node;
@@ -234,13 +238,13 @@
       spawnAcc += dt;
       // more and faster objects (Yael, 2026-11-29): one every 1.1 s at the start, every 0.75 s at the end, and after the
       // first quarter sometimes a second threat in another lane at the same moment (one lane always stays free)
-      var every = 1250 - 300 * Math.min(1, elapsed / dur); // 1.25 s, then 0.95 s
+      var every = 1600 - 300 * Math.min(1, elapsed / dur); // v2.120 (Yael: "way too many threats"): 1.6 s, then 1.3 s (was 1.25 s, then 0.95 s)
       if (spawnAcc >= every && elapsed < dur - 1800) {
         spawnAcc = 0;
         // harder (Yael 2026-12-10): from 2 s on, about 1 spawn in 3 fills all 3 lanes at once: 2 threats and 1 product,
         // so the player has to move into the product lane (there is always one good lane); otherwise as before, with a
         // second threat in another lane more often (40%, was 30%) after the first quarter
-        if (elapsed > 2000 && products.length && prodShown < prodDue(elapsed) && Math.random() < 0.5 && (busyPl = prodLane()) >= 0) { // v2.113: only when a product is due; v2.118: and a lane is clear for it
+        if (elapsed > 2000 && products.length && prodShown < prodDue(elapsed) && Math.random() < 0.35 && (busyPl = prodLane()) >= 0) { // v2.113: only when a product is due; v2.118: and a lane is clear for it
           var ls = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
           // staggered at random (Yael 2026-12-10: never 3 in a perfect line): the 3 objects enter in a random order,
           // each 0.2 to 0.6 s after the previous one, so every lane is busy but they arrive at different moments
@@ -254,15 +258,15 @@
           spawnAcc = -500; // more room after a busy row
         } else {
           spawn(elapsed);
-          if (elapsed > dur / 4 && Math.random() < 0.4) { var o = [0, 1, 2].filter(function (k) { return k !== lastLane && k !== resLane && !(items.length && items[items.length - 1].lane === k && !items[items.length - 1].threat); }).sort(function (a, b) { return laneAt[a] - laneAt[b]; })[0]; if (o != null) spawn(elapsed, o); }
+          if (elapsed > dur / 4 && Math.random() < 0.2) { var o = [0, 1, 2].filter(function (k) { return k !== lastLane && k !== resLane && !(items.length && items[items.length - 1].lane === k && !items[items.length - 1].threat); }).sort(function (a, b) { return laneAt[a] - laneAt[b]; })[0]; if (o != null) spawn(elapsed, o); }
         }
       }
       // reserve the due product's lane at once, and send the product as soon as that lane has been clear for 1 s
       if (products.length && prodShown < prodDue(elapsed) && elapsed < dur - 1800 && prodLane() >= 0) spawn(elapsed);
       // v2.118: no empty lane. A lane that has had nothing new for 1.1 s gets a threat (one lane at a time, at least
       // 0.3 s apart), unless a product is due next, so all 3 lanes stay busy and the player keeps moving.
-      if (elapsed < dur - 1800 && elapsed - lastFill > 300) {
-        var empty = [0, 1, 2].filter(function (k) { return now - laneAt[k] > 1100 && k !== resLane; }).sort(function (a, b) { return laneAt[a] - laneAt[b]; });
+      if (elapsed < dur - 1800 && elapsed - lastFill > 600) { // v2.120: a lane empty for 2 s (was 1.1 s), fills 0.6 s apart (was 0.3 s)
+        var empty = [0, 1, 2].filter(function (k) { return now - laneAt[k] > 2000 && k !== resLane; }).sort(function (a, b) { return laneAt[a] - laneAt[b]; });
         if (empty.length) { lastFill = elapsed; spawn(elapsed, empty[0]); }
       }
       for (var i = items.length - 1; i >= 0; i--) {
