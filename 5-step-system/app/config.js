@@ -28,7 +28,6 @@ window.ZO_CONFIG = {
   keepPartialScore: false,      // abandoned sessions: discard the partial score (open question)
   usernameMin: 2,
   usernameMax: 30,             // full name (copy review 2026-11-29)
-  adminPin: "2027",             // hidden admin: tap the top-left corner 5 times, then this PIN
   closeAt: "",                  // no automatic close (client 2026-12-14: manual only, was "16:00"); "HH:MM" would close it by itself at that time
   closeHoldSeconds: 3,          // staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
   closeConfirmSeconds: 10,      // the close / reopen PIN panel cancels itself after this long without a key (was 5 s with Close/Cancel)

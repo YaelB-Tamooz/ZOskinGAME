@@ -117,7 +117,6 @@
     current = name;
     stage.innerHTML = "";
     screens[name](arg);
-    stage.appendChild(cornerEl());
     if (name === "attract" || name === "closed") $$(".band .logo", stage).forEach(bindCloseHold);
     poke();
   }
@@ -262,17 +261,8 @@
     S = null; go("attract");
   }
 
-  /* ---------- hidden admin: 5 taps in the top-left corner within 3 s ---------- */
-  var cornerTaps = [];
-  function cornerEl() {
-    var c = el('<div class="hidden-corner"></div>');
-    c.addEventListener("pointerdown", function (e) {
-      e.stopPropagation(); var now = Date.now();
-      cornerTaps = cornerTaps.filter(function (t) { return now - t < 3000; }); cornerTaps.push(now);
-      if (cornerTaps.length >= 5) { cornerTaps = []; adminPin(); }
-    });
-    return c;
-  }
+  // v2.119 (Yael, 2026-12-14): the hidden staff admin (5 taps in the top-left corner + PIN 2027) was removed from the game;
+  // the staff will use a separate small web page. Player data is still saved on this computer as before.
 
   /* ================= SCREENS ================= */
   var screens = {};
@@ -1052,105 +1042,11 @@
     S = null;
   };
 
-  /* ================= ADMIN ================= */
-  function adminPin() {
-    paused = true;
-    var code = "";
-    var keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "⌫"].map(function (k) { return '<button class="key" data-p="' + k + '">' + k + "</button>"; }).join("");
-    var o = el('<div class="overlay veil" data-ov><div class="panel" style="align-items:center"><p class="meta">Admin · enter PIN</p><div class="pin">' +
-      "<span></span><span></span><span></span><span></span></div><div class=\"pad\">" + keys + "</div></div></div>");
-    stage.appendChild(o);
-    o.addEventListener("pointerdown", function (e) {
-      e.stopPropagation();
-      var b = e.target.closest("[data-p]"); if (!b) return;
-      var k = b.getAttribute("data-p");
-      if (k === "×") { o.remove(); paused = false; poke(); return; }
-      if (k === "⌫") code = code.slice(0, -1); else code += k;
-      $$(".pin span", o).forEach(function (s, i) { s.classList.toggle("on", i < code.length); });
-      if (code.length === 4) {
-        if (code === String(C.adminPin)) { o.remove(); adminPanel(); }
-        else { code = ""; later(function () { $$(".pin span", o).forEach(function (s) { s.classList.remove("on"); }); }, 250); }
-      }
-    });
-  }
-
-  function csv(rows) {
-    return rows.map(function (r) { return r.map(function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
-  }
-  function download(name, text) {
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-  }
-
-  // Jump straight to a mini-game with a "tester" player (screensaver pill when testMenu is on, or the admin panel).
+  // Jump straight to a mini-game with a "tester" player (screensaver pill when testMenu is on).
   function testGame(k) {
     S = { player: { username: "tester", email: "tester@test", country: "Other", test: true }, step: k, total: 0, scores: [], times: [], startedAt: Date.now() };
     go("instruction");
   }
-  function adminPanel() {
-    paused = true;
-    var sessions = store.get("sessions", []), leads = store.get("leads", {}), d = today();
-    var todayS = sessions.filter(function (s) { return s.day === d; });
-    var done = todayS.filter(function (s) { return s.status === "completed"; }).length;
-    var o = el('<div class="overlay veil" data-ov><div class="panel">' +
-      '<h2 class="h3">Admin</h2>' +
-      '<div class="stats">Players (all time): ' + Object.keys(leads).length + "<br>Sessions today: " + todayS.length + " · completed " + done + " · abandoned " + (todayS.length - done) +
-      "<br>Leaderboard: " + (C.leaderboardReset === "daily" ? "resets daily" : "whole congress") + " · market " + esc(C.market) +
-      "<br>Game today: " + (isClosed() ? "closed" : "open") + (C.closeAt ? " · closes by itself at " + esc(C.closeAt) : "") + "</div>" +
-      // Client, 2026-12-01: right after 16:30 the team needs today's top 3 (name, email, score) to invite them at 17:00.
-      '<button class="btn" data-a="top3">Today\u2019s top 3 (show + CSV)</button>' +
-      '<button class="btn" data-a="leads">Export players (CSV)</button>' +
-      '<button class="btn" data-a="sessions">Export sessions (CSV)</button>' +
-      '<button class="btn" data-a="demo">Add 8 test players</button>' +
-      // Test a game (Yael, 2026-11-30): moved here from the screensaver so the client never sees it.
-      '<div class="admtest">Test a game ' + T.steps.map(function (s, k) { return '<button class="btn" data-tg="' + k + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
-      '<div class="toggle" data-a="fast"><div class="box' + (fast() ? " on" : "") + '"></div>Fast test mode (6 s games)</div>' +
-      '<button class="btn" data-a="reset">Reset leaderboard</button>' +
-      '<button class="btn" data-a="wipe">Delete all data</button>' +
-      '<p class="small" data-msg></p>' +
-      '<button class="btn primary" data-a="close">Close</button></div></div>');
-    stage.appendChild(o);
-    var armed = "";
-    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
-    o.addEventListener("click", function (e) {
-      var tg = e.target.closest("[data-tg]");
-      if (tg) { o.remove(); paused = false; testGame(+tg.getAttribute("data-tg")); return; }
-      var b = e.target.closest("[data-a]"); if (!b) return;
-      var a = b.getAttribute("data-a"), msg = $("[data-msg]", o);
-      if (a === "close") { o.remove(); paused = false; poke(); if (current === "attract") go("attract"); return; }
-      if (a === "top3") {
-        var t3 = board().filter(function (s) { return s.day === d; }).slice(0, 3), r3 = [["rank", "full_name", "email", "country", "score", "finished"]];
-        t3.forEach(function (s, i) { r3.push([i + 1, s.username, s.email, s.country, s.score, new Date(s.finishedAt).toISOString()]); });
-        msg.innerHTML = t3.length ? t3.map(function (s, i) { return (i + 1) + ". " + esc(s.username) + " \u00b7 " + esc(s.email) + " \u00b7 " + s.score + " pts"; }).join("<br>") : "No completed games today yet.";
-        if (t3.length) download("zo5-top3-" + d + ".csv", csv(r3));
-        return;
-      }
-      if (a === "leads") {
-        var rows = [["email", "username", "country", "consent", "plays", "first_seen", "last_seen"]];
-        Object.keys(leads).forEach(function (k) { var l = leads[k]; rows.push([l.email, l.username, l.country, l.consent, l.plays, new Date(l.firstSeen).toISOString(), new Date(l.lastSeen).toISOString()]); });
-        download("zo5-players-" + d + ".csv", csv(rows)); msg.textContent = "Players exported to the Downloads folder.";
-      }
-      if (a === "sessions") {
-        var r2 = [["status", "reason", "email", "username", "country", "market", "score", "step_scores", "step_times_ms", "steps_done", "started", "finished"]];
-        sessions.forEach(function (s) { r2.push([s.status, s.reason || "", s.email, s.username, s.country, s.market, s.score, s.stepScores.join("|"), s.stepTimes.join("|"), s.stepsDone, new Date(s.startedAt).toISOString(), new Date(s.finishedAt).toISOString()]); });
-        download("zo5-sessions-" + d + ".csv", csv(r2)); msg.textContent = "Sessions exported to the Downloads folder.";
-      }
-      if (a === "demo") {
-        var names = ["DrMartin", "SkinPro", "Derm_Lea", "Aesthetica", "DrRossi", "ClinicaSol", "Dr_Weber", "GlowMD"], all = store.get("sessions", []), now = Date.now();
-        names.forEach(function (n, i) { all.push({ status: "completed", email: "test" + i + "@example.com", username: n, country: "France", score: 120 + Math.round(Math.random() * 400), stepScores: [], stepTimes: [], stepsDone: 5, startedAt: now - 300000, finishedAt: now - 1000 * (i + 1), day: d, market: C.market, test: true }); });
-        store.set("sessions", all); sessions = all; msg.textContent = "8 test players added to today's leaderboard.";
-      }
-      if (a === "fast") { store.set("fast", !fast()); $(".box", b).classList.toggle("on", fast()); }
-      if (a === "reset" || a === "wipe") {
-        if (armed !== a) { armed = a; msg.textContent = "Tap the same button again to confirm."; return; }
-        if (a === "reset") { store.set("resetAt", Date.now()); msg.textContent = "Leaderboard reset. Player data is kept."; }
-        else { ["sessions", "leads", "resetAt"].forEach(function (k) { delete mem[k]; try { localStorage.removeItem("zo5." + k); } catch (x) { /* ignore */ } }); sessions = []; leads = {}; msg.textContent = "All data deleted."; }
-      }
-      armed = "";
-    });
-  }
-
   // Hooks for the review layer of the online prototype (js/review.js, loaded only by the preview, never on the kiosk):
   // which screen is showing, freeze the game and idle timers while someone comments, and open any screen directly.
   var STEP_SCREENS = { instruction: 1, countdown: 1, game: 1, reveal: 1, nextstep: 1, timesup: 1 };

@@ -261,7 +261,6 @@ body {
 .pad .key { max-width: none; height: 220px; font-size: 90px; background: var(--silver); }
 .stats { font-family: var(--mono); font-size: 44px; line-height: 1.6; color: var(--grey); }
 .toggle { display: flex; align-items: center; gap: 40px; font-size: 56px; }
-.hidden-corner { position: absolute; left: 0; top: 0; width: 260px; height: 260px; z-index: 60; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
