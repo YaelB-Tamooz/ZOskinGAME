@@ -2146,8 +2146,6 @@ html, body { font-synthesis: none; }
 .ss .frame .ss-t .blue .wi { --trk: 0; letter-spacing: 0; padding: 0; }
 .ssf-a .ss-img { left: 149px !important; top: 1152px !important; width: 1958px !important; height: 2184px !important; opacity: .9; z-index: 1 !important; }
 .ss .attract-foot { margin-bottom: 368px; }
-/* v2.83 · summary pages: the category label gets the same rule under it as the instruction line in the minigames (Yael, 2026-12-14) */
-.rbadges .blab { padding-bottom: 22px; border-bottom: 4px solid var(--step-blue); margin-bottom: 40px; }
 .ss .frame .ss-t .blue { white-space: nowrap; } /* key line stays on one row, as in Yael's frame 1 (explicit breaks still apply) */
 .ss .frame .ss-t { --key: 1.88em !important; }
 .ss .frame .ss-t > span:not(.blue), .ss .frame .ss-t > span:not(.blue) .wi { font-weight: 400; }
