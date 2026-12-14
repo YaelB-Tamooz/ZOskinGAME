@@ -62,8 +62,7 @@ window.ZO_CONTENT = {
     {
       id: "gsr", short: "GSR®", name: "Get your Skin Ready", headName: "Get Skin Ready", tagline: "Prepare the skin so it can change",
       game: "Catch game", goal: "**Catch** all the products\nin each **category** before\ntime runs out!", goalSize: 130,
-      line: "Catch as many products as you can", // Yael, 2026-11-30
-      hint: "Drag the bag left and right",
+      hint: "Drag the bag left and right", // also the top line during the game since v2.114 (Yael, 2026-12-14: the in-game sentences were removed)
       // The 9 GSR products and packshots from Yael's Figma, minigame 01 screen (2026-11-26), one list per category.
       // Images are small (about 300 px) for now.
       products: [
@@ -91,7 +90,6 @@ window.ZO_CONTENT = {
     {
       id: "strength", short: "Strength", name: "Strength", tagline: "Improve skin function and resilience",
       game: "Apply the cream", goal: "**Choose** the product\nand **apply** it across the\nentire skin surface!", goalSize: 130, // Yael, 2026-12-01
-      line: "Reach 100% coverage before time runs out.",
       imageNote: "Illustrative images, retouched.", // the before/after photos are retouched for contrast (client-approved, 2026-12-14): keep this note
       hint: "Drag and spread the product", // Yael, 2026-12-09: shorter
       // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
@@ -107,7 +105,6 @@ window.ZO_CONTENT = {
     {
       id: "correct", short: "Correct", name: "Correct", tagline: "Targeted repair and restoration",
       game: "Find the match", goal: "**Match** each **concern**\nto its ideal product!", goalSize: 130, // Yael, 2026-11-30; size as the other games (2026-12-09); "product" plain black, not highlighted; 2 lines (Yael 2026-12-10)
-      line: "Complete as many matches as you can", // Yael, 2026-12-01
       hint: "Tap a concern, then match its product", // Yael, 2026-12-14 (was "then tap its product", 2026-12-01)
       // 4 concerns (client, via Yael 2026-12-13): both "Severe" categories removed (Complex A+ and Pigment Control Crème
       // leave this game) and the rest renamed. This order is the order of the concern cards on screen (left to right);
@@ -134,7 +131,6 @@ window.ZO_CONTENT = {
     { // Step 4 since 2026-12-02 (client, via Yael): Optimize before Protect
       id: "optimize", short: "Optimize", name: "Optimize", tagline: "Add-on care to boost and sustain results",
       game: "Shadow match", goal: "Complete the\n**Optimize** range!", goalSize: 130, // Yael, 2026-12-01; size as the other games (2026-12-09); "Complete" plain black (Yael 2026-12-10)
-      line: "Match all products to reveal the range", // Yael, 2026-12-01
       hint: "Drag each product onto its shadow", // Yael, 2026-12-01
       // Real Optimize products and packshots from Yael (2026-11-30).
       products: [
@@ -183,7 +179,6 @@ window.ZO_CONTENT = {
     { // Step 5 since 2026-12-02
       id: "protect", short: "Protect", name: "Protect", tagline: "Protect the skin from sun and light damage",
       game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
-      line: "Catch sun protection products only", // Yael, 2026-12-01
       hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
       // The Protect products (5 from Yael's Figma, Sheer Fluid replaced and 2 added 2026-12-13), packshots taken from Yael's Figma (2026-11-26). Small images for now.
       products: [

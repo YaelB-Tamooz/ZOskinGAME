@@ -714,7 +714,7 @@
   /* 4 · Countdown 3, 2, 1, GO! (inside the game box) */
   screens.countdown = function () {
     var st = T.steps[S.step];
-    var scr = el(shell({ box: boxhead(goalPlain(st.line || st.goal), "0 pts").replace('class="boxhead"', 'class="boxhead hide"') +
+    var scr = el(shell({ box: boxhead(goalPlain(st.hint || st.goal), "0 pts").replace('class="boxhead"', 'class="boxhead hide"') +
       '<div class="bigins words still" data-big' + bigSize(st) + '>' + goalWords(st.goal) + '</div><div class="overlay" data-cd></div>', foot: timerBar(gameSeconds(), 1) }));
     scr.classList.add("still"); // same layout as the instruction screen: no slide-in, so the text does not jump
     stage.appendChild(scr); fitHead(scr);
@@ -746,7 +746,7 @@
     var G = (window.ZO_GAMES || {})[st.id], mod = null;
     S.got = null; S.stats = null; // names the player caught or matched, for the summary highlight (Yael 2026-12-01)
     var scr = el(shell({ exit: true,
-      box: boxhead(goalPlain(st.line || st.goal), '<b data-ss>0</b> pts') + (G ? "" : '<span class="badge boxbadge">Game ' + (S.step + 1) + " · " + esc(st.game) + " · placeholder: tap blue +10, grey −5</span>"),
+      box: boxhead(goalPlain(st.hint || st.goal), '<b data-ss>0</b> pts') + (G ? "" : '<span class="badge boxbadge">Game ' + (S.step + 1) + " · " + esc(st.game) + " · placeholder: tap blue +10, grey −5</span>"),
       foot: timerBar(gameSeconds(), 1) }));
     scr.classList.add("still");
     stage.appendChild(scr); bindExit(); fitHead(scr);
