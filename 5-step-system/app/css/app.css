@@ -2169,3 +2169,5 @@ html, body { font-synthesis: none; }
 /* v2.88 · "Regime completed": no gradient, plain ZO Blue, light (Yael, 2026-12-14) */
 .ztitle, .zt3 .zg { font-weight: 300 !important; }
 .zt3 .zg { background: none !important; -webkit-background-clip: border-box; background-clip: border-box; color: #002C8E !important; -webkit-text-fill-color: #002C8E !important; }
+/* v2.90 · note on the retouched before/after skin photos in game 2 (client-approved retouch, 2026-12-14) */
+.sk-note { position: absolute; left: 40px; top: 52px; z-index: 2; font-family: var(--mono); font-size: 34px; line-height: 1.2; color: var(--step-blue); background: rgba(255,255,255,.8); padding: 12px 26px; border-radius: 999px; pointer-events: none; }

@@ -91,6 +91,7 @@ window.ZO_CONTENT = {
       id: "strength", short: "Strength", name: "Strength", tagline: "Improve skin function and resilience",
       game: "Apply the cream", goal: "**Choose** the product\nand **apply** it across the\nentire skin surface!", goalSize: 130, // Yael, 2026-12-01
       line: "Reach 100% coverage before time runs out.",
+      imageNote: "Illustrative images, retouched.", // the before/after photos are retouched for contrast (client-approved, 2026-12-14): keep this note
       hint: "Drag and spread the product", // Yael, 2026-12-09: shorter
       // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
       products: [
