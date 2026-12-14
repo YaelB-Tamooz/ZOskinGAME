@@ -833,7 +833,7 @@
     if (S.step === 4 && got && Object.keys(shots).length) {
       var s5 = S.stats || { bonus: 0 }, n5 = st.reveal[0].items.filter(function (n) { return got.indexOf(n) >= 0; }).length;
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, { cls: "bwrap",
-        tags: ["<b>" + n5 + " of " + st.reveal[0].items.length + "</b> products caught"].concat(s5.bonus ? ["<b>+" + s5.bonus + "</b> glow bonus"] : []) });
+        tags: ["<b>" + n5 + " of " + st.reveal[0].items.length + "</b> products caught"] }); // glow bonus removed v2.94 (client comment 2026-12-14)
     }
     var cats = st.reveal.map(function (c, ci) {
       if (c.pairs) return '<div class="cat"><h4>' + esc(c.title) + '</h4><div class="pairs">' + gotFirst(st.pairs || [], function (p) { return p.product; }).map(function (p, k) {

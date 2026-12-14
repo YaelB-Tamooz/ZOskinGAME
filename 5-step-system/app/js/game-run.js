@@ -7,7 +7,7 @@
    - Solar threats (navy circles UVB, UVA, IR-A, HEV): while the skin glows, the glow takes the hit and shrinks one
      size and the skin shakes (no word, no points lost; the "Blocked!" text was removed, Yael 2026-12-10); with no glow left, the skin flashes red, −5 (never below 0).
    Since v2.40 (Yael 2026-12-10) about 1 spawn in 3 fills all 3 lanes: 2 threats and 1 product, entering at random moments (never in a perfect line).
-   When time runs out, +10 for each glow size left. */
+   No end bonus since v2.94 (client comment 2026-12-14: remove the "+10 glow bonus"). */
 (function () {
   "use strict";
   window.ZO_GAMES = window.ZO_GAMES || {};
@@ -237,8 +237,7 @@
 
     function end() {
       alive = false;
-      bonus = rings * POINTS.ring;
-      if (bonus) ctx.float(laneX(lane, 1), FT + AV_Y - 300, "Glow +" + bonus);
+      bonus = 0; // v2.94 (client comment 2026-12-14): no glow bonus at the end any more (was +10 per glow size left)
     }
     return { tick: tick, end: end, score: function () { return score + bonus; }, got: function () { return Object.keys(got); }, stats: function () { return { bonus: bonus }; } }; // caught products, for the summary (Yael 2026-12-01)
   };
