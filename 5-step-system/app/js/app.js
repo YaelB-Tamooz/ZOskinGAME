@@ -125,7 +125,8 @@
   /* ---------- closed for the day (client, 2026-12-14) ----------
      Staff hold the ZO SKIN HEALTH logo for closeHoldSeconds on the screensaver: a panel asks "Close the game for today?"
      (cancels itself after closeConfirmSeconds). Closed, the screensaver is replaced by today's leaderboard and nobody can
-     start a game. The same hold on the closed screen reopens it. As a backup the game closes itself at closeAt.
+     start a game. The same hold on the closed screen reopens it. Since v2.104 a staff PIN is asked, and the game never
+     closes by itself (client: manual only); closeAt stays possible in config.js but is empty.
      The state is kept with the date, so it survives a reload, and the next day the game is open again by itself. */
   function nowHHMM() { var d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function isClosed() {
@@ -148,18 +149,37 @@
     });
     ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { node.addEventListener(ev, stop); });
   }
+  // v2.104 (client, 2026-12-14): the panel asks for a 4-digit staff PIN (closePin, "1234"); the right PIN closes (or reopens)
+  // the game at once, a wrong one shakes and clears. Cancel, or closeConfirmSeconds without a key, keeps things as they are.
   function closeConfirm() {
     if ($("[data-ov]")) return;
-    var X = T.closed, closing = current !== "closed";
-    var o = safeguard(ICON_LOCK, closing ? X.confirmTitle : X.reopenTitle, esc(closing ? X.confirmLine : X.reopenLine), X.cancel, closing ? X.close : X.reopen);
+    var X = T.closed, closing = current !== "closed", code = "";
+    stage.classList.add("sg-on");
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "back"].map(function (k) {
+      return k ? '<button class="cp-k' + (k === "back" ? " cp-bk" : "") + '" data-p="' + k + '">' + (k === "back" ? "⌫" : k) + "</button>" : "<span></span>"; }).join("");
+    var o = el('<div class="overlay sg" data-ov><div class="sg-card cp"><div class="sg-ic">' + ICON_LOCK + '</div><h2 class="sg-t">' + esc(closing ? X.confirmTitle : X.reopenTitle) +
+      '</h2><p class="sg-l">' + esc(X.pinLine) + '</p><div class="cp-dots"><i></i><i></i><i></i><i></i></div><div class="cp-pad">' + keys +
+      '</div><div class="sg-btns"><button class="sg-b sg-o" data-s>' + esc(X.cancel) + "</button></div></div></div>");
     stage.appendChild(o);
-    var auto = setTimeout(cancel, (C.closeConfirmSeconds || 5) * 1000);
+    var auto = 0;
+    function arm() { clearTimeout(auto); auto = setTimeout(cancel, (C.closeConfirmSeconds || 10) * 1000); }
     function cancel() { clearTimeout(auto); closeSafeguard(o); }
-    o.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    function dots() { $$(".cp-dots i", o).forEach(function (d, i) { d.classList.toggle("on", i < code.length); }); }
+    arm();
+    o.addEventListener("pointerdown", function (e) {
+      e.stopPropagation(); arm();
+      var b = e.target.closest("[data-p]"); if (!b) return;
+      var k = b.getAttribute("data-p");
+      if (k === "back") code = code.slice(0, -1); else if (code.length < 4) code += k;
+      dots();
+      if (code.length === 4) {
+        if (code === String(C.closePin)) { clearTimeout(auto); setClosed(closing); go(closing ? "closed" : "attract"); }
+        else { var dd = $(".cp-dots", o); dd.classList.remove("bad"); void dd.offsetWidth; dd.classList.add("bad"); code = ""; setTimeout(dots, 350); }
+      }
+    });
     $("[data-s]", o).addEventListener("click", cancel);
-    $("[data-q]", o).addEventListener("click", function () { clearTimeout(auto); setClosed(closing); go(closing ? "closed" : "attract"); });
   }
-  // the 16:00 backup close, and the next morning's reopening, while the screensaver or the closed screen is showing
+  // the next morning's reopening (and a closeAt time, if one is ever set), while the screensaver or the closed screen is showing
   setInterval(function () {
     if ($("[data-ov]")) return;
     if (current === "attract" && isClosed()) go("closed");
@@ -820,11 +840,11 @@
       var mb = (S.stats && S.stats.bonus) || 0, prs = st.pairs, nm = prs.filter(function (q) { return got.indexOf(q.product) >= 0; }).length;
       var sub = {}; prs.forEach(function (q) { sub[q.product] = q.concern; });
       // v2.103 (client comment 2026-12-14): the summary follows the client order, the same as the cards in the game
-      // (Anti-Aging, Brightening, Acne, Redness), each concern's products together; matched or not, nothing moves
+      // (Anti-Aging, Brightening, Acne, Redness); v2.105 (Yael): matched pairs first, then the missed ones, each group in that order
       var cOrd = []; prs.forEach(function (q) { if (cOrd.indexOf(q.concern) < 0) cOrd.push(q.concern); });
       var byC = prs.slice().sort(function (a, b) { return cOrd.indexOf(a.concern) - cOrd.indexOf(b.concern) || prs.indexOf(a) - prs.indexOf(b); });
       return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: byC.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
-        { keepOrder: true, frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
+        { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
     // Steps 4 and 5 in the same design (Yael, 2026-12-10): the wheel fills to the products matched or caught, the tags

@@ -238,8 +238,9 @@ window.ZO_CONTENT = {
   exit: { title: "Quit the challenge?", line: "Your score will not be saved.", stay: "Keep playing", quit: "Quit" },
   // Closed for the day (client, 2026-12-14): staff hold the logo 3 s on the screensaver, or it closes itself at closeAt.
   closed: {
-    title: "The challenge is closed for today",
-    line: "Come back tomorrow!",
+    title: "See today\u2019s winners", // client 2026-12-14 (was "The challenge is closed for today")
+    line: "Come back tomorrow to play!", // client 2026-12-14 (was "Come back tomorrow!")
+    pinLine: "Enter the staff PIN",
     confirmTitle: "Close the game for today?", confirmLine: "Only today's leaderboard will show until tomorrow.", close: "Close", cancel: "Cancel",
     reopenTitle: "Open the game again?", reopenLine: "Players can start new games again.", reopen: "Open"
   }

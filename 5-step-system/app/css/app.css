@@ -2176,8 +2176,19 @@ html, body { font-synthesis: none; }
 
 /* v2.93 · closed for the day (client, 2026-12-14): today's leaderboard only */
 .closedday .cl-t { position: absolute; left: 160px; right: 160px; top: 380px; margin: 0; text-align: center; font-family: var(--font); font-weight: 300; font-size: 150px; line-height: 1.1; text-wrap: balance; color: #002C8E; }
-.closedday .cl-l { position: absolute; left: 0; right: 0; top: 760px; margin: 0; text-align: center; font-family: var(--font); font-weight: 300; font-size: 90px; color: #002C8E; }
+.closedday .cl-l { position: absolute; left: 0; right: 0; top: 600px; margin: 0; text-align: center; font-family: var(--font); font-weight: 300; font-size: 90px; color: #002C8E; }
 .closedday .zpod { top: 960px; }
 .closedday .zrows { top: 2040px; }
 .closedday .zrow { height: 190px; margin-bottom: 20px; }
 .closedday .band .logo, .ss .band .logo { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* v2.104 close / reopen PIN panel (client 2026-12-14): the popup card with 4 dots and a 3 x 4 keypad, ZO Blue */
+.sg-card.cp .cp-dots { display: flex; gap: 40px; justify-content: center; margin: 50px 0 70px; }
+.sg-card.cp .cp-dots i { width: 70px; height: 70px; border-radius: 50%; border: 5px solid #002C8E; }
+.sg-card.cp .cp-dots i.on { background: #002C8E; }
+.sg-card.cp .cp-dots.bad { animation: cpShake .35s; }
+@keyframes cpShake { 20%, 60% { transform: translateX(-24px); } 40%, 80% { transform: translateX(24px); } }
+.sg-card.cp .cp-pad { display: grid; grid-template-columns: repeat(3, 200px); gap: 28px; justify-content: center; margin-bottom: 60px; }
+.sg-card.cp .cp-k { height: 160px; border-radius: 30px; border: 0; background: #E3E3E3; color: #002C8E; font-family: var(--font); font-size: 80px; font-weight: 400; }
+.sg-card.cp .cp-k:active { background: #C3D5FF; }
+.sg-card.cp .cp-bk { background: transparent; font-size: 70px; }
