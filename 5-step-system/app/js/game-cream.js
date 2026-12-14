@@ -6,7 +6,7 @@
    early with the full "after" skin, plus 3 points per second left.
    Skin images: assets/game2/skin-before.jpg and skin-after.jpg: the client's real before/after case (2026-12-13), a wider cheek crop (side of the nose, 780 px of the photo) with
    the after photo warped onto the before so spots and skin lines line up; only the skin result changes under the cream.
-   Retouched 2026-12-14 at Yael's request with the client's approval: the before has deeper spots, more texture and a duller
+   Retouched 2026-12-14 at Yael's request with the client's approval (v2.91: no sharpening, so no added grain): the before has deeper spots, stronger skin lines and a duller
    tone; the after has a little more light only. Originals: skin-before-original.jpg, skin-after-original.jpg.
    Because of the retouch the skin shows step.imageNote ("Illustrative images, retouched.").
    If they are missing, a generated placeholder skin is drawn so the game is playable. */
