@@ -819,8 +819,12 @@
     if (S.step === 2 && got && (st.pairs || []).length) {
       var mb = (S.stats && S.stats.bonus) || 0, prs = st.pairs, nm = prs.filter(function (q) { return got.indexOf(q.product) >= 0; }).length;
       var sub = {}; prs.forEach(function (q) { sub[q.product] = q.concern; });
-      return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: prs.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
-        { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
+      // v2.103 (client comment 2026-12-14): the summary follows the client order, the same as the cards in the game
+      // (Anti-Aging, Brightening, Acne, Redness), each concern's products together; matched or not, nothing moves
+      var cOrd = []; prs.forEach(function (q) { if (cOrd.indexOf(q.concern) < 0) cOrd.push(q.concern); });
+      var byC = prs.slice().sort(function (a, b) { return cOrd.indexOf(a.concern) - cOrd.indexOf(b.concern) || prs.indexOf(a) - prs.indexOf(b); });
+      return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: byC.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
+        { keepOrder: true, frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
     // Steps 4 and 5 in the same design (Yael, 2026-12-10): the wheel fills to the products matched or caught, the tags
@@ -871,7 +875,7 @@
     var nGot = all.filter(function (n) { return got.indexOf(n) >= 0; }).length, frac = opt.frac != null ? opt.frac : (all.length ? nGot / all.length : 0);
     var R = 200, CIRC = 2 * Math.PI * R, t0 = 0.35, ringDur = 1.4, gotAt = t0 + ringDur + 0.35, step = 0.32, k = 0, missAt;
     var order = [];
-    st.reveal.forEach(function (c, ci) { gotFirst(c.items || [], function (n) { return n; }).forEach(function (n) { order.push({ c: ci, n: n, g: got.indexOf(n) >= 0 }); }); });
+    st.reveal.forEach(function (c, ci) { (opt.keepOrder ? (c.items || []) : gotFirst(c.items || [], function (n) { return n; })).forEach(function (n) { order.push({ c: ci, n: n, g: got.indexOf(n) >= 0 }); }); });
     order.filter(function (o) { return o.g; }).forEach(function (o) { o.d = gotAt + (k++) * step; });
     missAt = gotAt + k * step + 0.1; k = 0;
     order.filter(function (o) { return !o.g; }).forEach(function (o) { o.d = missAt + (k++) * 0.12; });
