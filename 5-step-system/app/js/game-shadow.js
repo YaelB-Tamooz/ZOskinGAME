@@ -88,7 +88,7 @@
       ph.slots.forEach(function (s) {
         var el = mk("sh-slot cut", '<img src="' + esc(s.cut) + '" alt="">');
         el.style.cssText = "left:" + (s.x * 100) + "%;top:" + (s.y * 100) + "%;width:" + (s.w * 100) + "%;height:" + (s.h * 100) + "%";
-        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false });
+        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false, cut: true, w: s.w, h: s.h });
       });
       left = ph.slots.length;
       var CW = Math.floor((PW - (left - 1) * GAP) / left);
@@ -162,7 +162,15 @@
         // v2.100 (client comment 2026-12-14): a look-alike dropped on its twin's shadow (Recovery Crème on the Renewal
         // Crème jar) still counts, but the product that shows is the one dropped: its own place in the photo turns real,
         // and the twin's shadow stays for the other jar (before, the twin's photo showed, the wrong crème)
-        if (target.p !== d.k) { var own = slots.filter(function (s) { return !s.done && s.p === d.k; })[0]; if (own) target = own; }
+        // v2.123 (Yael 2026-12-14): look-alikes with the same size in the photo (the 3 Peptide Lip tubes) stay where the
+        // player put them: the 2 shadows swap products (and cut-outs), so the dropped tube shows in that very shadow.
+        if (target.p !== d.k) {
+          var own = slots.filter(function (s) { return !s.done && s.p === d.k; })[0];
+          if (own && own.cut && target.cut && own.w === target.w && own.h === target.h) {
+            var ti = target.el.querySelector("img"), oi = own.el.querySelector("img"), src = ti.src;
+            ti.src = oi.src; oi.src = src; own.p = target.p; target.p = d.k;
+          } else if (own) target = own;
+        }
         target.done = true; target.el.classList.add("on"); d.card.classList.add("used");
         matched[products[d.k].name] = 1; // for the summary (v2.11)
         score += POINTS.hit; ctx.float(d.x, d.y - 120, "+" + POINTS.hit);
