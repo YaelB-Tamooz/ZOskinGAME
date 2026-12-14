@@ -96,14 +96,14 @@
     // A missed product (Yael, 2026-12-09): it no longer vanishes at the bag line. It keeps falling to the bottom of the
     // box, greyed and shaking, with "Missed −5 pt" shaking where it passed the bag; −5 points (never below 0), streak reset.
     function miss(it) {
-      it.state = "missed"; it.el.classList.add("missed");
+      it.state = "missed"; it.el.classList.add("missed"); missed += 1; // counted for the summary (v2.102)
       streak = 0; score = Math.max(0, score + POINTS.miss);
       var m = mk("ct-missed", "Missed \u22125 pt"); m.style.left = Math.max(330, Math.min(W - 330, shotX(it))) + "px"; m.style.top = (PY - 40) + "px"; // kept inside the box
       area.appendChild(m); ctx.later(function () { m.remove(); }, 1100);
     }
     function pop(cls) { pouch.classList.remove("glow", "shake"); void pouch.offsetWidth; pouch.classList.add(cls); }
 
-    var got = {}; // product names caught at least once
+    var got = {}, missed = 0; // product names caught at least once; products missed (v2.102, client comment 2026-12-14)
     // Catch celebration (Yael, 2026-12-09): the product keeps falling into the bag without a pause, the bag bounces,
     // a burst of confetti in ZO blues come out of its mouth; a bigger burst on every streak.
     // Since v2.80 (Yael, 2026-12-14): the same spark confetti as game 3, fanned upward out of the bag; bigger on a streak.
@@ -168,6 +168,6 @@
 
     function end() { alive = false; cue.classList.remove("on"); }
 
-    return { tick: tick, end: end, score: function () { return score; }, got: function () { return Object.keys(got); } }; // caught names, for the summary (Yael 2026-12-01)
+    return { tick: tick, end: end, score: function () { return score; }, got: function () { return Object.keys(got); }, stats: function () { return { missed: missed }; } }; // caught names, for the summary (Yael 2026-12-01)
   };
 })();

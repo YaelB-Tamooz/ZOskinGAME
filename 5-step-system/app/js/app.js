@@ -801,7 +801,12 @@
     }
     // Step 1 summary, Yael's pick of idea A (2026-12-10): points wheel on the left, two tags stacked on its right,
     // then each category's products as badges that land one by one (caught first, then the missed ones dimmed). No journey strip.
-    if (S.step === 0 && got && Object.keys(shots).length) return revealBadges(st, score, before, label, last, shots, got, gotFirst);
+    // v2.102 (client comment 2026-12-14): the products fall more than once, so "9 of 9" (each product caught at least once)
+    // could show next to missed drops; a second tag now gives the products missed
+    if (S.step === 0 && got && Object.keys(shots).length) {
+      var all1 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n1 = all1.filter(function (n) { return got.indexOf(n) >= 0; }).length, ms = (S.stats && S.stats.missed) || 0;
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { tags: ["<b>" + n1 + " of " + all1.length + "</b> products caught"].concat(ms ? ["<b>" + ms + "</b> missed"] : []) });
+    }
     // Step 2 summary in the same design (Yael, 2026-12-10): the wheel fills to the coverage reached, the tags give the
     // coverage and the time bonus, and the badges are the products applied (first), then any not used (dimmed).
     if (S.step === 1 && got && Object.keys(shots).length) {
