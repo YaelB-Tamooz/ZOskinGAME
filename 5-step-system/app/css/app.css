@@ -2329,3 +2329,29 @@ html, body { font-synthesis: none; }
 .closedday .cl-t { top: 920px; }
 .closedday .cl-l { top: 1140px; }
 .closedday .zpod { top: 1500px; }
+/* v2.146 · closed for the day, Yael's new design (2026-12-15, "screensaver-1-expertise 7.svg"): gel photo background, the new
+   podium and floor baked into one picture (assets/results/closed-bg.jpg, 2160 x 3840); the logo back (no grey band); title and
+   line left-aligned; names bold over their points; numbers 1-2-3 in #0A0F9E. Positions measured from the SVG. */
+.closedday { background: #fff url("../assets/results/closed-bg.jpg") 0 0 / 2160px 3840px no-repeat; }
+.closedday .band { opacity: 1; background: transparent; }
+.closedday .cl-t, .closedday .cl-l { left: 141px; right: 120px; text-align: left; color: #0A0F9E; -webkit-text-fill-color: #0A0F9E; }
+.closedday .cl-t { top: 452px; font-size: 180px; line-height: 1.2; }
+.closedday .cl-l { top: 714px; font-size: 119px; line-height: 1.2; }
+.closedday .zpod { top: 0; left: 0; width: 2160px; height: 3840px; }
+.closedday .zpod-img, .closedday .zpod-l .ztro { display: none; }
+.closedday .zpod-l { width: 900px; margin-left: -450px; color: #0A0F9E; line-height: 76px; }
+.closedday .zpod-l b { font-size: 64px; font-weight: 600; }
+.closedday .zpod-l span { font-size: 64px; font-weight: 400; }
+.closedday .zl1 { left: 1082px; top: 1906px; } .closedday .zl2 { left: 387px; top: 2333px; } .closedday .zl3 { left: 1776px; top: 2473px; }
+.closedday .zpod-n { font-size: 296px !important; color: #0A0F9E; }
+.closedday .zn1 { left: 1088px; top: 2380px; } .closedday .zn2 { left: 452px; top: 2737px; } .closedday .zn3 { left: 1546px; top: 2984px; }
+/* v2.146 fine-tuning against the SVG (measured within a few px) */
+.closedday .cl-t { top: 458px; left: 147px; } .closedday .cl-l { top: 719px; left: 137px; }
+.closedday .zpod-l span { font-size: 60px; }
+.closedday .zl1 { top: 1911px; } .closedday .zl2 { top: 2338px; } .closedday .zl3 { top: 2478px; }
+.closedday .zn1 { left: 1099px; top: 2394px; } .closedday .zn2 { left: 454px; top: 2754px; } .closedday .zn3 { left: 1549px; top: 3001px; }
+/* v2.146: names and podium numbers solid and bold as in the design (Inter SemiBold; the ZO font has no bold), no gradient shine */
+.closedday .zpod-l b { font-family: "Inter", sans-serif; font-weight: 600 !important; }
+.closedday .zpod-n, .closedday .zpod-n i { font-family: "Inter", sans-serif; font-weight: 600 !important; }
+.closedday .zpod-n i { background: none !important; color: #0A0F9E !important; -webkit-text-fill-color: #0A0F9E !important; animation: none !important; padding: 0; }
+.closedday.vid .band { opacity: 0; } /* videos stay full screen with no logo; the invisible hold spot still works */
