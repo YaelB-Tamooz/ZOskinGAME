@@ -2307,3 +2307,5 @@ html, body { font-synthesis: none; }
 .regtitle { width: 1690px; text-align: left; }
 /* v2.136 · step 2 instruction line "Drag and spread the product" 2% of the screen (77 px) higher; the skin demo stays (Yael, 2026-12-15) */
 .sk-cap { translate: 0 -77px; }
+/* v2.137 · step 5 instruction demo (road, product, swipe line) 5% of the screen (192 px) higher, like steps 2 and 3: balances the white space under the title (Yael, 2026-12-15) */
+.rn-hint { translate: 0 -192px; }
