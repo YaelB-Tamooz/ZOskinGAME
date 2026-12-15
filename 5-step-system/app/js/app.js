@@ -877,7 +877,7 @@
       var all4 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n4 = all4.filter(function (n) { return got.indexOf(n) >= 0; }).length;
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, {
         cls: s4.round2 ? "bwrap bwrap4" : undefined,
-        tags: ["<b>" + n4 + " of " + all4.length + "</b> products matched"] }); // no "n ranges completed" tag since v2.94 (client comment 2026-12-14)
+        tags: ["<b>" + n4 + " of " + all4.length + "</b> products matched"].concat(s4.tbonus ? ["<b>+" + s4.tbonus + "</b> time bonus"] : []) }); // time bonus tag v2.145, like steps 2 and 3; no "n ranges completed" tag since v2.94 (client comment 2026-12-14)
     }
     if (S.step === 4 && got && Object.keys(shots).length) {
       var s5 = S.stats || { bonus: 0 }, n5 = st.reveal[0].items.filter(function (n) { return got.indexOf(n) >= 0; }).length;

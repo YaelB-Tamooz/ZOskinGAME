@@ -12,7 +12,7 @@
   window.ZO_GAMES = window.ZO_GAMES || {};
   window.ZO_HINTS = window.ZO_HINTS || {};
 
-  var POINTS = { hit: 10, poster: 20 };
+  var POINTS = { hit: 10, poster: 20, bonusPerSec: 3 }; // bonusPerSec: finishing both rounds early, like games 2 and 3 (Yael, 2026-12-15, v2.145)
 
   // Placeholder packshots, 4 clearly different shapes so every shadow is unique (Specs: key design rule).
   var SHAPES = {
@@ -57,7 +57,7 @@
     var PAD = 105, TOP = 340, TRAY_H = 560, GAP = 40;
     var PH = H - TOP - TRAY_H - 140, PW = W - 2 * PAD; // poster box
     var score = 0, alive = true, pi = -1, left = 0, slots = [], cards = [], drag = null;
-    var matched = {}, ranges = 0; // summary data (Yael, 2026-12-10)
+    var matched = {}, ranges = 0, allDone = false, tbonus = 0; // summary data (Yael, 2026-12-10); allDone/tbonus: early finish (v2.145)
 
     var poster = mk("sh-poster"); poster.style.cssText = "left:" + PAD + "px;top:" + TOP + "px;width:" + PW + "px;height:" + PH + "px";
     area.appendChild(poster);
@@ -183,7 +183,9 @@
         if (--left === 0) {
           score += POINTS.poster; poster.classList.add("done"); ranges += 1;
           ctx.float(PAD + PW / 2, TOP + PH / 2, "Range complete +" + POINTS.poster);
-          ctx.later(function () { if (alive) next(); }, ph ? 1800 : 1100);
+          // v2.145 (Yael, 2026-12-15): both rounds done (photo, then photo2) ends the game early with +3 per second left, like games 2 and 3
+          var last = phs.length > 1 && ranges >= phs.length;
+          ctx.later(function () { if (alive) { if (last) allDone = true; else next(); } }, ph ? 1800 : 1100);
         }
       } else if (target) {
         d.card.classList.remove("shake"); void d.card.offsetWidth; d.card.classList.add("shake"); // no points lost
@@ -195,10 +197,11 @@
     next();
     return {
       tick: function () {},
-      end: function () { alive = false; if (drag) { drag.ghost.remove(); drag = null; } },
-      score: function () { return score; },
+      end: function (leftMs) { alive = false; if (drag) { drag.ghost.remove(); drag = null; } if (allDone) tbonus = POINTS.bonusPerSec * Math.max(0, Math.ceil((leftMs || 0) / 1000)); },
+      score: function () { return score + tbonus; },
+      finished: function () { return allDone; }, doneText: function () { return "All matched!"; },
       got: function () { return Object.keys(matched); },
-      stats: function () { return { ranges: ranges, bonus: ranges * POINTS.poster, round2: reached2 }; }
+      stats: function () { return { ranges: ranges, bonus: ranges * POINTS.poster, round2: reached2, tbonus: tbonus }; }
     };
   };
 })();
