@@ -2322,3 +2322,10 @@ html, body { font-synthesis: none; }
 /* v2.141 · closed for the day: video loop between podium views (Yael, 2026-12-15). The video sits under the band so the staff logo hold still works. */
 .closedday .cl-vid { position: absolute; left: 0; top: 240px; width: 2160px; height: 3600px; object-fit: cover; background: #fff; z-index: 5; opacity: 0; pointer-events: none; transition: opacity .5s; }
 .closedday.vid .cl-vid { opacity: 1; }
+/* v2.142 · closed for the day (Yael, 2026-12-15): no header band, videos full screen. The band stays as an invisible strip over
+   everything (videos included) so the staff can still hold the top-left corner, where the logo was, to reopen. Content re-centred on the full screen. */
+.closedday .band { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; opacity: 0; z-index: 6; background: transparent; }
+.closedday .cl-vid { top: 0; height: 3840px; }
+.closedday .cl-t { top: 920px; }
+.closedday .cl-l { top: 1140px; }
+.closedday .zpod { top: 1500px; }
