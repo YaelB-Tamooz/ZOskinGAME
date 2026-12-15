@@ -860,7 +860,8 @@
       // (Anti-Aging, Brightening, Acne, Redness); v2.105 (Yael): matched pairs first, then the missed ones, each group in that order
       var cOrd = []; prs.forEach(function (q) { if (cOrd.indexOf(q.concern) < 0) cOrd.push(q.concern); });
       var byC = prs.slice().sort(function (a, b) { return cOrd.indexOf(a.concern) - cOrd.indexOf(b.concern) || prs.indexOf(a) - prs.indexOf(b); });
-      return revealBadges({ reveal: [{ title: "Concern \u2192 product", items: byC.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
+      // "Concern → product" label removed (Yael, 2026-12-15, preview comment)
+      return revealBadges({ reveal: [{ title: "", noTitle: true, items: byC.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
         { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
     }
@@ -919,7 +920,7 @@
     var shelves = st.reveal.map(function (c, ci) {
       var items = order.filter(function (o) { return o.c === ci; }), g = items.filter(function (o) { return o.g; }).length;
       // c.noLabel (v2.101, client comment 2026-12-14): no category line when it only repeats the step name (game 2 "Strength")
-      return '<div class="bshelf">' + (c.noLabel ? "" : '<div class="blab"><span>' + esc(c.title) + "</span><em>" + g + " / " + items.length + "</em></div>") + '<div class="brow">' +
+      return '<div class="bshelf">' + (c.noLabel ? "" : '<div class="blab">' + (c.noTitle ? "<span></span>" : "<span>" + esc(c.title) + "</span>") + "<em>" + g + " / " + items.length + "</em></div>") + '<div class="brow">' +
         items.map(function (o) {
           // Step 3 (idea C, Yael 2026-12-10): each pair is one tile, the concern card art on the left, the product on the right
           if (opt.duo) { var tk = opt.duo.indexOf(o.n) % 4;
