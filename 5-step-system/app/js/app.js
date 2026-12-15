@@ -1048,8 +1048,22 @@
     stage.appendChild(el('<div class="screen closedday">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<h1 class="cl-t">' + esc(X.title) + '</h1><p class="cl-l">' + esc(X.line) + "</p>" +
-      zoPodium(b.slice(0, 3), -1) + "</div>"));
+      zoPodium(b.slice(0, 3), -1) + '<video class="cl-vid" muted playsinline preload="auto"></video></div>'));
+    // v2.141 (Yael, 2026-12-15): loop video 1, podium, video 2, podium, ... while closed. Videos in config.closedVideos,
+    // the podium stays closedLeaderboardSeconds between them. No videos listed: the podium stays on its own, as before.
+    var vids = C.closedVideos || [], scr = stage.lastElementChild, v = $(".cl-vid", scr);
+    if (!vids.length) { v.remove(); return; }
+    function podium() { scr.classList.remove("vid"); v.pause(); later(playNext, (C.closedLeaderboardSeconds || 10) * 1000); }
+    function playNext() {
+      var src = vids[closedVidIdx % vids.length]; closedVidIdx += 1;
+      v.onended = v.onerror = podium;
+      v.src = src; v.currentTime = 0;
+      scr.classList.add("vid");
+      var pl = v.play(); if (pl && pl.catch) pl.catch(podium);
+    }
+    playNext();
   };
+  var closedVidIdx = 0; // carries on where it left off if the closed screen is opened again
 
   /* 9 · Thank you, then back to the screensaver */
   screens.thanks = function (me) {

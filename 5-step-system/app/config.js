@@ -31,7 +31,9 @@ window.ZO_CONFIG = {
   closeAt: "",                  // no automatic close (client 2026-12-14: manual only, was "16:00"); "HH:MM" would close it by itself at that time
   closeHoldSeconds: 3,          // staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
   closeConfirmSeconds: 10,      // the close / reopen PIN panel cancels itself after this long without a key (was 5 s with Close/Cancel)
-  closePin: "1234",             // staff PIN to close or reopen the game for the day (client 2026-12-14)
+  closePin: "1234",
+  closedVideos: [],             // closed for the day: videos played in turn, the podium between each (Yael, 2026-12-15); e.g. ["assets/closed/video-1.mp4", "assets/closed/video-2.mp4"]
+  closedLeaderboardSeconds: 10, // closed for the day: how long the podium shows between two videos             // staff PIN to close or reopen the game for the day (client 2026-12-14)
   scoring: {
     placeholderHit: 10,         // skeleton only: tapping a blue target
     placeholderMiss: -5         // skeleton only: tapping a grey target
