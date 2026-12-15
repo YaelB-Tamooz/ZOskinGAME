@@ -29,7 +29,7 @@ window.ZO_CONFIG = {
   usernameMin: 2,
   usernameMax: 30,             // full name (copy review 2026-11-29)
   closeAt: "",                  // no automatic close (client 2026-12-14: manual only, was "16:00"); "HH:MM" would close it by itself at that time
-  closeHoldSeconds: 3,          // staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
+  closeHoldSeconds: 2.5,        // 2.5 s (Yael, 2026-12-15; was 3 s). staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
   closeConfirmSeconds: 10,      // the close / reopen PIN panel cancels itself after this long without a key (was 5 s with Close/Cancel)
   closePin: "1234",
   closedVideos: ["assets/closed/07-neck-complex.mp4", "assets/closed/14-calming-toner.mp4", "assets/closed/15-daily-power-defense.mp4", "assets/closed/17-dual-action-scrub.mp4"], // 9:16, 13 to 16 s each, no sound (Yael, 2026-12-15)             // closed for the day: videos played in turn, the podium between each (Yael, 2026-12-15); e.g. ["assets/closed/video-1.mp4", "assets/closed/video-2.mp4"]
