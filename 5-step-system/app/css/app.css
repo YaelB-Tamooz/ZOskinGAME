@@ -2305,3 +2305,5 @@ html, body { font-synthesis: none; }
 .results3 .zrow.me .shine::before { animation: zShine .9s ease-in-out 6.7s both; }
 /* v2.135 · "Join the Challenge" title aligned left, on the left edge of the fields (Yael, 2026-12-15) */
 .regtitle { width: 1690px; text-align: left; }
+/* v2.136 · step 2 instruction line "Drag and spread the product" 2% of the screen (77 px) higher; the skin demo stays (Yael, 2026-12-15) */
+.sk-cap { translate: 0 -77px; }
