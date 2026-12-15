@@ -2260,3 +2260,28 @@ html, body { font-synthesis: none; }
 /* v2.130 (Yael, 2026-12-15): the results pills ("You scored… / You ranked…") in Geist Mono, same as the instruction hints */
 .zpill { font-family: var(--mono); font-weight: 400; font-size: 64px; letter-spacing: 0; }
 .zpill b { font-weight: 500; }
+/* v2.131 (Yael, 2026-12-15): the summary tags ("6 of 7 products caught", "100% skin covered"…) in Geist Mono too, like the results pills */
+.rbadges .btag { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+.rbadges .btag b { font-weight: 500; }
+/* v2.131 (Yael, 2026-12-15): podium numbers 1, 2 and 3 all the same size (was 198 / 238 / 177 px), each kept centred where it was */
+.zn1, .zn2, .zn3 { font-size: 210px; }
+.zn1 { top: 332px; } .zn2 { top: 538px; } .zn3 { top: 637px; }
+/* v2.131 (Yael, 2026-12-15): screensaver TAP TO PLAY! raised 96 px (476 -> 572 px from the bottom; 384 px was too high) */
+.ss .attract-foot { margin-bottom: 572px; }
+/* v2.131 (Yael, 2026-12-15): screensaver clip headers read "Step 2" in sentence case, not capitals */
+.ssv-hd { text-transform: none; }
+/* v2.131 (Yael, 2026-12-15): screensaver "Time's up!" stamp lowered 96 px so it no longer covers the timer's 00
+   (clear of the numbers, still well above the button) */
+.ssf-t .ss-cd { top: 1957px !important; }
+/* v2.131 (Yael, 2026-12-15): with the button raised, the "top 3" podium and its confetti sit 90 px higher so the button does not cover them */
+.ss-pod2 { top: 1800px; }
+.ssf-r .ss-burst { top: 1910px !important; }
+/* v2.131 (Yael, 2026-12-15): the eye cream rises 10% of its height (about 48 px) higher out of the gift box */
+.ss .gift .gift-out img { top: 1332px; }
+/* v2.131 (Yael, 2026-12-15): results pills styled like the summary tags: light blue, ZO Blue text, sized to their text, centred */
+.zpill { background: #EEF1FA; color: var(--blue); font-size: 56px; height: 128px; padding: 0 56px; width: max-content !important; left: 50% !important; translate: -50% 0; scale: 1 !important; border-radius: 80px; }
+.zp2 { top: 1110px; } .results3 .zp2 { top: 1110px; }
+/* v2.131 (Yael, 2026-12-15): step 2 instruction demo (skin photo, product, caption) 5% of the screen (192 px) higher */
+.sk-hint { translate: 0 -192px; }
+/* v2.131 (Yael, 2026-12-15): step 3 instruction demo 192 px higher too (less white space under the title) */
+.mt-hint { translate: 0 -192px; }

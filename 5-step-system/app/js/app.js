@@ -860,7 +860,7 @@
       // (Anti-Aging, Brightening, Acne, Redness); v2.105 (Yael): matched pairs first, then the missed ones, each group in that order
       var cOrd = []; prs.forEach(function (q) { if (cOrd.indexOf(q.concern) < 0) cOrd.push(q.concern); });
       var byC = prs.slice().sort(function (a, b) { return cOrd.indexOf(a.concern) - cOrd.indexOf(b.concern) || prs.indexOf(a) - prs.indexOf(b); });
-      // "Concern → product" label removed (Yael, 2026-12-15, preview comment)
+      // "Concern → product" label removed (Yael, 2026-12-15, preview comment); "Optimize range" / "Protect range" too (noTitle in content.js)
       return revealBadges({ reveal: [{ title: "", noTitle: true, items: byC.map(function (q) { return q.product; }) }] }, score, before, label, last, shots, got, gotFirst,
         { frac: nm / prs.length, sub: sub, cls: "bpairs", duo: prs.map(function (q) { return q.product; }),
           tags: ["<b>" + nm + " of " + prs.length + "</b> pairs matched"].concat(mb ? ["<b>+" + mb + "</b> time bonus"] : []) });
@@ -871,7 +871,7 @@
       var s4 = S.stats || { ranges: 0, bonus: 0 };
       // round 2 products only when the player reached round 2 (Yael 2026-12-13)
       // v2.72 (Yael 2026-12-13): no "Round 2" label: the round 2 products join the Optimize range shelf
-      st = { products: st.products, reveal: [{ title: st.reveal[0].title, items: [].concat.apply([], st.reveal.filter(function (c) { return !c.round2 || s4.round2; }).map(function (c) { return c.items; })) }] };
+      st = { products: st.products, reveal: [{ title: st.reveal[0].title, noTitle: st.reveal[0].noTitle, items: [].concat.apply([], st.reveal.filter(function (c) { return !c.round2 || s4.round2; }).map(function (c) { return c.items; })) }] };
       var all4 = [].concat.apply([], st.reveal.map(function (c) { return c.items; })), n4 = all4.filter(function (n) { return got.indexOf(n) >= 0; }).length;
       return revealBadges(st, score, before, label, last, shots, got, gotFirst, {
         cls: s4.round2 ? "bwrap bwrap4" : undefined,

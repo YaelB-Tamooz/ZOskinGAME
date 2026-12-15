@@ -19,7 +19,7 @@ window.ZO_CONTENT = {
     // Frame "a" ("Test your ZO® Expertise") removed (Yael, 2026-12-14): the screensaver starts on "Complete all challenges in the ZO® Protocol". Its layout stays in js/app.js (F.a) in case it comes back.
     { id: "d", kicker: "", lines: [["Complete all|challenges in the", ""], ["ZO\u00ae Protocol", "blue"]] }, // client, 2026-12-02: "ZO Protocol" only (was "5-Step ZO Skin Protocol")
     { id: "t", lines: [["Race against the", ""], ["clock", "blue"]] },
-    { id: "r", lines: [["Rank among today\u2019s", ""], ["top 3", "blue"]] },
+    { id: "r", lines: [["To rank among today\u2019s", ""], ["top 3", "blue"]] },
     { id: "b", lines: [["and win a", "s"], ["special prize!", "blue"]] }
   ],
 
@@ -171,7 +171,7 @@ window.ZO_CONTENT = {
         [{ p: 3, x: 0.11, y: 0.5, h: 0.76 }, { p: 2, x: 0.35, y: 0.64, h: 0.44 }, { p: 1, x: 0.63, y: 0.3, h: 0.32 }, { p: 0, x: 0.89, y: 0.52, h: 0.74 }]
       ],
       reveal: [
-        { title: "Optimize range", items: ["Soothing Hydro Mist", "Renewal Cr\u00e8me", "Recovery Cr\u00e8me", "Hydrating Cr\u00e8me"] },
+        { title: "Optimize range", noTitle: true, items: ["Soothing Hydro Mist", "Renewal Cr\u00e8me", "Recovery Cr\u00e8me", "Hydrating Cr\u00e8me"] },
         // shown in the summary only when the player reached round 2
         { title: "Round 2", round2: true, items: ["Peptide Lip Volumizing Concentrate Berry", "Peptide Lip Volumizing Concentrate Clear", "Peptide Lip Volumizing Concentrate Mauve", "Peptide Eye Revitalizing Concentrate"] }
       ]
@@ -194,7 +194,7 @@ window.ZO_CONTENT = {
           shades: ["assets/game4/cut/mineral-sunshade-light.png", "assets/game4/cut/mineral-sunshade-deep.png"] }
       ],
       reveal: [
-        { title: "Protect range", items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid Tint SPF 30", "Daily Sheer SPF 50", "Smart Tone SPF 50",
+        { title: "Protect range", noTitle: true, items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid Tint SPF 30", "Daily Sheer SPF 50", "Smart Tone SPF 50",
           "Gel Sunscreen SPF 30", "Daily Mineral Sunshade SPF 30"] }
       ]
     }
