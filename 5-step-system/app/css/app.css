@@ -2287,3 +2287,19 @@ html, body { font-synthesis: none; }
 .mt-hint { translate: 0 -192px; }
 /* v2.132 (Yael, 2026-12-15): screensaver TAP TO PLAY! 2% of the screen (77 px) lower: 572 -> 495 px from the bottom */
 .ss .attract-foot { margin-bottom: 495px; }
+/* v2.134 · "Regime completed" in sentence case, not capitals (Yael, 2026-12-15) */
+.results3 .ztitle.zt3, .ztitle.zt3 { text-transform: none !important; }
+/* v2.134 · results: the podium rises together with the two score pills (Yael, 2026-12-15), then the 5 rows.
+   3.0 s pills + podium photo · names 3rd 3.6 s, 2nd 3.9 s, 1st 4.2 s · rows from 5.0 s, 0.16 s apart · player's row fills at 6.2 s
+   (was podium 4.3 s, names 5.0/5.45/5.9 s, rows 6.4 s, fill 7.6 s) */
+.results3 .zpod-img { animation-delay: 3s; }
+.results3 .zn3, .results3 .zl3 { animation-delay: 3.6s; }
+.results3 .zn2, .results3 .zl2 { animation-delay: 3.9s; }
+.results3 .zn1, .results3 .zl1 { animation-delay: 4.2s; }
+.results3 .zrow { animation: zRowIn .5s cubic-bezier(.2,.8,.2,1) calc(5s + var(--k) * .16s) both; }
+.results3 .zrow.me { animation: zRowIn .5s cubic-bezier(.2,.8,.2,1) calc(5s + var(--k) * .16s) both, zMePop .6s cubic-bezier(.3,1.4,.5,1) 6.3s forwards; }
+.results3 .zrow.me::after { animation: zMeFill .45s cubic-bezier(.6,0,.2,1) 6.2s both, zMeGlow 1.6s ease-in-out 6.7s 2; }
+.results3 .zrow.me .rk, .results3 .zrow.me .nm, .results3 .zrow.me .pt { animation: zMeTxt .25s linear 6.4s both; }
+.results3 .zrow.me .av { animation: zMeAv .25s linear 6.4s both; }
+.results3 .zrow.me .av svg { animation: zMeIcon .25s linear 6.4s both; }
+.results3 .zrow.me .shine::before { animation: zShine .9s ease-in-out 6.7s both; }
