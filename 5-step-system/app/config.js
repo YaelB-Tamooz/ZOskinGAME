@@ -32,7 +32,7 @@ window.ZO_CONFIG = {
   closeHoldSeconds: 3,          // staff: hold the ZO SKIN HEALTH logo on the screensaver this long to close (or reopen) the game for today
   closeConfirmSeconds: 10,      // the close / reopen PIN panel cancels itself after this long without a key (was 5 s with Close/Cancel)
   closePin: "1234",
-  closedVideos: [],             // closed for the day: videos played in turn, the podium between each (Yael, 2026-12-15); e.g. ["assets/closed/video-1.mp4", "assets/closed/video-2.mp4"]
+  closedVideos: ["assets/closed/07-neck-complex.mp4", "assets/closed/14-calming-toner.mp4", "assets/closed/15-daily-power-defense.mp4", "assets/closed/17-dual-action-scrub.mp4"], // 9:16, 13 to 16 s each, no sound (Yael, 2026-12-15)             // closed for the day: videos played in turn, the podium between each (Yael, 2026-12-15); e.g. ["assets/closed/video-1.mp4", "assets/closed/video-2.mp4"]
   closedLeaderboardSeconds: 10, // closed for the day: how long the podium shows between two videos             // staff PIN to close or reopen the game for the day (client 2026-12-14)
   scoring: {
     placeholderHit: 10,         // skeleton only: tapping a blue target
