@@ -2313,3 +2313,9 @@ html, body { font-synthesis: none; }
 .closedday .cl-t { top: 1240px; }
 .closedday .cl-l { top: 1460px; }
 .closedday .zpod { top: 1820px; }
+/* v2.140 · closed for the day: podium image 40% taller (1021 -> 1429 px, full width), names and numbers moved down with their blocks; block re-centred (Yael, 2026-12-15) */
+.closedday .cl-t { top: 1040px; }
+.closedday .cl-l { top: 1260px; }
+.closedday .zpod { top: 1620px; height: 1429px; }
+.closedday .zl1 { top: 205px; } .closedday .zl2 { top: 485px; } .closedday .zl3 { top: 646px; }
+.closedday .zn1 { top: 507px; } .closedday .zn2 { top: 795px; } .closedday .zn3 { top: 934px; }
