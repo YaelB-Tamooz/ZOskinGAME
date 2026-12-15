@@ -352,10 +352,14 @@
     stage.appendChild(scr);
     var frames = $$(".frame", scr), i = 0;
     function show() {
+      // One shot (Yael, 2026-12-15): "Race against the clock" runs straight into "Rank among today's top 3" with no frame
+      // change: the headline rolls up into the next one in place, the timer drops away as the podium rises.
+      var prev = frames[(i + frames.length - 1) % frames.length], flow = /\bssf-t\b/.test(prev.className) && /\bssf-r\b/.test(frames[i].className);
       frames.forEach(function (f, k) {
         var was = f.classList.contains("on");
         f.classList.toggle("on", k === i);
-        if (was && k !== i) { f.classList.add("out"); later(function () { f.classList.remove("out"); }, 800); } // words leave upwards
+        if (k === i) f.classList.toggle("flow", flow);
+        if (was && k !== i) { f.classList.add("out"); f.classList.toggle("flow", flow); later(function () { f.classList.remove("out"); }, 900); } // "flow" stays on the old frame until it plays again, so its timer never pops back // words leave upwards
       });
     }
     // Frame lengths: 4 s each; the timer frame is longer (attractTimerFrameSeconds) so the timer and the Time's up stamp both show (2026-12-09).
