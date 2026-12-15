@@ -842,7 +842,7 @@
       // v2.117 (client comment 2026-12-14: "9 of 9 caught" read wrong next to a miss, since products fall more than once):
       // the tags count drops, not product kinds: every product caught (repeats included) and every product missed
       var nc = (S.stats && S.stats.caught != null) ? S.stats.caught : n1;
-      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { tags: ["<b>" + nc + "</b> " + (nc === 1 ? "product" : "products") + " caught"].concat(ms ? ["<b>" + ms + "</b> missed"] : []) });
+      return revealBadges(st, score, before, label, last, shots, got, gotFirst, { tags: ["<b>" + nc + "</b> " + (nc === 1 ? "product" : "products") + " caught"] }); // "n missed" tag removed (Yael, 2026-12-15, preview comment)
     }
     // Step 2 summary in the same design (Yael, 2026-12-10): the wheel fills to the coverage reached, the tags give the
     // coverage and the time bonus, and the badges are the products applied (first), then any not used (dimmed).
