@@ -1041,19 +1041,14 @@
     later(function () { go("attract"); }, C.resultsSeconds * 1000);
   };
 
-  /* Closed for the day: today's leaderboard only (top 3 on the podium, then 04 to 10). No game can start. */
+  /* Closed for the day: today's top 3 on the podium only (the 04 to 10 rows removed, Yael 2026-12-15, v2.139). No game can start. */
   screens.closed = function () {
     S = null;
-    var b = padBoard(board(), 10), R = T.results, X = T.closed, rows = "";
-    for (var i = 3; i < 10; i++) {
-      rows += '<div class="zrow' + (b[i].ph ? " ph" : "") + '" style="--k:' + (i - 3) + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
-        '</span><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.6 7.5-6.6s7.5 2.4 7.5 6.6z"/></svg></span>' +
-        '<span class="nm">' + esc(shownName(b[i])) + '</span><span class="pt">' + b[i].score + " " + esc(R.Points) + "</span></div>";
-    }
+    var b = padBoard(board(), 3), X = T.closed;
     stage.appendChild(el('<div class="screen closedday">' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
       '<h1 class="cl-t">' + esc(X.title) + '</h1><p class="cl-l">' + esc(X.line) + "</p>" +
-      zoPodium(b.slice(0, 3), -1) + '<div class="zrows">' + rows + "</div></div>"));
+      zoPodium(b.slice(0, 3), -1) + "</div>"));
   };
 
   /* 9 · Thank you, then back to the screensaver */

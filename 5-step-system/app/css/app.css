@@ -2309,3 +2309,7 @@ html, body { font-synthesis: none; }
 .sk-cap { translate: 0 -77px; }
 /* v2.137 · step 5 instruction demo (road, product, swipe line) 5% of the screen (192 px) higher, like steps 2 and 3: balances the white space under the title (Yael, 2026-12-15) */
 .rn-hint { translate: 0 -192px; }
+/* v2.139 · closed for the day: the 04 to 10 rows removed, title, line and podium centred together in the space under the band (Yael, 2026-12-15) */
+.closedday .cl-t { top: 1240px; }
+.closedday .cl-l { top: 1460px; }
+.closedday .zpod { top: 1820px; }
