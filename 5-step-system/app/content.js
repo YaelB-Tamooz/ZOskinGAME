@@ -178,7 +178,7 @@ window.ZO_CONTENT = {
     },
     { // Step 5 since 2026-12-02
       id: "protect", short: "Protect", name: "Protect", tagline: "Protect the skin from sun and light damage",
-      game: "Skip and catch", goal: "**Catch** the protection\nwhile **dodging** the\nsun’s threats!", goalSize: 130, // Yael, 2026-12-01
+      game: "Skip and catch", goal: "**Catch** the protection while\n**dodging** the sun’s threats!", goalSize: 130, // Yael, 2026-12-01; two lines (Yael, 2026-12-15, v2.138)
       hint: "Swipe left or right to switch lanes", // Yael, 2026-12-01
       // The Protect products (5 from Yael's Figma, Sheer Fluid replaced and 2 added 2026-12-13), packshots taken from Yael's Figma (2026-11-26). Small images for now.
       products: [
