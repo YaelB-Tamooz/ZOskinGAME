@@ -2256,3 +2256,7 @@ html, body { font-synthesis: none; }
 .ss .frame.on.flow.ssf-r .ss-t .blue { transform-origin: 50% 0; animation: ssFlowIn .4s cubic-bezier(.15,.75,.3,1) .42s both !important; }
 .ss .frame.on.flow.ssf-r .ss-t .blue .wi { animation: none !important; opacity: 1; }
 .ss .frame.on.flow.ssf-r .ss-pod2 .zpod-img { animation-delay: .22s; }
+
+/* v2.130 (Yael, 2026-12-15): the results pills ("You scored… / You ranked…") in Geist Mono, same as the instruction hints */
+.zpill { font-family: var(--mono); font-weight: 400; font-size: 64px; letter-spacing: 0; }
+.zpill b { font-weight: 500; }
