@@ -2235,11 +2235,6 @@ html, body { font-synthesis: none; }
 .ssf-t .tnum.beat { animation: tnBeatSoft .3s ease-out both; }
 @keyframes tnBeatSoft { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
-/* v2.121 (Yael 2026-12-14): screensaver frame 2 clips one at a time, alternating between the 2 frames (left Step 1, right
-   Step 2, left Step 3, right Step 5). Both frames and their rules stay; the clip and its label dissolve as the next comes in. */
-.ss .ss-prev2 .ssv2 video, .ss .ss-prev2 .ssv-hd span { opacity: 0; transition: opacity .45s ease; }
-.ss .ss-prev2.k0 .ssv2:nth-child(1) .sa, .ss .ss-prev2.k1 .ssv2:nth-child(2) .sa,
-.ss .ss-prev2.k2 .ssv2:nth-child(1) .sb, .ss .ss-prev2.k3 .ssv2:nth-child(2) .sb { opacity: 1; }
 
 /* v2.122 (Yael 2026-12-14): the instruction line under each demo is in the game's top-line font (Geist Mono), so it can
    glide up into the top line when the game starts (countdown); the big headline and the demo dissolve. */

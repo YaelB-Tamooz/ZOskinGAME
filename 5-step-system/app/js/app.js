@@ -293,14 +293,12 @@
       // Yael, 2026-12-09: two sets of clips, swapping every 2.5 s: games 1 + 5, then games 2 + 3 (attractClipSetSeconds).
       // Yael, 2026-12-14: each clip sits in the game's own thin ZO Blue frame (no shadow), with "STEP n" on top in the
       // place of the game's instruction line; the label swaps with its clip.
-      // v2.121 (Yael, 2026-12-14): one clip at a time, in step order, alternating between the 2 frames: left Step 1, right
-      // Step 2, left Step 3, right Step 5. When the next clip comes in, the one before dissolves; both frames stay in place.
-      d: '<div class="ss-prev2 k0"><figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 1</span><span class="sb">Step 3</span></div><div class="ssv-clip">' +
+      d: '<div class="ss-prev2"><figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 1</span><span class="sb">Step 2</span></div><div class="ssv-clip">' +
          '<video class="sa" src="assets/attract/preview-game1.webm" muted loop playsinline preload="auto"></video>' +
-         '<video class="sb" src="assets/attract/preview-game3.webm" muted loop playsinline preload="auto"></video></div></figure>' +
-         '<figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 2</span><span class="sb">Step 5</span></div><div class="ssv-clip">' +
-         '<video class="sa" src="assets/attract/preview-game2.webm" muted loop playsinline preload="auto"></video>' +
-         '<video class="sb" src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video></div></figure></div>' +
+         '<video class="sb" src="assets/attract/preview-game2.webm" muted loop playsinline preload="auto"></video></div></figure>' +
+         '<figure class="ssv2"><div class="ssv-hd"><span class="sa">Step 5</span><span class="sb">Step 3</span></div><div class="ssv-clip">' +
+         '<video class="sa" src="assets/attract/preview-game5.webm" muted loop playsinline preload="auto"></video>' +
+         '<video class="sb" src="assets/attract/preview-game3.webm" muted loop playsinline preload="auto"></video></div></figure></div>' +
          '<p class="ss-t ss-d-kick">{kicker}</p><p class="ss-t ss-d" style="left:336px;top:1167px;width:1487px">{lines}</p>',
       // Copy review (2026-11-29): "Race against the clock" with the game's timer bar running down from 20 s
       // Yael, 2026-12-09: the game's real timer bar running down from 12 s, then the "Time's up!" stamp (stamp layer on top)
@@ -411,15 +409,11 @@
     function previewFrame(f, frameLen) {
       $$("video", f).forEach(function (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
       var box = $(".ss-prev2", f); if (!box) return;
-      // v2.121: 4 clips one after the other (k0 to k3). The first plays as the frames rise in; the rest share the time left.
-      var rise = 450 / (RATE || 1), seq = [[0, "sa"], [1, "sa"], [0, "sb"], [1, "sb"]], seg = (frameLen - rise) / seq.length;
-      function showK(k) {
-        box.className = "ss-prev2 k" + k;
-        var v = $$(".ssv2", box)[seq[k][0]].querySelector("video." + seq[k][1]);
-        try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-      }
-      showK(0);
-      for (var k = 1; k < seq.length; k++) (function (k) { later(function () { if (f.classList.contains("on")) showK(k); }, rise + seg * k); })(k);
+      box.classList.remove("setb");
+      // first swap 2.5 s after the cards have risen in (1.6 s of CSS, slowed by attractTextSpeed)
+      var setMs = (C.attractClipSetSeconds || 2.5) * 1000, rise = 450 / (RATE || 1); // the clip cards start rising at 0.45 s of CSS (v2.107)
+      var t = rise + setMs; // no swap in the frame's last second, so the clips never flick just before the next frame
+      (function swap(ms) { if (t > frameLen - 1000) return; later(function () { if (!f.classList.contains("on")) return; box.classList.toggle("setb"); restartShown(box); t += setMs; swap(setMs); }, ms); })(t);
     }
     function nextFrame() { if (frames[i].classList.contains("pullout")) aimPull(frames[i]); show(); slow(frames[i]); timerFrame(frames[i]); previewFrame(frames[i], frameMs(i)); later(function () { i = (i + 1) % frames.length; nextFrame(); }, frameMs(i)); }
     nextFrame();
