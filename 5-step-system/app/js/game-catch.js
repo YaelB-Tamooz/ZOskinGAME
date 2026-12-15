@@ -1,7 +1,7 @@
 /* Game 1 · GSR · Catch game (Specs section 5, game 1).
    The player drags the ZO pouch along the bottom. Only correct products fall (easier version, Yael 2026-12-09), smoothly,
    in phases that change with the clock: CLEANSE, then EXFOLIATE, then TONE (only that category falls).
-   Catch +10, 3 in a row +5, a miss −5 (never below 0; Yael 2026-12-09). */
+   Catch +10, 3 in a row +5, a miss −5 (the game score can go below 0 since v2.133; the total never does). */
 (function () {
   "use strict";
   window.ZO_GAMES = window.ZO_GAMES || {};
@@ -97,7 +97,7 @@
     // box, greyed and shaking, with "Missed −5 pt" shaking where it passed the bag; −5 points (never below 0), streak reset.
     function miss(it) {
       it.state = "missed"; it.el.classList.add("missed"); missed += 1; // counted for the summary (v2.102)
-      streak = 0; score = Math.max(0, score + POINTS.miss);
+      streak = 0; score += POINTS.miss; // a game score can go below 0 (Yael, 2026-12-15, option B); the total never does
       var m = mk("ct-missed", "Missed \u22125 pt"); m.style.left = Math.max(330, Math.min(W - 330, shotX(it))) + "px"; m.style.top = (PY - 40) + "px"; // kept inside the box
       area.appendChild(m); ctx.later(function () { m.remove(); }, 1100);
     }

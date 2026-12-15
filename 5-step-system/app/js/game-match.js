@@ -8,7 +8,7 @@
    Correct pair: the two cards merge, glow and fly to the pairs counter; the next pair is dealt in their places.
    Wrong pair: both cards shake; since v2.73 the concern stays in the left place and only the product flies back.
    Since v2.73 the concern always goes to the left place and the product to the right, whatever the tap order. 25 s (gameSecondsById.correct).
-   Scoring: correct +10, wrong −5 (never below 0); all matched ends the game early with +3 per second left.
+   Scoring: correct +10, wrong −5 (can go below 0 since v2.133; the total never does); all matched ends the game early with +3 per second left.
    Since 2026-12-13 (client): 4 concerns, all on the board at once, in a fixed order (Anti-Aging, Brightening, Acne, Redness). */
 (function () {
   "use strict";
@@ -232,7 +232,7 @@
           } else busy = false;
         }, 520);
       } else {
-        score = Math.max(0, score + POINTS.miss);
+        score += POINTS.miss; // can go below 0 (Yael, 2026-12-15, option B); the total never does
         ctx.float(W / 2, BAR_T - 40, "−" + Math.abs(POINTS.miss), true);
         [a, b].forEach(function (c) { c.ghost.classList.add("shake"); });
         ctx.later(function () {

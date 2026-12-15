@@ -5,7 +5,7 @@
    Objects come down one lane at a time, calmly (about 2.8 s from the horizon, 2.2 s at the end), so there is always a safe lane:
    - Protect products (packshots): catch them, +10, and the glow grows one size (up to the full 3).
    - Solar threats (navy circles UVB, UVA, IR-A, HEV): while the skin glows, the glow takes the hit and shrinks one
-     size and the skin shakes (no word, no points lost; the "Blocked!" text was removed, Yael 2026-12-10); with no glow left, the skin flashes red, −5 (never below 0).
+     size and the skin shakes (no word, no points lost; the "Blocked!" text was removed, Yael 2026-12-10); with no glow left, the skin flashes red, −5 (can go below 0 since v2.133; the total never does).
    Since v2.40 (Yael 2026-12-10) about 1 spawn in 3 fills all 3 lanes: 2 threats and 1 product, entering at random moments (never in a perfect line).
    No end bonus since v2.94 (client comment 2026-12-14: remove the "+10 glow bonus"). */
 (function () {
@@ -219,7 +219,7 @@
         rings -= 1; showRings(); pop("block"); // shake only, no "Blocked!" text (Yael 2026-12-10)
         it.el.classList.add("bounce");
       } else {
-        score = Math.max(0, score + POINTS.miss); pop("hit"); ctx.float(x, FT + AV_Y - 300, "−" + Math.abs(POINTS.miss), true);
+        score += POINTS.miss; pop("hit"); /* can go below 0 (Yael, 2026-12-15, option B); the total never does */ ctx.float(x, FT + AV_Y - 300, "−" + Math.abs(POINTS.miss), true);
         it.el.classList.add("bounce");
       }
       ctx.later(function () { it.el.remove(); }, 400);

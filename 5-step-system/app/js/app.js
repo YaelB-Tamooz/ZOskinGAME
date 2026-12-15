@@ -15,6 +15,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  // "+12", "−5" (true minus sign), "0"; bare = no "+" for positives (live game score)
+  function signed(n, bare) { return n < 0 ? "\u2212" + Math.abs(n) : (bare || n === 0 ? "" : "+") + n; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   // Per-game length (Yael, 2026-12-09: games 1 and 2 last 15 s, the others 20 s): gameSecondsById in config.js
   function gameSeconds() {
@@ -780,7 +782,7 @@
         e.stopPropagation(); if (paused || t.classList.contains("hit")) return;
         clearTimeout(life); t.classList.add("hit"); later(function () { t.remove(); }, 360);
         var pts = bad ? C.scoring.placeholderMiss : C.scoring.placeholderHit;
-        score = Math.max(0, score + pts); $("[data-ss]", scr).textContent = score;
+        score += pts; $("[data-ss]", scr).textContent = signed(score, true);
         floatText(x, y - 200, (pts > 0 ? "+" : "−") + Math.abs(pts), pts < 0);
       });
     }
@@ -794,12 +796,12 @@
         if (holdLeft > 0) holdLeft -= dt; else left -= dt;
         if (mod) {
           mod.tick(dt, dur - left);
-          if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = score; return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }
-          if (mod.score() !== score) { score = mod.score(); $("[data-ss]", scr).textContent = score; }
+          if (mod.finished && mod.finished()) { mod.end(left); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = signed(score, true); return timesUp(score, (mod.doneText && mod.doneText()) || T.game.perfect); }
+          if (mod.score() !== score) { score = mod.score(); $("[data-ss]", scr).textContent = signed(score, true); }
         }
         else { spawnAcc += dt; if (spawnAcc > 650) { spawnAcc = 0; spawn(); } }
         setTimer(scr, Math.max(0, Math.ceil(left / 1000)), left / dur, left <= 5000);
-        if (left <= 0) { if (mod) { mod.end(); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = score; } return timesUp(score); }
+        if (left <= 0) { if (mod) { mod.end(); score = mod.score(); S.got = mod.got ? mod.got() : null; S.stats = mod.stats ? mod.stats() : null; $("[data-ss]", scr).textContent = signed(score, true); } return timesUp(score); }
       }
       frame(tick);
     }
@@ -817,7 +819,7 @@
 
   /* 6 · Step reveal: points fly into the total, then the step's products */
   screens.reveal = function (score) {
-    var st = T.steps[S.step], before = S.total; S.total += score;
+    var st = T.steps[S.step], before = S.total; S.total = Math.max(0, S.total + score); // a game can end below 0, the total never does (Yael, 2026-12-15, option B)
     var last = S.step === 4, label = last ? T.game.seeResults : T.game.nextStep;
     // packshot for each product name, when the step has one (Yael, 2026-11-29: show the real products in the summary)
     var shots = {};
@@ -894,7 +896,7 @@
         }).join("") + "</div></div>";
     }).join("");
     var scr = el(shell({ total: before,
-      box: boxhead("Step " + (S.step + 1) + " completed", "+" + score + " pts") + '<div class="reveal"><div class="earned num">+' + score + ' points</div><div class="cats">' + cats + "</div></div>",
+      box: boxhead("Step " + (S.step + 1) + " completed", signed(score) + " pts") + '<div class="reveal"><div class="earned num">' + signed(score) + ' points</div><div class="cats">' + cats + "</div></div>",
       foot: '<button class="cta autobar" data-next style="--d:' + C.stepRevealSeconds + 's">' + esc(label) + "</button>" }));
     stage.appendChild(scr);
     var tEl = $("[data-total]", scr), t0 = performance.now();
@@ -946,7 +948,7 @@
     function ease(x) { return 1 - Math.pow(1 - x, 3); }
     function count(now) {
       var x = Math.max(0, Math.min(1, (now - start - t0 * 1000) / (ringDur * 1000))), e = ease(x);
-      pEl.textContent = "+" + Math.round(score * e); tEl.textContent = Math.round(before + score * e);
+      pEl.textContent = signed(Math.round(score * e)); tEl.textContent = Math.max(0, Math.round(before + score * e));
       // the dot at the end of the arc was removed in v2.69 (Yael 2026-12-13)
       if (x < 1) frame(count); else scr.querySelector(".bwheel").classList.add("done");
     }
