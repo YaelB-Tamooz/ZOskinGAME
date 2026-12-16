@@ -507,11 +507,13 @@
       kb.style.visibility = "visible";
       var h = "";
       if (active === "country") { // typing filters the country list (copy review 2026-11-29)
-        ["qwertyuiop", "asdfghjkl", "zxcvbnm"].forEach(function (r, ri) {
+        // v2.147 (Yael, 2026-12-16): same rows and height as the name and email keyboards, so START never moves.
+        // The number row is shown for the same look; digits do nothing in the country search.
+        ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"].forEach(function (r, ri) {
           h += '<div class="r">' + r.split("").map(function (c) { return '<button class="key" data-k="' + c + '">' + c + "</button>"; }).join("") +
-            (ri === 2 ? '<button class="key w" data-k="back">\u232b</button>' : "") + "</div>";
+            (ri === 3 ? '<button class="key w" data-k="back">\u232b</button>' : "") + "</div>";
         });
-        h += '<div class="r"><button class="key w sp" data-k="space">space</button><button class="key w blue" data-k="done">Done</button></div>';
+        h += '<div class="r"><button class="key" data-k="-">-</button><button class="key w sp" data-k="space">space</button><button class="key w blue" data-k="done">Done</button></div>';
         kb.innerHTML = h; return;
       }
       var rows = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
@@ -535,6 +537,7 @@
         var k = key.getAttribute("data-k");
         if (active === "country" && listO) { // typing in the country box filters the dropdown under it
           if (k === "done") return closeCountries();
+          if (/^[0-9-]$/.test(k)) return; // number row and dash: no country has them
           if (k === "back") q = q.slice(0, -1);
           else if (k === "space") { if (q && q.slice(-1) !== " ") q += " "; }
           else if (q.length < 30) q += (!q || q.slice(-1) === " ") ? k.toUpperCase() : k;
