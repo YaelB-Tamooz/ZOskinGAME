@@ -928,7 +928,7 @@
       return '<div class="bshelf">' + (c.noLabel ? "" : '<div class="blab">' + (c.noTitle ? "<span></span>" : "<span>" + esc(c.title) + "</span>") + "<em>" + g + " / " + items.length + "</em></div>") + '<div class="brow">' +
         items.map(function (o) {
           // Step 3 (idea C, Yael 2026-12-10): each pair is one tile, the concern card art on the left, the product on the right
-          if (opt.duo) { var tk = opt.duo.indexOf(o.n) % 4;
+          if (opt.duo) { var tk = 0; // every concern in light blue, as on the game cards (v2.66); was one of 4 colours per pair (fixed v2.148, Yael 2026-12-16)
             return '<div class="bduo ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><div class="bduo-c tone' + tk + '">' + esc(opt.sub[o.n] || "") + '</div>' +
               '<div class="bduo-p"><img src="' + esc(shots[o.n]) + '" alt=""><span>' + esc(o.n) + "</span></div>" + (o.g ? '<i class="bchk"></i>' : "") + "</div>"; }
           return '<div class="badge2 ' + (o.g ? "got" : "miss") + '" style="--d:' + o.d.toFixed(2) + 's"><img src="' + esc(shots[o.n]) + '" alt="">' +
