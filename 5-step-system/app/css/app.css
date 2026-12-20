@@ -2356,3 +2356,8 @@ html, body { font-synthesis: none; }
 /* v2.158 (Yael 2026-12-20): game 3 product cards are images rendered from her Figma (card colour, packshot and name included) */
 .mt-card.p:has(.mt-full) { background: none; padding: 0; overflow: hidden; border-radius: 28px; }
 .mt-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+
+/* v2.160 (Yael 2026-12-20): game 4 product cards in the same style as the game 3 cards from her Figma:
+   warm grey card #F4F3F0, black name in the ZO font, packshot without drop shadow. Also the instruction demo card. */
+.sh-card, .sh-demo.photo .sh-dcard.tray { background: #F4F3F0; color: #000; font-family: "ZOSkinSans", sans-serif; font-weight: 400; }
+.sh-card .sh-pk img, .sh-card .sh-pk svg, .sh-dcard.tray .sh-pk img { filter: none; }
