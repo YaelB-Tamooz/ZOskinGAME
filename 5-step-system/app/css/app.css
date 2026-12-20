@@ -2073,7 +2073,8 @@ html, body { font-synthesis: none; }
 .cta, .ss .attract-foot .cta, .timer, .field.rf, .ssv2, .sg-card, .gbox, .stepcard { border-radius: 53px; }
 .zrow::before, .zrow.me::after, .zrow.me .shine { border-radius: 53px; }
 .mt-card, .gbox .mt-card.c, .gbox .mt-card.p, .mt-slot, .badge2, .bduo, .key, .zpod-l.me::before,
-.sh-card, .sh-poster.photo, .sk-card { border-radius: 28px; }
+.sh-card, .sh-poster.photo { border-radius: 28px; }
+.sk-card { border-radius: 28px 28px 0 0; } /* v2.155 (Yael, 2026-12-20): game 2 product cards sit on the panel bottom, so the bottom corners stay square */
 .gbox .mt-slot { border-radius: 28px; }
 .gbox .ct-floor { border-radius: 0 0 53px 53px; }
 .ct-real .ct-name, .ct-real.tall .ct-name, .ct-real.wide .ct-name { border-radius: 28px; }
