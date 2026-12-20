@@ -34,14 +34,14 @@
       '<rect x="6" y="2" width="108" height="12" rx="3" fill="#c9ccd1"/>' +
       '<rect x="22" y="250" width="76" height="76" rx="8" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
       '<rect x="22" y="262" width="76" height="4" fill="#9da1a8"/><rect x="22" y="304" width="76" height="4" fill="#9da1a8"/>' +
-      '<text x="60" y="40" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="Inter">ZO SKIN HEALTH</text></svg>'; },
+      '<text x="60" y="40" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="ZOSkinSans">ZO SKIN HEALTH</text></svg>'; },
     // pump bottle
     function (id) { return '<svg viewBox="0 0 120 330">' + SILVER.replace("{id}", id) +
       '<rect x="44" y="4" width="32" height="40" rx="4" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
       '<rect x="36" y="42" width="48" height="26" rx="4" fill="#c9ccd1" stroke="#9da1a8" stroke-width="2"/>' +
       '<rect x="14" y="66" width="92" height="260" rx="12" fill="url(#sv' + id + ')" stroke="#9da1a8" stroke-width="2"/>' +
       '<rect x="14" y="250" width="92" height="4" fill="#9da1a8"/><rect x="14" y="290" width="92" height="4" fill="#9da1a8"/>' +
-      '<text x="60" y="100" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="Inter">ZO SKIN HEALTH</text></svg>'; }
+      '<text x="60" y="100" font-size="9" text-anchor="middle" fill="#6b6f76" font-family="ZOSkinSans">ZO SKIN HEALTH</text></svg>'; }
   ];
 
   // the real packshot when the step has one, else the silver silhouette

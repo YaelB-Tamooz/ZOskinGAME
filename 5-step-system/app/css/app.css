@@ -1,14 +1,10 @@
 /* 5 STEP SYSTEM · skeleton styles.
    Layout: one portrait stage of 2160 × 3840 px, scaled to fit any window. All sizes below are stage pixels.
-   Colours: ZO brand palette only. Type: Inter (approved fallback for ZOSkinSans) and Geist Mono for metadata. */
+   Colours: ZO brand palette only. Type: ZOSkinSans only (official ZO font, Yael 2026-12-20: no Inter anywhere) and Geist Mono for metadata (brand guide). */
 
 /* ZO brand font (Yael, 2026-12-13): ZO Skin Sans Light and Regular, from the client's OTF files (embedding allowed, fsType 8) */
 @font-face { font-family: "ZOSkinSans"; font-weight: 300; src: url("../assets/fonts/zo-skin-sans-300.woff2") format("woff2"); }
 @font-face { font-family: "ZOSkinSans"; font-weight: 400; src: url("../assets/fonts/zo-skin-sans-400.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 300; src: url("../assets/fonts/inter-latin-300-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 400; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 500; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 600; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
 /* Geist Mono from Yael's files (2026-12-13): Light and Medium only. Regular text (up to 449) uses Light, heavier text uses Medium. */
 @font-face { font-family: "Geist Mono"; font-weight: 100 449; src: url("../assets/fonts/geist-mono-300.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono"; font-weight: 450 900; src: url("../assets/fonts/geist-mono-500.woff2") format("woff2"); }
@@ -24,7 +20,7 @@
   --step-blue: #002C8E;
   --band: #E3E3E3;      /* header band = ZO Silver Grey from the brand palette (Yael 2026-12-01) */
   --tag: #F2F2F2;       /* neutral light grey for small tags (was warm var(--tag)) */
-  --font: "ZOSkinSans", "Inter", system-ui, sans-serif;
+  --font: "ZOSkinSans", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
   color-scheme: light;
 }
@@ -423,7 +419,7 @@ body {
 .ss .frame.on { opacity: 1; }
 .ss .ss-img { position: absolute; display: block; object-fit: fill; }
 .ss .ss-img.missing { visibility: hidden; }
-.ss-t { position: absolute; margin: 0; font-family: "Schengen A", "Inter", sans-serif; font-weight: 400; color: #000; }
+.ss-t { position: absolute; margin: 0; font-family: "ZOSkinSans", sans-serif; font-weight: 400; color: #000; }
 .ss-a-sub { left: 250px; top: 1021px; width: 1659px; text-align: center; font-size: 112px; line-height: 183.4px; color: var(--step-blue); white-space: pre; }
 .ss-a-title { left: 179px; top: 1242px; width: 1802px; text-align: center; font-size: 353px; line-height: 322.4px; letter-spacing: -0.01em; }
 .ss-big { font-size: 224.18px; line-height: 205.4px; }
@@ -973,7 +969,7 @@ body {
 /* Screensaver kinetic type, styled after Yael's reference video (2026-12-09): lead words small, bold and tight;
    the key words big, in capitals, with a ZO Blue gradient (Dark Blue 2, ZO Blue, a light ZO Blue tint: no orange,
    no pink); their letters come in spread out and pull together. Sizes per frame below (stage px). */
-.ss .ss-t { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -0.035em; color: #151515; }
+.ss .ss-t { font-family: "ZOSkinSans", sans-serif; font-weight: 600; letter-spacing: -0.035em; color: #151515; }
 .ss .ss-t .blue { display: block; text-transform: uppercase; font-weight: 600; letter-spacing: -0.03em; line-height: .92; margin-top: .12em; font-size: var(--key, 1.5em); color: var(--step-blue); }
 .ss .ss-t .blue .wi { background: linear-gradient(100deg, #000B41 0%, #002C8E 45%, #4A66CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
 .ss .frame.on .blue .wi { animation: ssKinKey .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.12s + var(--d) * .12s); }
@@ -1075,7 +1071,7 @@ body {
 .ss-prev { position: absolute; left: 100px; right: 100px; top: 1945px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; }
 .ssv { margin: 0; display: grid; gap: 22px; justify-items: center; }
 .ssv img { display: block; width: 100%; border-radius: 26px; border: 3px solid #E3E3E3; box-shadow: 0 18px 40px rgba(0,11,65,.12); background: #fff; }
-.ssv figcaption { font-family: "Inter", sans-serif; font-size: 46px; font-weight: 500; color: #151515; letter-spacing: -0.01em; white-space: nowrap; }
+.ssv figcaption { font-family: "ZOSkinSans", sans-serif; font-size: 46px; font-weight: 500; color: #151515; letter-spacing: -0.01em; white-space: nowrap; }
 .ssv figcaption b { color: var(--step-blue); font-weight: 600; margin-right: 6px; }
 .ss .frame.on.ssf-d .ssv { animation: ssPrevIn .55s cubic-bezier(.2,.8,.2,1.1) both; animation-delay: calc(1.75s + var(--k) * .16s); }
 @keyframes ssPrevIn { from { opacity: 0; transform: translateY(90px) scale(.92); } to { opacity: 1; transform: none; } }
@@ -1171,7 +1167,7 @@ body {
 .bigins.words:not(.docked) strong .gw { line-height: .95; padding: .02em .04em .16em; margin: -.06em 0 -.18em; vertical-align: baseline; } /* bottom padding keeps descenders (g, y) inside the gradient */
 
 /* ===== Results and leaderboard, Yael's design (2026-12-09). Measured from her 1125 x 2000 mock-up, x 1.92 ===== */
-.results3 { display: block; background: #fff; font-family: "Inter", system-ui, sans-serif; }
+.results3 { display: block; background: #fff; font-family: "ZOSkinSans", system-ui, sans-serif; }
 .results3 .band { position: absolute; left: 0; right: 0; top: 0; }
 .zcircles { position: absolute; left: 0; right: 0; top: 405px; display: flex; justify-content: center; gap: 53px; }
 .zcircles::before { content: ""; position: absolute; left: 50%; width: 750px; margin-left: -375px; top: 66px; height: 3px; background: var(--blue); transform-origin: left; animation: zLine .7s ease-out .15s both; }
@@ -1574,7 +1570,7 @@ body {
    letters, thick ZO Blue outline, navy 3D edge and a soft shadow. Same tag for every end-of-game message
    (Time's up!, Perfect skin!, All matched!) and for the screensaver timer frame. Layers come from data-t. */
 .stamp { position: relative; isolation: isolate; z-index: 0; display: inline-block; white-space: nowrap;
-  font-family: "Inter", sans-serif; font-size: 230px; font-weight: 600; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase;
+  font-family: "ZOSkinSans", sans-serif; font-size: 230px; font-weight: 600; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase;
   padding: 0 40px; border: 0; border-radius: 0; background: linear-gradient(#FFFFFF 0 48%, #C3D5FF 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 8px #FFFFFF; transform: none; animation: tagPop .5s cubic-bezier(.2,1.5,.4,1) both; }
@@ -2014,7 +2010,7 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(74,102,207,0); }
 }
 .mt-new { position: absolute; top: 18px; right: 18px; z-index: 3; padding: 8px 20px; border-radius: 999px; background: #002C8E; color: #fff;
-  font: 600 28px/1 Inter, sans-serif; letter-spacing: .08em; transition: opacity .4s; animation: mtNew .45s .5s cubic-bezier(.2,1.4,.4,1) both; }
+  font: 600 28px/1 "ZOSkinSans", sans-serif; letter-spacing: .08em; transition: opacity .4s; animation: mtNew .45s .5s cubic-bezier(.2,1.4,.4,1) both; }
 .mt-new.out { opacity: 0; }
 @keyframes mtNew { from { opacity: 0; transform: scale(.4); } }
 
@@ -2352,7 +2348,7 @@ html, body { font-synthesis: none; }
 .closedday .zl1 { top: 1911px; } .closedday .zl2 { top: 2338px; } .closedday .zl3 { top: 2478px; }
 .closedday .zn1 { left: 1099px; top: 2394px; } .closedday .zn2 { left: 454px; top: 2754px; } .closedday .zn3 { left: 1549px; top: 3001px; }
 /* v2.146: names and podium numbers solid and bold as in the design (Inter SemiBold; the ZO font has no bold), no gradient shine */
-.closedday .zpod-l b { font-family: "Inter", sans-serif; font-weight: 600 !important; }
-.closedday .zpod-n, .closedday .zpod-n i { font-family: "Inter", sans-serif; font-weight: 600 !important; }
+.closedday .zpod-l b { font-family: "ZOSkinSans", sans-serif; font-weight: 600 !important; }
+.closedday .zpod-n, .closedday .zpod-n i { font-family: "ZOSkinSans", sans-serif; font-weight: 600 !important; }
 .closedday .zpod-n i { background: none !important; color: #0A0F9E !important; -webkit-text-fill-color: #0A0F9E !important; animation: none !important; padding: 0; }
 .closedday.vid .band { opacity: 0; } /* videos stay full screen with no logo; the invisible hold spot still works */
