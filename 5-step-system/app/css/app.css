@@ -2352,3 +2352,7 @@ html, body { font-synthesis: none; }
 .closedday .zpod-n, .closedday .zpod-n i { font-family: "ZOSkinSans", sans-serif; font-weight: 600 !important; }
 .closedday .zpod-n i { background: none !important; color: #0A0F9E !important; -webkit-text-fill-color: #0A0F9E !important; animation: none !important; padding: 0; }
 .closedday.vid .band { opacity: 0; } /* videos stay full screen with no logo; the invisible hold spot still works */
+
+/* v2.158 (Yael 2026-12-20): game 3 product cards are images rendered from her Figma (card colour, packshot and name included) */
+.mt-card.p:has(.mt-full) { background: none; padding: 0; overflow: hidden; border-radius: 28px; }
+.mt-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }

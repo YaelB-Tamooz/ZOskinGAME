@@ -114,14 +114,14 @@ window.ZO_CONTENT = {
       // Redness has only one product (Yael 2026-12-13), so the game counts 0/7.
       // Images are small for now; HD versions to come from Yael.
       pairs: [
-        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png" },          // was Aging & Texture
-        { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png" }, // was Skin Discoloration
-        { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png" },
-        { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png" },                          // was Sensitivity & Redness
-        { concern: "Anti-Aging", product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png", wave: 2 },
-        { concern: "Brightening", product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png", wave: 2 },
+        { concern: "Anti-Aging", product: "Growth Factor Serum", img: "assets/game3/cut/aging-texture.png", card: "assets/game3/cards/growth-factor.png" },          // was Aging & Texture
+        { concern: "Brightening", product: "Brightalive Skin Brightener", img: "assets/game3/cut/discoloration.png", card: "assets/game3/cards/brightalive.png" }, // was Skin Discoloration
+        { concern: "Acne", product: "Complexion Clarifying Serum", img: "assets/game3/cut/oiliness.png", card: "assets/game3/cards/complexion-clarifying.png" },
+        { concern: "Redness", product: "Rozatrol", img: "assets/game3/cut/sensitivity.png", card: "assets/game3/cards/rozatrol.png" },                          // was Sensitivity & Redness
+        { concern: "Anti-Aging", product: "Wrinkle + Texture", img: "assets/game3/cut/wrinkle-texture.png", card: "assets/game3/cards/wrinkle-texture.png", wave: 2 },
+        { concern: "Brightening", product: "Retinol Skin Brightener 0.3%", img: "assets/game3/cut/retinol-brightener.png", card: "assets/game3/cards/retinol-brightener.png", wave: 2 },
         // wave: 2 = the concern's second product, dealt in place when its first pair is matched (no round 2, Yael 2026-12-13).
-        { concern: "Acne", product: "Clear Renewal", img: "assets/game3/cut/clear-renewal.png", wave: 2 }
+        { concern: "Acne", product: "Clear Renewal", img: "assets/game3/cut/clear-renewal.png", card: "assets/game3/cards/clear-renewal.png", wave: 2 }
         // Redness has no second product (Yael 2026-12-13): 7 matches in all
       ],
       reveal: [

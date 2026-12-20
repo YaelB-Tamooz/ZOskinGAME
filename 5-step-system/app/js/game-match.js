@@ -25,6 +25,8 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function cardHtml(kind, p) {
     if (kind === "c") return '<div class="mt-z"></div><span class="mt-cn">' + esc(p.concern.toUpperCase()) + "</span>";
+    // v2.158 (Yael 2026-12-20): product cards are her Figma cards (packshot + name in the ZO font), rendered 1:1 at 386x540
+    if (p.card) return '<img class="mt-full" src="' + p.card + '" alt="' + esc(p.product) + '">';
     return '<div class="mt-pk">' + (p.img ? '<img src="' + p.img + '" alt="">' : PH) + '</div><span class="mt-pn">' + esc(p.product) + "</span>";
   }
 
