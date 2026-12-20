@@ -4,7 +4,7 @@
    Update VERSION on each publish of the preview, and GAPS when a gap is closed. */
 (function () {
   "use strict";
-  var VERSION = "WIP \u00b7 Preview v2.148 \u00b7 16 Dec 2026";
+  var VERSION = "WIP \u00b7 Preview v2.149 \u00b7 20 Dec 2026";
   var A = window.ZO_APP;
   if (!A) return;
 
@@ -30,7 +30,7 @@
   document.body.appendChild(box);
   var ver = document.createElement("div");
   ver.id = "pv-ver"; ver.setAttribute("data-uncommentable", ""); ver.textContent = VERSION;
-  document.body.appendChild(ver);
+  // v2.149 (Yael, 2026-12-20): the green WIP banner is no longer shown; the version stays in VERSION for reference.
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var last = null;
