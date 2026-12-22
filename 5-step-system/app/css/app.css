@@ -2377,3 +2377,20 @@ html, body { font-synthesis: none; }
 .sk-card { background: #F4F3F0; color: #000; font-family: "ZOSkinSans", sans-serif; font-weight: 400; border-radius: 28px; }
 .sk-card .sk-pack svg, .sk-card .sk-pack img { filter: none; }
 .sk-card.picked { background: #F4F3F0; color: #000; box-shadow: inset 0 0 0 6px var(--step-blue); }
+
+/* v2.171 (Yael's design, 2026-12-22): the round lives on the product card. The current round's card is lavender, overlaps
+   the skin, its packshot stands out of the top and a ZO-blue "ROUND 1/2" pill sits under the name; the other card is
+   short and grey under the skin. No round tabs. Both cards sit 115 px above the panel's bottom line. */
+.sk-rounds { display: none; }
+.sk-cards { bottom: 115px; align-items: flex-end; gap: 24px; }
+.sk-card { width: 670px; height: 390px; padding: 0 30px 0 200px; background: #DFE2F3; color: #000; border-radius: 20px;
+  font-family: "ZOSkinSans", sans-serif; font-weight: 400; font-size: 59px; line-height: 1.18; justify-content: center; text-align: center; }
+.sk-card .sk-pack { left: 53px; bottom: 40px; width: 125px; height: 440px; }
+.sk-txt { display: flex; flex-direction: column; align-items: center; gap: 43px; }
+.sk-rnd { font-style: normal; font-family: var(--mono); font-size: 43px; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+  background: var(--step-blue); border-radius: 999px; height: 93px; padding: 0 56px; display: flex; align-items: center; white-space: nowrap; }
+.sk-card.picked { background: #DFE2F3; color: #000; box-shadow: inset 0 0 0 6px var(--step-blue); }
+.sk-card.off { height: 203px; background: #EBEBEB; color: #BDBDBD; font-size: 48px; padding-left: 230px; opacity: 1; filter: none; }
+.sk-card.off .sk-pack { left: 142px; bottom: 32px; width: 44px; height: 139px; opacity: .4; filter: grayscale(.6); }
+.sk-card.off .sk-rnd { display: none; }
+.sk-txt span { max-width: 380px; }

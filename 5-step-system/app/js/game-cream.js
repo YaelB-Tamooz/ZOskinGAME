@@ -220,14 +220,18 @@
     var area = ctx.area, st = ctx.step, products = st.products || [], miles = st.milestones || [];
     var W = area.clientWidth, H = area.clientHeight, HEAD = 270, CARD_H = 430;
     var SZ = Math.min(W - 210, H - 230 - HEAD - 50), X0 = (W - SZ) / 2, Y0 = H - 230 - SZ;
+    // v2.171 (Yael's design, 2026-12-22): with rounds the skin is cropped a little at the bottom (1696 x 1620), sits higher
+    // (no round tabs) and ends 388 px above the panel bottom, so the coming round's card sits under it.
+    var SH = st.rounds ? Math.round(SZ * 0.955) : SZ; if (st.rounds) Y0 = H - 388 - SH;
+    var VROWS = Math.min(GRID, Math.ceil(SH / (SZ / GRID))); // grid rows that show
     var N = Math.round(SZ * RES), R = 210; // brush radius in stage px (bigger finger, Yael 2026-11-25)
     var switching = false, picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false, used = {};
     var grid = new Uint8Array(GRID * GRID), covered = 0;
 
     // layers: after (bottom), before (erased by the cream), cream sheen (fades), then the UI
-    var wrap = mk("sk-skin"); wrap.style.cssText = "left:" + X0 + "px;top:" + Y0 + "px;width:" + SZ + "px;height:" + SZ + "px";
+    var wrap = mk("sk-skin"); wrap.style.cssText = "left:" + X0 + "px;top:" + Y0 + "px;width:" + SZ + "px;height:" + SH + "px";
     var after = document.createElement("canvas"), before = document.createElement("canvas"), cream = document.createElement("canvas");
-    [after, before, cream].forEach(function (c, i) { c.width = c.height = N; c.className = "sk-c" + i; wrap.appendChild(c); });
+    [after, before, cream].forEach(function (c, i) { c.width = c.height = N; c.className = "sk-c" + i; c.style.height = SZ + "px"; c.style.bottom = "auto"; wrap.appendChild(c); });
     var ga = after.getContext("2d"), gb = before.getContext("2d"), gc = cream.getContext("2d");
     // v2.163 (Yael 2026-12-22, client request): with st.rounds, one round per product: round 1 only the first product
     // is active, on its own before/after skin; at 95% the skin turns to the next product's case. Score = average of the rounds.
@@ -252,7 +256,8 @@
 
     var cards = mk("sk-cards");
     products.forEach(function (p, i) {
-      var c = mk("sk-card", '<div class="sk-pack">' + pack(p, i, "c" + i) + "</div><span>" + esc(pname(p)) + "</span>");
+      var c = mk("sk-card", '<div class="sk-pack">' + pack(p, i, "c" + i) + '</div><div class="sk-txt"><span>' + esc(pname(p)) + "</span>" +
+        (st.rounds ? '<em class="sk-rnd">Round ' + (i + 1) + "/" + products.length + "</em>" : "") + "</div>");
       c.addEventListener("pointerdown", function (e) {
         e.stopPropagation(); if (!alive || ctx.isPaused() || switching || (st.rounds && i !== round)) return;
         pick(i); used[pname(p)] = 1; painting = true; last = null; placeTool(local(e)); tool.classList.add("on"); // the product is now in the finger
@@ -300,13 +305,13 @@
       var r0 = Math.max(0, Math.floor((y - rr) / cell)), r1 = Math.min(GRID - 1, Math.floor((y + rr) / cell));
       for (var row = r0; row <= r1; row++) for (var col = c0; col <= c1; col++) {
         var dx = (col + 0.5) * cell - x, dy = (row + 0.5) * cell - y;
-        if (dx * dx + dy * dy <= rr * rr && !grid[row * GRID + col]) { grid[row * GRID + col] = 1; covered++; }
+        if (row < VROWS && dx * dx + dy * dy <= rr * rr && !grid[row * GRID + col]) { grid[row * GRID + col] = 1; covered++; }
       }
     }
 
     function local(e) { var p = ctx.toLocal(e); return { x: p.x - X0, y: p.y - Y0, ax: p.x, ay: p.y }; }
     function placeTool(p) { tool.style.transform = "translate(" + (p.ax - 30) + "px," + (p.ay - 330) + "px) rotate(32deg)"; }
-    function inSkin(p) { return p.x > -R / 2 && p.y > -R / 2 && p.x < SZ + R / 2 && p.y < SZ + R / 2; }
+    function inSkin(p) { return p.x > -R / 2 && p.y > -R / 2 && p.x < SZ + R / 2 && p.y < SH + R / 2; }
 
     // Touching the skin without a product does nothing but nudge the cards: the player drags a product from its card.
     area.addEventListener("pointerdown", function (e) {
@@ -338,11 +343,11 @@
         gc.globalCompositeOperation = "destination-out"; gc.fillStyle = "rgba(0,0,0," + Math.min(1, fadeAcc / 260) + ")";
         gc.fillRect(0, 0, N, N); gc.globalCompositeOperation = "source-over"; fadeAcc = 0;
       }
-      var now = Math.min(100, Math.floor(covered * 100 / (GRID * GRID)));
+      var now = Math.min(100, Math.floor(covered * 100 / (GRID * VROWS)));
       if (now !== pct) {
         pct = now; pill.textContent = "Coverage: " + pct + "%";
         var ms = curMiles();
-        while (nextMile < ms.length && pct >= ms[nextMile][0]) { ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, ms[nextMile][1]); nextMile++; }
+        while (nextMile < ms.length && pct >= ms[nextMile][0]) { ctx.float(X0 + SZ / 2, Y0 + SH / 2 - 100, ms[nextMile][1]); nextMile++; }
         if (pct >= FULL && !switching) {
           done[round] = 100;
           if (round < ROUNDS - 1) nextRound(); else full = true;
@@ -358,7 +363,7 @@
         round++; covered = 0; grid = new Uint8Array(GRID * GRID); pct = 0; nextMile = 0;
         before.classList.add("swap"); before.classList.remove("gone"); drawSkin(round); void before.offsetWidth; before.classList.remove("swap");
         pill.textContent = "Coverage: 0%"; showRound(); switching = false;
-        ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, "Round " + (round + 1));
+        ctx.float(X0 + SZ / 2, Y0 + SH / 2 - 100, "Round " + (round + 1));
       }, 1100);
     }
     function total() { // average of the rounds (the current one counts its coverage so far)
@@ -371,7 +376,7 @@
       if (full) {
         bonus = BONUS_PER_SEC * Math.max(0, Math.ceil((leftMs || 0) / 1000));
         before.classList.add("gone"); pill.textContent = "Coverage: 100%";
-        if (bonus) ctx.float(X0 + SZ / 2, Y0 + SZ / 2 + 60, "Time bonus +" + bonus);
+        if (bonus) ctx.float(X0 + SZ / 2, Y0 + SH / 2 + 60, "Time bonus +" + bonus);
       }
     }
 
