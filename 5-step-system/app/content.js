@@ -89,7 +89,7 @@ window.ZO_CONTENT = {
     },
     {
       id: "strength", short: "Strength", name: "Strength", tagline: "Improve skin function and resilience",
-      game: "Apply the cream", goal: "**Choose** the product\nand **apply** it across the\nentire skin surface!", goalSize: 130, // Yael, 2026-12-01
+      game: "Apply the cream", goal: "**Apply** the products\nacross the entire\nskin surface!", goalSize: 130, // Yael, 2026-12-01; text updated 2026-12-22
       // imageNote removed (v2.167, Yael 2026-12-22: the client allowed removing the "Illustrative images, retouched." tag)
       hint: "Drag and spread the product", // Yael, 2026-12-09: shorter
       // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
