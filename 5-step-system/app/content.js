@@ -192,7 +192,7 @@ window.ZO_CONTENT = {
       // The Protect products (5 from Yael's Figma, Sheer Fluid replaced and 2 added 2026-12-13), packshots taken from Yael's Figma (2026-11-26). Small images for now.
       products: [
         { name: "Sunscreen + Primer SPF 30", img: "assets/game4/cut/primer.png" },
-        { name: "Sunscreen + Powder SPF 45", img: "assets/game4/cut/powder.png" },
+        { name: "Sheer Fluid Broad-Spectrum Sunscreen SPF 50", img: "assets/game4/cut/sheer-fluid.png" }, // replaces Sunscreen + Powder SPF 45 (Yael 2026-12-22)
         { name: "Sheer Fluid Tint SPF 30", img: "assets/game4/cut/sheer-fluid-tint.png" }, // replaces Sheer Fluid SPF 50 (Yael 2026-12-13)
         { name: "Daily Sheer SPF 50", img: "assets/game4/cut/daily-sheer.png" },
         { name: "Smart Tone SPF 50", img: "assets/game4/cut/smart-tone.png" },
@@ -203,7 +203,7 @@ window.ZO_CONTENT = {
           shades: ["assets/game4/cut/mineral-sunshade-light.png", "assets/game4/cut/mineral-sunshade-deep.png"] }
       ],
       reveal: [
-        { title: "Protect range", noTitle: true, items: ["Sunscreen + Primer SPF 30", "Sunscreen + Powder SPF 45", "Sheer Fluid Tint SPF 30", "Daily Sheer SPF 50", "Smart Tone SPF 50",
+        { title: "Protect range", noTitle: true, items: ["Sunscreen + Primer SPF 30", "Sheer Fluid Broad-Spectrum Sunscreen SPF 50", "Sheer Fluid Tint SPF 30", "Daily Sheer SPF 50", "Smart Tone SPF 50",
           "Gel Sunscreen SPF 30", "Daily Mineral Sunshade SPF 30"] }
       ]
     }
