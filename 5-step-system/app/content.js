@@ -98,7 +98,7 @@ window.ZO_CONTENT = {
         // its own milestone messages, so the two products read as different. AOX (round 1): Yael's HD before/after (before replaced the same day with her more contrasted version)
         // (2026-12-22), the after aligned onto the before (homography + smoothed optical flow, sub-pixel), cropped square.
         // DPD (round 2): still a PLACEHOLDER made from the old case until the client sends a real one.
-        { name: "Illuminating AOX Serum", img: "assets/game2/aox-serum.png", round: "Brighten dull skin",
+        { name: "Illuminating AOX Serum", short: "AOX Serum", img: "assets/game2/aox-serum.png", round: "Brighten dull skin",
           before: "assets/game2/aox-before.jpg", after: "assets/game2/aox-after.jpg",
           milestones: [[50, "+ Radiance"], [75, "Almost!"], [90, "Radiant skin!"]] },
         { name: "Daily Power Defense", img: "assets/game2/daily-power-defense.png", round: "Smooth textured skin",

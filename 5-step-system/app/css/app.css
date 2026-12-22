@@ -2365,3 +2365,8 @@ html, body { font-synthesis: none; }
 /* v2.163 (Yael 2026-12-22): game 2 in two rounds, one per product: the product of the other round is dimmed */
 .sk-card.off { opacity: .35; filter: grayscale(.6); }
 .sk-c1.swap { transition: none; }
+/* v2.166 (Yael 2026-12-22): game 2 round tabs under the instruction line */
+.sk-rounds { position: absolute; display: flex; gap: 40px; height: 100px; z-index: 3; }
+.sk-round { height: 100px; box-sizing: border-box; padding: 0 48px; border-radius: 50px; display: flex; align-items: center; font-family: "ZOSkinSans", sans-serif; font-size: 52px; white-space: nowrap; border: 5px solid #BEBEBE; color: #969696; background: #fff; transition: background-color .3s, color .3s, border-color .3s; }
+.sk-round.on { background: var(--step-blue); border-color: var(--step-blue); color: #fff; }
+.sk-round.done { background: #DCE2F3; border-color: #DCE2F3; color: var(--step-blue); }

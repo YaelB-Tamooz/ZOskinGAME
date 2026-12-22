@@ -262,13 +262,22 @@
     area.appendChild(cards);
     var cardEls = cards.children;
     var tool = mk("sk-tool"); area.appendChild(tool);
-    // the hint line above the skin names the round (falls back to the step hint)
-    var headEl = null; for (var up_ = area; up_ && !headEl; up_ = up_.parentElement) headEl = up_.querySelector && up_.querySelector(".boxhead span");
+    // v2.166 (Yael 2026-12-22): round tabs under the instruction line (the instruction stays): the active round is
+    // solid ZO blue, a finished one light blue with "Done", a coming one outlined grey. The other round's product is dimmed.
+    var tabs = null;
+    if (st.rounds) {
+      tabs = mk("sk-rounds"); tabs.style.left = X0 + "px"; tabs.style.top = (Y0 - 136) + "px";
+      products.forEach(function (p, k) { var t = mk("sk-round"); t.dataset.label = (k + 1) + " \u00b7 " + (p.short || pname(p)); tabs.appendChild(t); });
+      area.appendChild(tabs);
+    }
     function showRound() {
       if (!st.rounds) return;
       for (var k = 0; k < cardEls.length; k++) cardEls[k].classList.toggle("off", k !== round);
-      var p = products[round] || {};
-      if (headEl) headEl.textContent = "Round " + (round + 1) + "/" + ROUNDS + (p.round ? " \u00b7 " + p.round : "");
+      for (var j = 0; j < tabs.children.length; j++) {
+        var t = tabs.children[j];
+        t.className = "sk-round" + (j === round ? " on" : j < round ? " done" : "");
+        t.textContent = t.dataset.label + (j < round ? " \u00b7 Done" : "");
+      }
     }
     function curMiles() { var p = st.rounds ? products[round] : null; return (p && p.milestones) || miles; }
     showRound();
