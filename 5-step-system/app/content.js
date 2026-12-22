@@ -218,7 +218,7 @@ window.ZO_CONTENT = {
   },
 
   results: {
-    title: "Regime completed", // Yael's leaderboard design (2026-12-09); was "ZO\u00ae Protocol" / "Completed"
+    title: "Protocol completed", // v2.174: "Regime" changed to "Protocol" (Yael 2026-12-22). Yael's leaderboard design (2026-12-09); was "ZO\u00ae Protocol" / "Completed"
     done: "Completed",
     points: "points",            // "You scored 000 points!" and the podium
     Points: "Points",            // the rows: "0000 Points"
