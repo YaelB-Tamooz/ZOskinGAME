@@ -313,10 +313,14 @@
     function placeTool(p) { tool.style.transform = "translate(" + (p.ax - 30) + "px," + (p.ay - 330) + "px) rotate(32deg)"; }
     function inSkin(p) { return p.x > -R / 2 && p.y > -R / 2 && p.x < SZ + R / 2 && p.y < SH + R / 2; }
 
-    // Touching the skin without a product does nothing but nudge the cards: the player drags a product from its card.
+    // The player drags a product from its card, or simply touches the skin.
     area.addEventListener("pointerdown", function (e) {
       if (!alive || ctx.isPaused() || painting) return;
-      if (inSkin(local(e))) { cards.classList.remove("nudge"); void cards.offsetWidth; cards.classList.add("nudge"); }
+      // v2.172 (Yael 2026-12-22): touching the skin puts the round's product straight in the finger (dragging from the card still works)
+      var p0 = local(e); if (!inSkin(p0) || switching) return;
+      var i = st.rounds ? round : (picked >= 0 ? picked : 0);
+      pick(i); used[pname(products[i])] = 1; painting = true; last = null; placeTool(p0); tool.classList.add("on");
+      stamp(p0.x, p0.y); last = p0;
     });
     area.addEventListener("pointermove", function (e) {
       if (!painting || !alive || ctx.isPaused()) return;
