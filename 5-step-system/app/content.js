@@ -97,7 +97,7 @@ window.ZO_CONTENT = {
         // v2.163 (Yael 2026-12-22, client request): two rounds, one per product, each with its own skin before/after and
         // its own milestone messages, so the two products read as different. AOX (round 1): Yael's HD before/after (before replaced the same day with her more contrasted version, then made a little less red at her request: R x0.965, G x1.015, B x1.035)
         // (2026-12-22), the after aligned onto the before (homography + smoothed optical flow, sub-pixel), cropped square.
-        // DPD (round 2): still a PLACEHOLDER made from the old case until the client sends a real one.
+        // DPD (round 2): Yael's HD before/after (2026-12-22), after aligned to the before (SIFT + ECC + smoothed flow).
         { name: "Illuminating AOX Serum", short: "AOX Serum", img: "assets/game2/aox-serum.png", round: "Brighten dull skin",
           before: "assets/game2/aox-before.jpg", after: "assets/game2/aox-after.jpg",
           milestones: [[50, "+ Radiance"], [75, "Almost!"], [90, "Radiant skin!"]] },
