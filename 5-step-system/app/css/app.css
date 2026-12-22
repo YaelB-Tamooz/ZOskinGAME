@@ -2394,3 +2394,7 @@ html, body { font-synthesis: none; }
 .sk-card.off .sk-pack { left: 142px; bottom: 32px; width: 44px; height: 139px; opacity: .4; filter: grayscale(.6); }
 .sk-card.off .sk-rnd { display: none; }
 .sk-txt span { max-width: 380px; }
+
+/* v2.175 (Yael 2026-12-22): logo with the "by Zein Obagi MD" line. The wordmark keeps its size (59 px tall); the byline
+   below makes the image 117 px tall, centred in the 240 px band. */
+.band .logo { height: 117px; }

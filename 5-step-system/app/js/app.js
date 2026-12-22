@@ -7,7 +7,7 @@
   "use strict";
   var C = window.ZO_CONFIG, T = window.ZO_CONTENT;
   var stage = document.getElementById("stage");
-  var LOGO = "assets/logos/ZO_Wordmark_Black.svg";
+  var LOGO = "assets/logos/ZO_Wordmark_wObagi_Left_Black.svg"; // v2.175: client-confirmed logo with "by Zein Obagi MD" (Yael 2026-12-22)
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || stage).querySelector(sel); }
