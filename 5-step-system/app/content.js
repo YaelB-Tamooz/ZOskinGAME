@@ -94,9 +94,17 @@ window.ZO_CONTENT = {
       hint: "Drag and spread the product", // Yael, 2026-12-09: shorter
       // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
       products: [
-        { name: "Illuminating AOX Serum", img: "assets/game2/aox-serum.png" },
-        { name: "Daily Power Defense", img: "assets/game2/daily-power-defense.png" }
+        // v2.163 (Yael 2026-12-22, client request): two rounds, one per product, each with its own skin before/after and
+        // its own milestone messages, so the two products read as different. The skin pairs are PLACEHOLDERS made from the
+        // current case (AOX: dull to radiant; DPD: textured to smooth) until the client sends one real case per product.
+        { name: "Illuminating AOX Serum", img: "assets/game2/aox-serum.png", round: "Brighten dull skin",
+          before: "assets/game2/aox-before.jpg", after: "assets/game2/aox-after.jpg",
+          milestones: [[50, "+ Radiance"], [75, "Almost!"], [90, "Radiant skin!"]] },
+        { name: "Daily Power Defense", img: "assets/game2/daily-power-defense.png", round: "Smooth textured skin",
+          before: "assets/game2/dpd-before.jpg", after: "assets/game2/dpd-after.jpg",
+          milestones: [[50, "+ Repair"], [75, "Almost!"], [90, "Smooth skin!"]] }
       ],
+      rounds: true, // one round per product, in this order
       milestones: [[50, "Great!"], [75, "Almost!"], [90, "Perfect skin!"]],
       reveal: [
         { title: "Strength", noLabel: true, items: ["Illuminating AOX Serum", "Daily Power Defense"] } // no "STRENGTH" line on the summary: the step header already says it (client comment 2026-12-14)

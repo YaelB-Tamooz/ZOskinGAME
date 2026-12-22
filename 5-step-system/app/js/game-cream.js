@@ -20,6 +20,11 @@
   // preload the photos when the app starts, so they are decoded long before the player reaches step 2
   var PRE = {};
   Object.keys(IMG).forEach(function (k) { var im = new Image(); im.src = IMG[k]; PRE[k] = im; });
+  // v2.163: each product can bring its own before/after skin (one round per product); preload those too
+  function preload(src) { if (!src) return null; if (!PRE[src]) { var im = new Image(); im.src = src; PRE[src] = im; } return PRE[src]; }
+  ((window.ZO_CONTENT && window.ZO_CONTENT.steps) || []).forEach(function (st) {
+    (st.products || []).forEach(function (p) { if (p && typeof p === "object") { preload(p.before); preload(p.after); } });
+  });
   function ready(im) { return im.complete && im.naturalWidth > 0; }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -216,7 +221,7 @@
     var W = area.clientWidth, H = area.clientHeight, HEAD = 270, CARD_H = 430;
     var SZ = Math.min(W - 210, H - 230 - HEAD - 50), X0 = (W - SZ) / 2, Y0 = H - 230 - SZ;
     var N = Math.round(SZ * RES), R = 210; // brush radius in stage px (bigger finger, Yael 2026-11-25)
-    var picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false, used = {};
+    var switching = false, picked = -1, painting = false, last = null, pct = 0, bonus = 0, nextMile = 0, alive = true, full = false, used = {};
     var grid = new Uint8Array(GRID * GRID), covered = 0;
 
     // layers: after (bottom), before (erased by the cream), cream sheen (fades), then the UI
@@ -224,13 +229,22 @@
     var after = document.createElement("canvas"), before = document.createElement("canvas"), cream = document.createElement("canvas");
     [after, before, cream].forEach(function (c, i) { c.width = c.height = N; c.className = "sk-c" + i; wrap.appendChild(c); });
     var ga = after.getContext("2d"), gb = before.getContext("2d"), gc = cream.getContext("2d");
-    ga.drawImage(placeholder(N, false), 0, 0); gb.drawImage(placeholder(N, true), 0, 0);
-    // real photos replace the placeholder as soon as they load (if they exist)
-    [[PRE.after, ga], [PRE.before, gb]].forEach(function (pair) {
-      var im = pair[0];
-      if (ready(im)) pair[1].drawImage(im, 0, 0, N, N);
-      else im.addEventListener("load", function () { if (!covered) pair[1].drawImage(im, 0, 0, N, N); });
-    });
+    // v2.163 (Yael 2026-12-22, client request): with st.rounds, one round per product: round 1 only the first product
+    // is active, on its own before/after skin; at 95% the skin turns to the next product's case. Score = average of the rounds.
+    var ROUNDS = st.rounds ? products.length : 1, round = 0, done = [];
+    function skinOf(r, k) { var p = st.rounds ? products[r] : null; return (p && p[k] && preload(p[k])) || PRE[k]; }
+    function drawSkin(r) {
+      var gen = (r || 0) + 1; drawSkin.gen = gen;
+      gb.globalCompositeOperation = "source-over"; gc.clearRect(0, 0, N, N);
+      ga.drawImage(placeholder(N, false), 0, 0, N, N); gb.drawImage(placeholder(N, true), 0, 0, N, N);
+      // real photos replace the placeholder as soon as they load (if they exist)
+      [[skinOf(r, "after"), ga], [skinOf(r, "before"), gb]].forEach(function (pair) {
+        var im = pair[0]; if (!im) return;
+        if (ready(im)) pair[1].drawImage(im, 0, 0, N, N);
+        else im.addEventListener("load", function () { if (!covered && drawSkin.gen === gen) pair[1].drawImage(im, 0, 0, N, N); });
+      });
+    }
+    drawSkin(0);
     var pill = mk("sk-pct", "Coverage: 0%"); wrap.appendChild(pill);
     // the photos are retouched for contrast (client-approved, 2026-12-14), so the skin always carries this note
     if (st.imageNote) { var note = mk("sk-note"); note.textContent = st.imageNote; wrap.appendChild(note); }
@@ -240,7 +254,7 @@
     products.forEach(function (p, i) {
       var c = mk("sk-card", '<div class="sk-pack">' + pack(p, i, "c" + i) + "</div><span>" + esc(pname(p)) + "</span>");
       c.addEventListener("pointerdown", function (e) {
-        e.stopPropagation(); if (!alive || ctx.isPaused()) return;
+        e.stopPropagation(); if (!alive || ctx.isPaused() || switching || (st.rounds && i !== round)) return;
         pick(i); used[pname(p)] = 1; painting = true; last = null; placeTool(local(e)); tool.classList.add("on"); // the product is now in the finger
       });
       cards.appendChild(c);
@@ -248,6 +262,16 @@
     area.appendChild(cards);
     var cardEls = cards.children;
     var tool = mk("sk-tool"); area.appendChild(tool);
+    // the hint line above the skin names the round (falls back to the step hint)
+    var headEl = null; for (var up_ = area; up_ && !headEl; up_ = up_.parentElement) headEl = up_.querySelector && up_.querySelector(".boxhead span");
+    function showRound() {
+      if (!st.rounds) return;
+      for (var k = 0; k < cardEls.length; k++) cardEls[k].classList.toggle("off", k !== round);
+      var p = products[round] || {};
+      if (headEl) headEl.textContent = "Round " + (round + 1) + "/" + ROUNDS + (p.round ? " \u00b7 " + p.round : "");
+    }
+    function curMiles() { var p = st.rounds ? products[round] : null; return (p && p.milestones) || miles; }
+    showRound();
 
     function pick(i) {
       picked = i;
@@ -308,11 +332,31 @@
       var now = Math.min(100, Math.floor(covered * 100 / (GRID * GRID)));
       if (now !== pct) {
         pct = now; pill.textContent = "Coverage: " + pct + "%";
-        while (nextMile < miles.length && pct >= miles[nextMile][0]) { ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, miles[nextMile][1]); nextMile++; }
-        if (pct >= FULL) full = true;
+        var ms = curMiles();
+        while (nextMile < ms.length && pct >= ms[nextMile][0]) { ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, ms[nextMile][1]); nextMile++; }
+        if (pct >= FULL && !switching) {
+          done[round] = 100;
+          if (round < ROUNDS - 1) nextRound(); else full = true;
+        }
       }
     }
 
+    // the round is done: show the full result for a moment, then deal the next product's skin
+    function nextRound() {
+      switching = true; up(); before.classList.add("gone"); pill.textContent = "Coverage: 100%";
+      ctx.later(function () {
+        if (!alive) return;
+        round++; covered = 0; grid = new Uint8Array(GRID * GRID); pct = 0; nextMile = 0;
+        before.classList.add("swap"); before.classList.remove("gone"); drawSkin(round); void before.offsetWidth; before.classList.remove("swap");
+        pill.textContent = "Coverage: 0%"; showRound(); switching = false;
+        ctx.float(X0 + SZ / 2, Y0 + SZ / 2 - 100, "Round " + (round + 1));
+      }, 1100);
+    }
+    function total() { // average of the rounds (the current one counts its coverage so far)
+      if (!st.rounds) return pct;
+      var t = 0; for (var r = 0; r < ROUNDS; r++) t += r < round ? (done[r] || 0) : r === round ? (full ? 100 : pct) : 0;
+      return Math.round(t / ROUNDS);
+    }
     function end(leftMs) {
       alive = false; painting = false; tool.classList.remove("on");
       if (full) {
@@ -323,7 +367,7 @@
     }
 
     // got: the products the player applied; stats: coverage and time bonus, for the step 2 summary (Yael, 2026-12-10)
-    return { tick: tick, end: end, score: function () { return pct + bonus; }, finished: function () { return full; },
-      got: function () { return Object.keys(used); }, stats: function () { return { pct: full ? 100 : pct, bonus: bonus }; } };
+    return { tick: tick, end: end, score: function () { return total() + bonus; }, finished: function () { return full; },
+      got: function () { return Object.keys(used); }, stats: function () { return { pct: full ? 100 : total(), bonus: bonus }; } };
   };
 })();

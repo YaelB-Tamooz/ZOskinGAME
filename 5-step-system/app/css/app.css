@@ -2361,3 +2361,7 @@ html, body { font-synthesis: none; }
    warm grey card #F4F3F0, black name in the ZO font, packshot without drop shadow. Also the instruction demo card. */
 .sh-card, .sh-demo.photo .sh-dcard.tray { background: #F4F3F0; color: #000; font-family: "ZOSkinSans", sans-serif; font-weight: 400; }
 .sh-card .sh-pk img, .sh-card .sh-pk svg, .sh-dcard.tray .sh-pk img { filter: none; }
+
+/* v2.163 (Yael 2026-12-22): game 2 in two rounds, one per product: the product of the other round is dimmed */
+.sk-card.off { opacity: .35; filter: grayscale(.6); }
+.sk-c1.swap { transition: none; }
