@@ -95,7 +95,7 @@ window.ZO_CONTENT = {
       // The two Strength products (Specs, decided 2026-11-24). Real packshots from Yael, 2026-11-29.
       products: [
         // v2.163 (Yael 2026-12-22, client request): two rounds, one per product, each with its own skin before/after and
-        // its own milestone messages, so the two products read as different. AOX (round 1): Yael's HD before/after (before replaced the same day with her more contrasted version)
+        // its own milestone messages, so the two products read as different. AOX (round 1): Yael's HD before/after (before replaced the same day with her more contrasted version, then made a little less red at her request: R x0.965, G x1.015, B x1.035)
         // (2026-12-22), the after aligned onto the before (homography + smoothed optical flow, sub-pixel), cropped square.
         // DPD (round 2): still a PLACEHOLDER made from the old case until the client sends a real one.
         { name: "Illuminating AOX Serum", short: "AOX Serum", img: "assets/game2/aox-serum.png", round: "Brighten dull skin",
