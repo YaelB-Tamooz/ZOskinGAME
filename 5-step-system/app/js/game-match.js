@@ -149,7 +149,7 @@
     dealFirst(firsts);
     // refill after a match: the concern card again in its column, its second product in the freed bottom place;
     // if that place is right under the concern, the new product swaps places with another product card
-    function refill(pr, freeCell) {
+    function refill(pr, freeCell, noConcern) {
       var col = CONCERNS.indexOf(pr.concern), target = freeCell;
       if (cells.indexOf(freeCell) - 4 === col) {
         var cand = shuffle(cells.slice(4).filter(function (c) {
@@ -164,11 +164,12 @@
         }
         if (cand) target = cand;
       }
-      place(cells[col], "c", pr, col, 0);
+      if (!noConcern) place(cells[col], "c", pr, col, 0);
       place(target, "p", pr, col, 160);
       // v2.70 (Yael 2026-12-13): the new pair must read as new, not as the old cards left behind: both cards flip in
       // with a soft blue glow, and the new product carries a NEW tag for about 1.6 s
-      [cells[col].el, target.el].forEach(function (el, j) {
+      (noConcern ? [null, target.el] : [cells[col].el, target.el]).forEach(function (el, j) {
+        if (!el) return;
         el.classList.remove("in"); el.classList.add("fresh"); el.style.animationDelay = (j * 160) + "ms";
         if (j === 1) { var tag = mk("mt-new", "NEW"); el.appendChild(tag); ctx.later(function () { tag.classList.add("out"); }, 1600); ctx.later(function () { tag.remove(); }, 2000); }
         ctx.later(function () { el.classList.remove("fresh"); el.style.animationDelay = ""; }, 1300);
@@ -210,11 +211,23 @@
       sel.push(cell); fly(cell, cell.kind === "c" ? 0 : 1); refreshOff(); // v2.73: concern always in the left place, product in the right
       if (sel.length === 2) { busy = true; ctx.later(judge, 380); }
     }
+    // v2.180 (Yael 2026-12-23): a product place that frees up with nothing to refill (a concern with one product, like
+    // Redness) takes a waiting second product at once, so it shows with the other product cards and does not wait until
+    // its concern's first pair is matched. Its concern card is already on the board.
+    function spare(cell) {
+      var waiting = Object.keys(nextOf).filter(function (k) { return cells.some(function (c) { return c.el && c.kind === "c" && c.pair.concern === k; }); });
+      if (!waiting.length) return;
+      var free = cells.indexOf(cell) - 4;
+      var pick = waiting.filter(function (k) { return CONCERNS.indexOf(k) !== free; })[0] || waiting[0];
+      var pr = nextOf[pick]; delete nextOf[pick]; refill(pr, cell, true);
+    }
     var got = []; // matched products, for the summary (Yael 2026-12-01)
     function judge() {
       var a = sel[0], b = sel[1]; sel = []; refreshOff();
-      if (a.pair === b.pair && a.kind !== b.kind) {
-        score += POINTS.hit; matched += 1; got.push(a.pair.product || a.pair);
+      // v2.180 (Yael 2026-12-23): a concern matches any of its products on the board, not only the one it was dealt with
+      if (a.kind !== b.kind && a.pair.concern === b.pair.concern) {
+        var won = (a.kind === "p" ? a : b).pair;
+        score += POINTS.hit; matched += 1; got.push(won.product || won);
         ctx.float(W / 2, BAR_T - 40, "+" + POINTS.hit);
         [a, b].forEach(function (c) { c.ghost.classList.add("merge"); });
         sparkle(); // a light burst of confetti and sparkles over the matched pair (Yael, 2026-12-10)
@@ -226,12 +239,19 @@
             ctx.later(function () { g.remove(); }, 450);
             c.el.remove(); c.el = null; c.ghost = null;
           });
-          var bottom = a.kind === "p" ? a : b, nx = nextOf[a.pair.concern];
+          var bottom = a.kind === "p" ? a : b, X = won.concern, col = CONCERNS.indexOf(X), nx = nextOf[X];
+          var other = cells.filter(function (c) { return c.el && c.kind === "p" && c.pair.concern === X; })[0];
           countEl.textContent = matched; countBox.classList.remove("bump"); void countBox.offsetWidth; countBox.classList.add("bump");
-          if (nx && a.pair !== nx) { // the places stay empty for a moment, then the new pair flips in (v2.70)
-            delete nextOf[a.pair.concern];
-            ctx.later(function () { if (alive) refill(nx, bottom); busy = false; }, 380);
-          } else busy = false;
+          ctx.later(function () { // the places stay empty for a moment, then the new cards flip in (v2.70)
+            if (!alive) return;
+            if (other) { // its second product is already on the board: only the concern comes back
+              place(cells[col], "c", other.pair, col, 0); cells[col].el.classList.remove("in"); cells[col].el.classList.add("fresh");
+              var ce = cells[col].el; ctx.later(function () { ce.classList.remove("fresh"); }, 1300);
+              spare(bottom);
+            } else if (nx) { delete nextOf[X]; refill(nx, bottom); }
+            else spare(bottom);
+            busy = false;
+          }, 380);
         }, 520);
       } else {
         score += POINTS.miss; // can go below 0 (Yael, 2026-12-15, option B); the total never does
