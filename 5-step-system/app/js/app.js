@@ -1081,10 +1081,8 @@
     });
     function enter() { // plays every time the podium comes back after a video
       scr.classList.remove("play"); void scr.offsetWidth; scr.classList.add("play");
-      // v2.184 (Yael 2026-12-23): the app's confetti when 1st place lands, then one burst over 2nd and one over 3rd
-      [[1082, 2080, 2450, 64, 1.9], [440, 2560, 2850, 34, 1.3], [1740, 2700, 3100, 34, 1.3]].forEach(function (c) {
-        later(function () { ZO_FX.burst(scr, c[0], c[1], { n: c[3], fan: 240, scale: c[4], size: 1.5 }, later); }, c[2]);
-      });
+      // the app's confetti when 1st place lands (v2.184); only for 1st place (v2.185, Yael 2026-12-23)
+      later(function () { ZO_FX.burst(scr, 1082, 2080, { n: 64, fan: 240, scale: 1.9, size: 1.5 }, later); }, 2450);
       var t0 = performance.now();
       (function count() {
         var t = performance.now() - t0, busy = false;
