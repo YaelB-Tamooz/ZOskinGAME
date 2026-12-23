@@ -2357,7 +2357,6 @@ html, body { font-synthesis: none; }
 /* v2.146: names and podium numbers solid and bold as in the design (Inter SemiBold; the ZO font has no bold), no gradient shine */
 .closedday .zpod-l b { font-family: "ZOSkinSans", sans-serif; font-weight: 600 !important; }
 .closedday .zpod-n, .closedday .zpod-n i { font-family: "ZOSkinSans", sans-serif; font-weight: 600 !important; }
-.closedday .zpod-n i { background: none !important; color: #0A0F9E !important; -webkit-text-fill-color: #0A0F9E !important; animation: none !important; padding: 0; }
 .closedday.vid .band { opacity: 0; } /* videos stay full screen with no logo; the invisible hold spot still works */
 
 /* v2.158 (Yael 2026-12-20): game 3 product cards are images rendered from her Figma (card colour, packshot and name included) */
@@ -2449,3 +2448,8 @@ html, body { font-synthesis: none; }
 .closedday.play .zn1, .closedday.play .zl1 { animation-delay: 2.2s; }
 @keyframes clWord { from { opacity: 0; transform: translateY(70px); filter: blur(14px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes clNum { from { opacity: 0; transform: translateY(110px) scale(.85); } to { opacity: 1; transform: none; } }
+/* v2.184 (Yael 2026-12-23): numbers 1 2 3 and names as on the results leaderboard: the ZO gradient with its moving shine,
+   names and points in ZO Blue, the small trophy over 1st place */
+.closedday .zpod-l, .closedday .zpod-n { color: #002C8E; }
+.closedday .zpod-l .ztro { display: block; }
+.closedday .mt-burst { z-index: 4; }
