@@ -2398,3 +2398,7 @@ html, body { font-synthesis: none; }
 /* v2.175 (Yael 2026-12-22): logo with the "by Zein Obagi MD" line. The wordmark keeps its size (59 px tall); the byline
    below makes the image 117 px tall, centred in the 240 px band. */
 .band .logo { height: 117px; }
+
+/* v2.177 (Yael 2026-12-23): after the next-step screen the instruction keeps the band and step card still (they are
+   already on screen), so nothing flashes twice; only the box and the button fade in. */
+.screen.keephead .gbox, .screen.keephead .foot { animation: screenIn .45s cubic-bezier(.2,.8,.2,1) both; }

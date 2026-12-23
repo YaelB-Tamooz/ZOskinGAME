@@ -706,10 +706,14 @@
   screens.instruction = function () {
     var st = T.steps[S.step];
     var hello = ""; // no "Hi {username}" greeting (removed by Yael, 2026-11-25)
-    var scr = el(shell({ exit: true, sweep: S.step > 0,
+    // v2.177 (Yael 2026-12-23, "sale doble"): the step name already swept in on the next-step screen, so the
+    // instruction that follows shows it still; it sweeps only when nothing swept it in before.
+    var swept = S.swept; S.swept = false;
+    var scr = el(shell({ exit: true, sweep: S.step > 0 && !swept,
       // Instruction text large, black and centred (Yael, 2026-11-24); it shrinks into the box header when the game starts.
       box: '<div class="bigins words"' + bigSize(st) + '>' + hello + goalWords(st.goal) + "</div>" + hintBox(st),
       foot: '<button class="cta" data-go>Start</button>' }));
+    if (swept) scr.classList.add("still", "keephead"); // the header stays put; only the box and the button come in
     stage.appendChild(scr); bindExit();
     $("[data-go]", scr).addEventListener("click", function () { go("countdown"); });
   };
@@ -977,7 +981,7 @@
 
   /* 7 · Next step transition: the next circle fills, the next step name sweeps in */
   screens.nextstep = function () {
-    S.step += 1;
+    S.step += 1; S.swept = true;
     var scr = el(shell({ sweep: true, foot: '<button class="cta" style="opacity:.25">Start</button>' }));
     stage.appendChild(scr);
     later(function () { go("instruction"); }, C.nextStepMs);
