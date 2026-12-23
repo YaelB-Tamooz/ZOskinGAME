@@ -2407,3 +2407,8 @@ html, body { font-synthesis: none; }
 .zrow .av { font-family: "ZOSkinSans", sans-serif; font-weight: 400; font-size: 50px; letter-spacing: .02em; color: var(--blue); line-height: 1; }
 @keyframes zMeAvT { from { background: #D8D9EF; color: var(--blue); } to { background: #8C90D9; color: #fff; } }
 .zrow.me .av, .results3 .zrow.me .av { animation-name: zMeAvT; }
+
+/* v2.181 (Yael 2026-12-23): PLAY AGAIN on the leaderboard, same button as NEXT STEP with its timer bar; it comes in
+   after the rows. The 4 rows end around 3330 px. */
+.zagain { position: absolute; left: 123px; right: 123px; top: 3420px; height: 300px; z-index: 5; animation: screenIn .5s cubic-bezier(.2,.8,.2,1) 6.6s both; }
+.zagain .cta { width: 100%; height: 100%; }

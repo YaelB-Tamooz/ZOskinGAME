@@ -1022,8 +1022,9 @@
     // 5 rows centred on the player (Yael, 2026-12-10): 2 above, the player highlighted, 2 below (67th: 65 66 [67] 68 69).
     // At the top or bottom of the board the window shifts so it still shows 5 rows with the player in it; a player in
     // the top 3 is highlighted in these rows (01, 02 or 03), never on the podium.
-    var from = Math.max(0, Math.min(idx - 2, b.length - 5)), rows = "", n = 0, meRow = -1;
-    for (var i = from; i < Math.min(b.length, from + 5); i++, n++) {
+    // v2.181 (Yael 2026-12-23): 4 rows (was 5) to make room for the PLAY AGAIN button
+    var NROWS = 4, from = Math.max(0, Math.min(idx - 2, b.length - NROWS)), rows = "", n = 0, meRow = -1;
+    for (var i = from; i < Math.min(b.length, from + NROWS); i++, n++) {
       if (i === idx) meRow = n;
       rows += '<div class="zrow' + (i === idx ? " me" : "") + (b[i].ph ? " ph" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
         '</span><span class="av">' + esc(initials(b[i])) + '</span>' +
@@ -1042,8 +1043,11 @@
       '<div class="zpill zp1"><span>' + esc(R.scored) + ' <b><span data-count>0</span> ' + esc(R.points) + "</b>!</span></div>" +
       '<div class="zpill zp2"><span>' + esc(R.ranked) + " <b>" + ordinal(rank) + " " + esc(R.place) + "</b> " + esc(R.onBoard) + "</span></div>" +
       zoPodium(b.slice(0, 3), -1) /* podium names never highlighted (Yael, 2026-12-10) */ +
-      '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div></div>");
+      '<div class="zrows" style="--me:' + meRow + '">' + rows + "</div>" +
+      // v2.181 (Yael 2026-12-23): PLAY AGAIN with the button timer (the bar runs for resultsSeconds, then back to the screensaver)
+      '<div class="zagain"><button class="cta autobar" data-again style="--d:' + C.resultsSeconds + 's">' + esc(R.playAgain || "Play again") + "</button></div></div>");
     stage.appendChild(scr);
+    $("[data-again]", scr).addEventListener("click", function (e) { e.stopPropagation(); go("register"); });
     // v2.76: the 1-5 circles fill one by one exactly like the screensaver stepper (attractStepperSeconds per step);
     // the steps passed turn lilac, and the last one stays ZO Blue with its pulsing rings.
     var zd = $$(".zsteps span", scr), zk = -1, zMs = (C.attractStepperSeconds || 1.2) * 1000;

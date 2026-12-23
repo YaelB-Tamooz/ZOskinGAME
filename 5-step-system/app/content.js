@@ -226,6 +226,7 @@ window.ZO_CONTENT = {
     onBoard: "on the leaderboard",
     board: "Today's leaderboard",
     again: "Back to start",
+    playAgain: "Play again", // v2.181 (Yael 2026-12-23): button on the leaderboard, starts a new registration
     scored: "You scored",
     ranked: "You ranked",
     today: "today",
