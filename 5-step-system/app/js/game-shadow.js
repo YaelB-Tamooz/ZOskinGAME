@@ -12,6 +12,7 @@
   window.ZO_GAMES = window.ZO_GAMES || {};
   window.ZO_HINTS = window.ZO_HINTS || {};
 
+  var CATCH = 40; // v2.182: how far outside its dashed outline a shadow still catches a product, in stage px
   var POINTS = { hit: 10, poster: 20, bonusPerSec: 3 }; // bonusPerSec: finishing both rounds early, like games 2 and 3 (Yael, 2026-12-15, v2.145)
 
   // Placeholder packshots, 4 clearly different shapes so every shadow is unique (Specs: key design rule).
@@ -88,7 +89,14 @@
       ph.slots.forEach(function (s) {
         var el = mk("sh-slot cut", '<img src="' + esc(s.cut) + '" alt="">');
         el.style.cssText = "left:" + (s.x * 100) + "%;top:" + (s.y * 100) + "%;width:" + (s.w * 100) + "%;height:" + (s.h * 100) + "%";
-        pwEl.appendChild(el); slots.push({ el: el, p: s.p, done: false, cut: true, w: s.w, h: s.h, src: s.cut, alt: s.alt || {} });
+        pwEl.appendChild(el); 
+        // v2.182 (Yael 2026-12-23): the dashed line follows the product's shape instead of its box
+        var pts = s.out ? s.out.split(" ").map(function (q) { q = q.split(","); return { x: q[0] / 1000 * pw.w, y: q[1] / 1000 * pw.h }; }) : null, line = null;
+        if (pts) {
+          line = mk("sh-line", '<svg viewBox="0 0 ' + pw.w + " " + pw.h + '"><polygon points="' + pts.map(function (q) { return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" ") + '"/></svg>');
+          pwEl.appendChild(line);
+        }
+        slots.push({ el: el, line: line, pts: pts, p: s.p, done: false, cut: true, w: s.w, h: s.h, src: s.cut, alt: s.alt || {} });
       });
       left = ph.slots.length;
       var CW = Math.floor((PW - (left - 1) * GAP) / left);
@@ -143,9 +151,33 @@
       if (!drag) return;
       var p = ctx.toLocal(e); drag.x = p.x; drag.y = p.y;
       drag.ghost.style.transform = "translate(" + (p.x - 170) + "px," + (p.y - 230) + "px)";
-      slots.forEach(function (s) { s.el.classList.toggle("over", !s.done && hit(s, p)); });
+      over(pick(p, drag.k));
     }
-    function hit(s, p) {
+    function over(t) { slots.forEach(function (s) { (s.line || s.el).classList.toggle("over", s === t); }); }
+    // Distance from the finger to a shadow: 0 inside its outline, Infinity when too far to catch
+    function dist(s, p) {
+      if (!s.pts) return hit(s, p) ? 0 : Infinity;
+      var x = p.x - PAD - pw.l, y = p.y - TOP - pw.t, inside = false, d = Infinity;
+      for (var i = 0, j = s.pts.length - 1; i < s.pts.length; j = i++) {
+        var a = s.pts[i], b = s.pts[j], dx = b.x - a.x, dy = b.y - a.y;
+        if ((a.y > y) !== (b.y > y) && x < dx * (y - a.y) / dy + a.x) inside = !inside;
+        var t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy)));
+        d = Math.min(d, Math.hypot(a.x + t * dx - x, a.y + t * dy - y));
+      }
+      return inside ? 0 : d <= CATCH ? d : Infinity;
+    }
+    // v2.182 (Yael 2026-12-23): only the nearest shadow catches the product, and it is the one with the dashed line
+    // (before, big boxes overlapped and the lower jar could take a product dropped on the upper one)
+    function pick(p, k) {
+      var best = null, bd = Infinity;
+      slots.forEach(function (s) {
+        if (s.done) return;
+        var d = dist(s, p);
+        if (d < bd || (d === bd && d < Infinity && !fits(best.p, k) && fits(s.p, k))) { best = s; bd = d; }
+      });
+      return best;
+    }
+    function hit(s, p) { // drawn posters (no photo): the shadow's box
       var r = s.el.getBoundingClientRect(), a = area.getBoundingClientRect(), k = a.width / W;
       var x0 = (r.left - a.left) / k - 60, y0 = (r.top - a.top) / k - 60, x1 = x0 + r.width / k + 120, y1 = y0 + r.height / k + 120;
       return p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1;
@@ -155,8 +187,8 @@
     function drop() {
       if (!drag) return;
       var d = drag; drag = null;
-      var target = null;
-      slots.forEach(function (s) { s.el.classList.remove("over"); if (!s.done && d.x != null && hit(s, { x: d.x, y: d.y }) && (!target || fits(s.p, d.k))) target = s; }); // boxes can overlap: the right one wins
+      over(null);
+      var target = d.x != null ? pick({ x: d.x, y: d.y }, d.k) : null;
       d.ghost.remove(); d.card.classList.remove("lift");
       if (target && fits(target.p, d.k)) {
         // v2.100 (client comment 2026-12-14): a look-alike dropped on its twin's shadow (Recovery Crème on the Renewal
