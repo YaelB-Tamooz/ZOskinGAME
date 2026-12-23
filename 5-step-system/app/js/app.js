@@ -1064,15 +1064,40 @@
   screens.closed = function () {
     S = null;
     var b = padBoard(board(), 3), X = T.closed;
+    // v2.183 (Yael 2026-12-23): the text comes in word by word, the winners 3, 2, 1 with their points counting up, and the
+    // 3 gel drops of the background float all the time (their own layers over a clean plate, tools/closed-bg/layers.py)
+    var wi = 0, words = function (s) { return String(s).split(" ").map(function (w) { return '<span class="cw" style="--i:' + (wi++) + '">' + esc(w) + "</span>"; }).join(" "); };
     stage.appendChild(el('<div class="screen closedday">' +
+      '<div class="cl-drops"><i class="cd1"></i><i class="cd2"></i><i class="cd3"></i></div>' +
       '<div class="band"><img class="logo" src="' + LOGO + '" alt="ZO Skin Health"></div>' +
-      '<h1 class="cl-t">' + esc(X.title) + '</h1><p class="cl-l">' + esc(X.line) + "</p>" +
+      '<h1 class="cl-t">' + words(X.title) + '</h1><p class="cl-l">' + words(X.line) + "</p>" +
       zoPodium(b.slice(0, 3), -1) + '<video class="cl-vid" muted playsinline preload="auto"></video></div>'));
     // v2.141 (Yael, 2026-12-15): loop video 1, podium, video 2, podium, ... while closed. Videos in config.closedVideos,
     // the podium stays closedLeaderboardSeconds between them. No videos listed: the podium stays on its own, as before.
     var vids = C.closedVideos || [], scr = stage.lastElementChild, v = $(".cl-vid", scr);
-    if (!vids.length) { v.remove(); return; }
-    function podium() { scr.classList.remove("vid"); v.pause(); later(playNext, (C.closedLeaderboardSeconds || 10) * 1000); }
+    var pts = $$(".zpod-l span", scr).map(function (e) {
+      var c = e.parentNode.classList;
+      return { el: e, txt: e.textContent, n: parseInt(e.textContent, 10) || 0, at: c.contains("zl3") ? 1500 : c.contains("zl2") ? 1850 : 2200 };
+    });
+    function enter() { // plays every time the podium comes back after a video
+      scr.classList.remove("play"); void scr.offsetWidth; scr.classList.add("play");
+      var t0 = performance.now();
+      (function count() {
+        var t = performance.now() - t0, busy = false;
+        pts.forEach(function (p) {
+          if (!p.n) return;
+          var k = Math.max(0, Math.min(1, (t - p.at) / 900)); if (k < 1) busy = true;
+          p.el.textContent = k < 1 ? p.txt.replace(/^\d+/, Math.round(p.n * (1 - Math.pow(1 - k, 3)))) : p.txt;
+        });
+        if (busy) frame(count);
+      })();
+    }
+    if (!vids.length) { v.remove(); enter(); return; }
+    function podium() {
+      if (!v.onended) return; // a video that fails reports it twice: show the podium once
+      v.onended = v.onerror = null;
+      scr.classList.remove("vid"); v.pause(); enter(); later(playNext, (C.closedLeaderboardSeconds || 10) * 1000);
+    }
     function playNext() {
       var src = vids[closedVidIdx % vids.length]; closedVidIdx += 1;
       v.onended = v.onerror = podium;

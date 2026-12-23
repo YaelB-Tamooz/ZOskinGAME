@@ -2419,3 +2419,33 @@ html, body { font-synthesis: none; }
    after the rows. The 4 rows end around 3330 px. */
 .zagain { position: absolute; left: 123px; right: 123px; top: 3420px; height: 300px; z-index: 5; animation: screenIn .5s cubic-bezier(.2,.8,.2,1) 6.6s both; }
 .zagain .cta { width: 100%; height: 100%; }
+/* v2.183 (Yael 2026-12-23): closed for the day, animated. Background: a clean plate plus the 3 gel drops, each with its own
+   shadow, floating slowly at different speeds (they rest while a video plays). Text: title and line word by word out of a
+   light blur, then 3rd, 2nd and 1st place. The class "play" is set each time the podium comes back after a video. */
+.closedday { background-image: url("../assets/results/closed-plate.jpg"); overflow: hidden; }
+.closedday .cl-drops, .closedday .cl-drops i { position: absolute; display: block; }
+.closedday .cl-drops { inset: 0; pointer-events: none; }
+.closedday .cl-drops i { background-repeat: no-repeat; background-size: 100% 100%; will-change: transform; }
+.closedday .cd1 { left: 780px; top: 0; width: 800px; height: 500px; background-image: url("../assets/results/closed-drop-1.webp"); transform-origin: 324px 0; animation: clDrop1 9s ease-in-out infinite alternate; }
+.closedday .cd2 { left: 1430px; top: 370px; width: 730px; height: 920px; background-image: url("../assets/results/closed-drop-2.webp"); transform-origin: 730px 384px; animation: clDrop2 11s ease-in-out infinite alternate; }
+.closedday .cd3 { left: 280px; top: 860px; width: 1480px; height: 1250px; background-image: url("../assets/results/closed-drop-3.webp"); transform-origin: 572px 567px; animation: clDrop3 14s ease-in-out infinite; }
+/* drop 1 is cut by the top edge and drop 2 by the right edge of the photo, so they never move away from those edges */
+@keyframes clDrop1 { from { transform: translate(-70px, 0) scale(1.02); } to { transform: translate(110px, -70px) scale(1.06); } }
+@keyframes clDrop2 { from { transform: translate(0, 60px) scale(1.01); } to { transform: translate(60px, -70px) scale(1.06); } }
+@keyframes clDrop3 {
+  0%, 100% { transform: translate(-80px, 20px) rotate(-3deg) scale(1, 1); }
+  30% { transform: translate(40px, -30px) rotate(1deg) scale(1.03, .99); }
+  60% { transform: translate(130px, 10px) rotate(4deg) scale(.99, 1.03); }
+  80% { transform: translate(30px, 40px) rotate(0deg) scale(1.01, 1.01); }
+}
+.closedday.vid .cl-drops i { animation-play-state: paused; }
+.closedday .cw { display: inline-block; }
+.closedday .cw, .closedday .zpod-l, .closedday .zpod-n { opacity: 0; }
+.closedday.play .cw { animation: clWord .8s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--i) * .1s) both; }
+.closedday.play .zpod-l { animation: clWord .8s cubic-bezier(.2,.8,.2,1) both; }
+.closedday.play .zpod-n { animation: clNum .8s cubic-bezier(.2,.8,.2,1) both; }
+.closedday.play .zn3, .closedday.play .zl3 { animation-delay: 1.5s; }
+.closedday.play .zn2, .closedday.play .zl2 { animation-delay: 1.85s; }
+.closedday.play .zn1, .closedday.play .zl1 { animation-delay: 2.2s; }
+@keyframes clWord { from { opacity: 0; transform: translateY(70px); filter: blur(14px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes clNum { from { opacity: 0; transform: translateY(110px) scale(.85); } to { opacity: 1; transform: none; } }
