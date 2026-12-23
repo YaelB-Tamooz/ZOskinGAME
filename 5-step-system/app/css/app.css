@@ -2402,3 +2402,8 @@ html, body { font-synthesis: none; }
 /* v2.177 (Yael 2026-12-23): after the next-step screen the instruction keeps the band and step card still (they are
    already on screen), so nothing flashes twice; only the box and the button fade in. */
 .screen.keephead .gbox, .screen.keephead .foot { animation: screenIn .45s cubic-bezier(.2,.8,.2,1) both; }
+
+/* v2.178 (Yael 2026-12-23): initials in the leaderboard row circle */
+.zrow .av { font-family: "ZOSkinSans", sans-serif; font-weight: 400; font-size: 50px; letter-spacing: .02em; color: var(--blue); line-height: 1; }
+@keyframes zMeAvT { from { background: #D8D9EF; color: var(--blue); } to { background: #8C90D9; color: #fff; } }
+.zrow.me .av, .results3 .zrow.me .av { animation-name: zMeAvT; }

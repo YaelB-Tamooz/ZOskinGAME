@@ -94,6 +94,14 @@
     return b;
   }
   function shownName(s) { return s.ph ? s.username : pubName(s.username); }
+  // v2.178 (Yael 2026-12-23): each leaderboard row shows the player's initials instead of the same person icon:
+  // first letters of the first and last names ("Marco Rossi" -> "MR"), or the first two letters of a single name.
+  function initials(s) {
+    if (s.ph) return "";
+    var w = String(s.username || "").trim().split(/\s+/).filter(Boolean);
+    if (!w.length) return "";
+    return (w.length > 1 ? w[0].charAt(0) + w[w.length - 1].charAt(0) : w[0].slice(0, 2)).toUpperCase();
+  }
   // Small line trophy above the 1st-place name (Yael, 2026-12-14)
   var TROPHY = '<svg class="ztro" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 13H11v4a9 9 0 0 0 9 9"/><path d="M44 13h9v4a9 9 0 0 1-9 9"/>' +
@@ -1018,7 +1026,7 @@
     for (var i = from; i < Math.min(b.length, from + 5); i++, n++) {
       if (i === idx) meRow = n;
       rows += '<div class="zrow' + (i === idx ? " me" : "") + (b[i].ph ? " ph" : "") + '" style="--k:' + n + '"><span class="rk">' + String(i + 1).padStart(2, "0") +
-        '</span><span class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.6 7.5-6.6s7.5 2.4 7.5 6.6z"/></svg></span>' +
+        '</span><span class="av">' + esc(initials(b[i])) + '</span>' +
         '<span class="nm">' + esc(shownName(b[i])) + '</span><span class="pt">'  + b[i].score + " " + esc(R.Points) + "</span>" + (i === idx ? '<span class="shine"></span>' : "") + "</div>";
     }
     var circles = "";
